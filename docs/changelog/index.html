@@ -207,8 +207,8 @@ with long runs of whitespace and on lines that are not assignments
 (reported by wsparks-vc)</p></li>
 <li><p>Smithy: Fix exponential regex backtracking on unterminated strings
 containing newlines or backslashes (reported by CodeAnt-AI-Security)</p></li>
-<li><p>Fantom, AutoIt: Fix quadratic running time on long words and on long runs
-of whitespace (reported by CodeAnt-AI-Security)</p></li>
+<li><p>Fantom, AutoIt, AutoHotkey: Fix quadratic running time on long words and
+on long runs of whitespace (reported by CodeAnt-AI-Security)</p></li>
 </ul>
 </li>
 <li><p>Fixed bugs:</p>
@@ -217,6 +217,9 @@ of whitespace (reported by CodeAnt-AI-Security)</p></li>
 similar instructions (<a class="reference external" href="https://github.com/pygments/pygments/issues/3629">#3629</a>)</p></li>
 <li><p>Urbiscript: Fix crash on binary blobs whose size exceeds the remaining
 text</p></li>
+<li><p>AutoHotkey: Fix indented <code class="docutils literal notranslate"><span class="pre">*/</span></code> not ending a block comment, and hotkeys
+not being recognized after a non-blank line; indentation is now lexed as
+whitespace</p></li>
 </ul>
 </li>
 </ul>
