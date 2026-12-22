@@ -228,6 +228,9 @@ closing tags, and fix cubic running time on many blocks (<a class="reference ext
 <li><p>RawTokenLexer: Reject token names that are not identifiers, since the
 formatters copy them unescaped into their output (HTML class attributes,
 the LaTeX <code class="docutils literal notranslate"><span class="pre">\PY{...}</span></code> argument) (<a class="reference external" href="https://github.com/pygments/pygments/issues/3590">#3590</a>)</p></li>
+<li><p>RegexLexer: Make the lazy processing of the token definitions thread-safe,
+so that using a lexer class from several threads can no longer produce
+wrong token tables (<a class="reference external" href="https://github.com/pygments/pygments/issues/3346">#3346</a>)</p></li>
 </ul>
 </li>
 </ul>
