@@ -176,6 +176,8 @@
 <li><p>Use a module-level <code class="docutils literal notranslate"><span class="pre">__getattr__</span></code> for the lazy lexer and formatter modules,
 so that static type checkers understand them (<a class="reference external" href="https://github.com/pygments/pygments/issues/2962">#2962</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3260">#3260</a>, reported by
 adamchainz)</p></li>
+<li><p>Speed up the Python lexer by about 25% by trying the rules for whitespace,
+numbers, operators and punctuation before those for string prefixes (<a class="reference external" href="https://github.com/pygments/pygments/issues/3614">#3614</a>)</p></li>
 <li><p>Fixed bugs:</p>
 <ul>
 <li><p>ca65: Fix detection of ca65 assembly in <code class="docutils literal notranslate"><span class="pre">*.s</span></code> files; the analyser took a
