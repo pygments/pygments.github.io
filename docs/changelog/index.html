@@ -254,10 +254,14 @@ closing run</p></li>
 <li><p>PHP: Fix quadratic running time on unterminated heredocs, which now extend
 to the end of the text, and on heredocs with many blank lines; the closing
 label may be followed by punctuation (<a class="reference external" href="https://github.com/pygments/pygments/issues/3594">#3594</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3611">#3611</a>)</p></li>
+<li><p>Batch: Fix exponential regex backtracking on many caret escapes in an <code class="docutils literal notranslate"><span class="pre">if</span></code>
+operand (<a class="reference external" href="https://github.com/pygments/pygments/issues/3274">#3274</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3275">#3275</a>, reported by ekanshul)</p></li>
 </ul>
 </li>
 <li><p>Fixed bugs:</p>
 <ul>
+<li><p>Batch: Recognize variable expansions with substring or replacement syntax
+(<code class="docutils literal notranslate"><span class="pre">%var:~0,1%</span></code>) inside a token (<a class="reference external" href="https://github.com/pygments/pygments/issues/3274">#3274</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3275">#3275</a>)</p></li>
 <li><p>Docker: Fix closing brackets inside JSON string arguments of <code class="docutils literal notranslate"><span class="pre">CMD</span></code> and
 similar instructions (<a class="reference external" href="https://github.com/pygments/pygments/issues/3629">#3629</a>)</p></li>
 <li><p>Urbiscript: Fix crash on binary blobs whose size exceeds the remaining
