@@ -167,7 +167,7 @@
 <h2>Version 2.21.1<a class="headerlink" href="#version-2-21-1" title="Link to this heading">¶</a></h2>
 <p>(not released yet)</p>
 <ul class="simple">
-<li><p>Fixed superlinear regex blowup bugs:</p>
+<li><p>Fixed superlinear regex blowup bugs and infinite loops:</p>
 <ul>
 <li><p>Docker, Easytrieve, Org: Fix super-linear regex backtracking on a keyword
 followed by a long run of whitespace (reported by strnaier-cmyk and
@@ -177,6 +177,8 @@ block now extends to the end of the text (reported by mootez-1337)</p></li>
 <li><p>APDL, Bash, Fish, Fortran, NCL, Pan, Tcsh: Fix exponential regex
 backtracking on unterminated strings with escape sequences (reported by
 webinstudio-plugins)</p></li>
+<li><p>Wikitext: Fix infinite loop on <code class="docutils literal notranslate"><span class="pre">&lt;syntaxhighlight&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;source&gt;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">&lt;score&gt;</span></code> tags without a closing <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> (reported by vanschelven)</p></li>
 </ul>
 </li>
 <li><p>Fixed bugs:</p>
