@@ -183,6 +183,11 @@ numbers, operators and punctuation before those for string prefixes (<a class="r
 <li><p>ca65: Fix detection of ca65 assembly in <code class="docutils literal notranslate"><span class="pre">*.s</span></code> files; the analyser took a
 stray <code class="docutils literal notranslate"><span class="pre">self</span></code> argument and always scored 0 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3595">#3595</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3605">#3605</a>, reported by
 eseifert)</p></li>
+<li><p>AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
+WebAssembly, Zeek: Fix number literals. An unescaped <code class="docutils literal notranslate"><span class="pre">.</span></code> in the number
+rules matched any character, and in several lexers the rule for floats
+was never reached because the rule for integers came first. WebAssembly
+hexadecimal integers and Zeek integers were lexed as floats</p></li>
 </ul>
 </li>
 </ul>
