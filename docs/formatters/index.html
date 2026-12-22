@@ -424,7 +424,8 @@ when there is no wrapping element [eg: no argument for the
 </dd>
 <dt><cite>lineseparator</cite></dt><dd><p>This string is output between lines of code. It defaults to <code class="docutils literal notranslate"><span class="pre">&quot;\n&quot;</span></code>,
 which is enough to break a line inside <code class="docutils literal notranslate"><span class="pre">&lt;pre&gt;</span></code> tags, but you can
-e.g. set it to <code class="docutils literal notranslate"><span class="pre">&quot;&lt;br&gt;&quot;</span></code> to get HTML line breaks.</p>
+e.g. set it to <code class="docutils literal notranslate"><span class="pre">&quot;&lt;br&gt;&quot;</span></code> to get HTML line breaks (this needs the
+<cite>raw_options</cite> option to be True).</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.7.</span></p>
 </div>
@@ -460,6 +461,10 @@ Defaults to an empty string, resulting in just <cite>#prefix-number</cite> links
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.6.</span></p>
 </div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 2.22: </span>The values of the variables are percent-encoded and the resulting
+URL is HTML-escaped, independent of <cite>raw_options</cite>.</p>
+</div>
 </dd>
 <dt><cite>filename</cite></dt><dd><p>A string used to generate a filename when rendering <code class="docutils literal notranslate"><span class="pre">&lt;pre&gt;</span></code> blocks,
 for example if displaying source code. If <cite>linenos</cite> is set to
@@ -479,6 +484,19 @@ by the HTML5 specification.</p>
 name of the token.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.10.</span></p>
+</div>
+</dd>
+<dt><cite>raw_options</cite></dt><dd><p>The string options that are put into the output (<cite>title</cite>,
+<cite>classprefix</cite>, <cite>cssclass</cite>, <cite>cssstyles</cite>, <cite>prestyles</cite>, <cite>cssfile</cite>,
+<cite>filename</cite>, <cite>lineseparator</cite>, <cite>lineanchors</cite> and <cite>linespans</cite>) are
+HTML-escaped by default, so that they can’t inject markup.</p>
+<p>If this option is <code class="docutils literal notranslate"><span class="pre">True</span></code>, they are put into the output as given, for
+example to use HTML in the <cite>title</cite> or in the <cite>lineseparator</cite>.  You are
+then responsible for the escaping, so don’t set it if any of these
+values can come from an untrusted source.  Pygments up to version 2.20
+behaved as if this option was always <code class="docutils literal notranslate"><span class="pre">True</span></code>.  Defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
 </div>
 </dd>
 </dl>
@@ -935,10 +953,17 @@ declaration and the <code class="docutils literal notranslate"><span class="pre"
 <p><span class="versionmodified added">Added in version 0.9.</span></p>
 </div>
 <p>Additional options accepted:</p>
-<dl class="simple">
+<dl>
 <dt><cite>nowrap</cite></dt><dd><p>Don’t wrap the SVG <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code> elements in <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;&lt;g&gt;</span></code> elements and
 don’t add a XML declaration and a doctype.  If true, the <cite>fontfamily</cite>
 and <cite>fontsize</cite> options are ignored.  Defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+<dt><cite>raw_options</cite></dt><dd><p>The <cite>fontfamily</cite> and <cite>fontsize</cite> values are XML-escaped by default. If
+this option is true, they are put into the output as they are, and
+you are responsible for the escaping.  Defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
+</div>
 </dd>
 <dt><cite>fontfamily</cite></dt><dd><p>The value to give the wrapping <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> element’s <code class="docutils literal notranslate"><span class="pre">font-family</span></code>
 attribute, defaults to <code class="docutils literal notranslate"><span class="pre">&quot;monospace&quot;</span></code>.</p>

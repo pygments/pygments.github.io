@@ -167,14 +167,24 @@
 <section id="version-2-22-0">
 <h2>Version 2.22.0<a class="headerlink" href="#version-2-22-0" title="Link to this heading">¶</a></h2>
 <p>(not released yet)</p>
-<ul class="simple">
-<li><p>New lexers:</p>
 <ul>
+<li><p>HtmlFormatter, SvgFormatter: HTML-escape all string options that are put
+into the output (<code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">classprefix</span></code>, <code class="docutils literal notranslate"><span class="pre">prestyles</span></code>, <code class="docutils literal notranslate"><span class="pre">cssfile</span></code>,
+<code class="docutils literal notranslate"><span class="pre">fontfamily</span></code> and <code class="docutils literal notranslate"><span class="pre">fontsize</span></code> were missing), the token type names, and the
+links made with <code class="docutils literal notranslate"><span class="pre">tagurlformat</span></code>, whose file names from the tags file are
+also percent-encoded.</p>
+<p>The new option <code class="docutils literal notranslate"><span class="pre">raw_options</span></code> turns the escaping of the string options off,
+for example to use HTML in the <code class="docutils literal notranslate"><span class="pre">title</span></code> or in <code class="docutils literal notranslate"><span class="pre">lineseparator</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3301">#3301</a>,
+<a class="reference external" href="https://github.com/pygments/pygments/issues/3236">#3236</a>, reported by ksanjeev284, eGkritsis, kpatsakis, geostergiop, warsang,
+ZainabMehmut and WesR).</p>
+</li>
+<li><p>New lexers:</p>
+<ul class="simple">
 <li><p>Text with comments (<a class="reference external" href="https://github.com/pygments/pygments/issues/3113">#3113</a>)</p></li>
 </ul>
 </li>
 <li><p>Updated lexers:</p>
-<ul>
+<ul class="simple">
 <li><p>VHDL: Add the VHDL-2019 keywords <code class="docutils literal notranslate"><span class="pre">view</span></code> and <code class="docutils literal notranslate"><span class="pre">private</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3104">#3104</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3235">#3235</a>,
 reported by Paebbels)</p></li>
 </ul>
@@ -197,7 +207,7 @@ are <code class="docutils literal notranslate"><span class="pre">String.Interpol
 LDIF now also finds escapes in the middle of a DN value. The <code class="docutils literal notranslate"><span class="pre">Escape</span></code>
 shortcut was removed from <code class="docutils literal notranslate"><span class="pre">pygments.token</span></code>; use <code class="docutils literal notranslate"><span class="pre">Token.Escape</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3241">#3241</a>)</p></li>
 <li><p>Fixed superlinear regex blowup bugs and infinite loops:</p>
-<ul>
+<ul class="simple">
 <li><p>Fix quadratic running time of the DOCTYPE lookup used for guessing the
 lexer (HTML, XML and many template lexers) on text without a closing
 <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3626">#3626</a>)</p></li>
@@ -216,7 +226,7 @@ blank lines, which made <code class="docutils literal notranslate"><span class="
 </ul>
 </li>
 <li><p>Fixed bugs:</p>
-<ul>
+<ul class="simple">
 <li><p>ca65: Fix detection of ca65 assembly in <code class="docutils literal notranslate"><span class="pre">*.s</span></code> files; the analyser took a
 stray <code class="docutils literal notranslate"><span class="pre">self</span></code> argument and always scored 0 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3595">#3595</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3605">#3605</a>, reported by
 eseifert)</p></li>
