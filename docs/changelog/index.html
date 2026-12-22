@@ -167,12 +167,19 @@
 <h2>Version 2.21.1<a class="headerlink" href="#version-2-21-1" title="Link to this heading">¶</a></h2>
 <p>(not released yet)</p>
 <ul class="simple">
-<li><p>Updated lexers:</p>
+<li><p>Fixed superlinear regex blowup bugs:</p>
 <ul>
 <li><p>Docker, Easytrieve, Org: Fix super-linear regex backtracking on a keyword
-followed by a long run of whitespace</p></li>
+followed by a long run of whitespace (reported by strnaier-cmyk and
+mootez-1337)</p></li>
 <li><p>Org: Fix quadratic running time on many unterminated blocks; an unterminated
-block now extends to the end of the text</p></li>
+block now extends to the end of the text (reported by mootez-1337)</p></li>
+</ul>
+</li>
+<li><p>Fixed bugs:</p>
+<ul>
+<li><p>Docker: Fix closing brackets inside JSON string arguments of <code class="docutils literal notranslate"><span class="pre">CMD</span></code> and
+similar instructions (<a class="reference external" href="https://github.com/pygments/pygments/issues/3629">#3629</a>)</p></li>
 </ul>
 </li>
 </ul>
