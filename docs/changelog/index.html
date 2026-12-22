@@ -291,9 +291,9 @@ whitespace</p></li>
 <section id="version-2-21-0">
 <h2>Version 2.21.0<a class="headerlink" href="#version-2-21-0" title="Link to this heading">¶</a></h2>
 <p>(released August 17th, 2026)</p>
-<ul>
-<li><p>New lexers:</p>
 <ul class="simple">
+<li><p>New lexers:</p>
+<ul>
 <li><p>BitBake (<a class="reference external" href="https://github.com/pygments/pygments/issues/3103">#3103</a>)</p></li>
 <li><p>Caddyfile (<a class="reference external" href="https://github.com/pygments/pygments/issues/3225">#3225</a>)</p></li>
 <li><p>CEL (<a class="reference external" href="https://github.com/pygments/pygments/issues/3048">#3048</a>)</p></li>
@@ -304,22 +304,15 @@ whitespace</p></li>
 <ul>
 <li><p>Bash: Fix coloured keyword at the beginning of a name (<a class="reference external" href="https://github.com/pygments/pygments/issues/2926">#2926</a>)</p></li>
 <li><p>Boogie: Add missing Boogie and Civl Verifier keywords (<a class="reference external" href="https://github.com/pygments/pygments/issues/3156">#3156</a>)</p></li>
-<li><p>C#:
-- Recognize interpolated verbatim strings with either <code class="docutils literal notranslate"><span class="pre">$&#64;</span></code> or <code class="docutils literal notranslate"><span class="pre">&#64;$</span></code></p>
-<blockquote>
-<div><p>prefixes (<a class="reference external" href="https://github.com/pygments/pygments/issues/2685">#2685</a>)</p>
-</div></blockquote>
-<ul class="simple">
-<li><p>Support dollar-prefixed and multi-quote raw strings (<a class="reference external" href="https://github.com/pygments/pygments/issues/3129">#3129</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/2897">#2897</a>)</p></li>
-<li><p>Recognize <code class="docutils literal notranslate"><span class="pre">union</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3182">#3182</a>)</p></li>
-</ul>
-</li>
-<li><p>C/C++:
-- Add C23/C++26 attributes (<a class="reference external" href="https://github.com/pygments/pygments/issues/3084">#3084</a>)
-- Add more C2Y keywords (<a class="reference external" href="https://github.com/pygments/pygments/issues/3092">#3092</a>)
-- Highlight a function following a namespace body (<a class="reference external" href="https://github.com/pygments/pygments/issues/2928">#2928</a>)
-- Fix C/C++ lexer support for multiline pre-processor comments (<a class="reference external" href="https://github.com/pygments/pygments/issues/3051">#3051</a>)
-- Add <code class="docutils literal notranslate"><span class="pre">.ipp</span></code> as a file extension (<a class="reference external" href="https://github.com/pygments/pygments/issues/3141">#3141</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/1008">#1008</a>)</p></li>
+<li><p>C#: Recognize interpolated verbatim strings with either <code class="docutils literal notranslate"><span class="pre">$&#64;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&#64;$</span></code> prefixes (<a class="reference external" href="https://github.com/pygments/pygments/issues/2685">#2685</a>)</p></li>
+<li><p>C#: Support dollar-prefixed and multi-quote raw strings (<a class="reference external" href="https://github.com/pygments/pygments/issues/3129">#3129</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/2897">#2897</a>)</p></li>
+<li><p>C#: Recognize <code class="docutils literal notranslate"><span class="pre">union</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3182">#3182</a>)</p></li>
+<li><p>C/C++: Add C23/C++26 attributes (<a class="reference external" href="https://github.com/pygments/pygments/issues/3084">#3084</a>)</p></li>
+<li><p>C: Add more C2Y keywords (<a class="reference external" href="https://github.com/pygments/pygments/issues/3092">#3092</a>)</p></li>
+<li><p>C/C++: Highlight a function following a namespace body (<a class="reference external" href="https://github.com/pygments/pygments/issues/2928">#2928</a>)</p></li>
+<li><p>Fix C/C++ lexer support for multiline pre-processor comments (<a class="reference external" href="https://github.com/pygments/pygments/issues/3051">#3051</a>)</p></li>
+<li><p>C++: Add <code class="docutils literal notranslate"><span class="pre">.ipp</span></code> as a file extension (<a class="reference external" href="https://github.com/pygments/pygments/issues/3141">#3141</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/1008">#1008</a>)</p></li>
 <li><p>Clojure: Recognize named, octal and unicode character literals such as
 <code class="docutils literal notranslate"><span class="pre">\space</span></code> and <code class="docutils literal notranslate"><span class="pre">\o377</span></code> as a single token (<a class="reference external" href="https://github.com/pygments/pygments/issues/979">#979</a>)</p></li>
 <li><p>Csound: Add missing opcode parameter type letter (<a class="reference external" href="https://github.com/pygments/pygments/issues/3161">#3161</a>)</p></li>
@@ -340,9 +333,8 @@ character, so <code class="docutils literal notranslate"><span class="pre">Foo?,
 <li><p>Kusto: Recognize member-access dots in dynamic objects (<a class="reference external" href="https://github.com/pygments/pygments/issues/2779">#2779</a>)</p></li>
 <li><p>Lua: Various improvements (<a class="reference external" href="https://github.com/pygments/pygments/issues/3143">#3143</a>)</p></li>
 <li><p>Macaulay2: Update symbols to 1.26.05 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3120">#3120</a>)</p></li>
-<li><p>Markdown:
-- Highlight bold-italics (<code class="docutils literal notranslate"><span class="pre">***...***</span></code> and <code class="docutils literal notranslate"><span class="pre">___...___</span></code>) (<a class="reference external" href="https://github.com/pygments/pygments/issues/3067">#3067</a>)
-- Fix mention regex to support hyphens in usernames (<a class="reference external" href="https://github.com/pygments/pygments/issues/3139">#3139</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3135">#3135</a>)</p></li>
+<li><p>Markdown: Highlight bold-italics (<code class="docutils literal notranslate"><span class="pre">***...***</span></code> and <code class="docutils literal notranslate"><span class="pre">___...___</span></code>) (<a class="reference external" href="https://github.com/pygments/pygments/issues/3067">#3067</a>)</p></li>
+<li><p>Markdown: Fix mention regex to support hyphens in usernames (<a class="reference external" href="https://github.com/pygments/pygments/issues/3139">#3139</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3135">#3135</a>)</p></li>
 <li><p>Markdown, reStructuredText, TiddlyWiki5: Fix wrong token offsets for
 embedded code blocks (<a class="reference external" href="https://github.com/pygments/pygments/issues/3133">#3133</a>)</p></li>
 <li><p>Mathematica: Recognize <code class="docutils literal notranslate"><span class="pre">\[Name]</span></code> named-character escapes such as
@@ -351,10 +343,8 @@ embedded code blocks (<a class="reference external" href="https://github.com/pyg
 definition signatures (<a class="reference external" href="https://github.com/pygments/pygments/issues/659">#659</a>)</p></li>
 <li><p>MySQL: Require a word break after <code class="docutils literal notranslate"><span class="pre">SET</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3110">#3110</a>)</p></li>
 <li><p>PostgreSQL: Add more keywords (<a class="reference external" href="https://github.com/pygments/pygments/issues/3066">#3066</a>)</p></li>
-<li><p>Python:
-- Recognize <code class="docutils literal notranslate"><span class="pre">sentinel</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3114">#3114</a>)
-- Recognize <code class="docutils literal notranslate"><span class="pre">frozendict</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3119">#3119</a>)
-- Recognize lazy imports (<a class="reference external" href="https://github.com/pygments/pygments/issues/3115">#3115</a>)</p></li>
+<li><p>Python: Recognize <code class="docutils literal notranslate"><span class="pre">sentinel</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3114">#3114</a>), <code class="docutils literal notranslate"><span class="pre">frozendict</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3119">#3119</a>), and
+lazy imports (<a class="reference external" href="https://github.com/pygments/pygments/issues/3115">#3115</a>)</p></li>
 <li><p>reStructuredText: Allow <code class="docutils literal notranslate"><span class="pre">.</span></code> and <code class="docutils literal notranslate"><span class="pre">+</span></code> in directive/role names (<a class="reference external" href="https://github.com/pygments/pygments/issues/3085">#3085</a>)</p></li>
 <li><p>Ruby: Don’t duplicate the body of an unterminated heredoc (<a class="reference external" href="https://github.com/pygments/pygments/issues/2998">#2998</a>)</p></li>
 <li><p>Ruby: Treat <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code> after <code class="docutils literal notranslate"><span class="pre">)</span></code>, <code class="docutils literal notranslate"><span class="pre">]</span></code> or <code class="docutils literal notranslate"><span class="pre">}</span></code> as the shift operator
@@ -371,9 +361,8 @@ whitespace, so identifiers like <code class="docutils literal notranslate"><span
 are highlighted correctly (<a class="reference external" href="https://github.com/pygments/pygments/issues/2823">#2823</a>)</p></li>
 <li><p>Vala: Recognize verbatim strings before ordinary quoted strings (<a class="reference external" href="https://github.com/pygments/pygments/issues/2861">#2861</a>)</p></li>
 <li><p>Vala: Recognize conditional compilation directives (<a class="reference external" href="https://github.com/pygments/pygments/issues/2858">#2858</a>)</p></li>
-<li><p>Vim:
-- Bump the syntax file to vim 9.2 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3183">#3183</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3174">#3174</a>)
-- Small improvements to the VimScript lexer (<a class="reference external" href="https://github.com/pygments/pygments/issues/3173">#3173</a>)</p></li>
+<li><p>Vim: Bump the syntax file to vim 9.2 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3183">#3183</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3174">#3174</a>)</p></li>
+<li><p>Vim: Small improvements to the VimScript lexer (<a class="reference external" href="https://github.com/pygments/pygments/issues/3173">#3173</a>)</p></li>
 <li><p>YAML: Add <code class="docutils literal notranslate"><span class="pre">yml</span></code> alias (<a class="reference external" href="https://github.com/pygments/pygments/issues/3169">#3169</a>), recognize non-breaking spaces as valid
 scalar content (<a class="reference external" href="https://github.com/pygments/pygments/issues/2827">#2827</a>)</p></li>
 <li><p>WebAssembly: Recognize sign-extension operators (<a class="reference external" href="https://github.com/pygments/pygments/issues/2991">#2991</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3160">#3160</a>)</p></li>
@@ -381,7 +370,7 @@ scalar content (<a class="reference external" href="https://github.com/pygments/
 </ul>
 </li>
 <li><p>New styles:</p>
-<ul class="simple">
+<ul>
 <li><p>Night Owl (<a class="reference external" href="https://github.com/pygments/pygments/issues/3132">#3132</a>)</p></li>
 </ul>
 </li>
