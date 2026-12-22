@@ -193,6 +193,11 @@ hexadecimal integers and Zeek integers were lexed as floats</p></li>
 <li><p>VB.NET: Recognize hexadecimal and octal literals (<code class="docutils literal notranslate"><span class="pre">&amp;HFF</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;O77</span></code>)
 instead of lexing the <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> as an operator, and add binary literals
 (<code class="docutils literal notranslate"><span class="pre">&amp;B101</span></code>), all with digit separators (<a class="reference external" href="https://github.com/pygments/pygments/issues/3446">#3446</a>)</p></li>
+<li><p>TOML: Keep up to two quotes before the closing delimiter of a multiline
+string inside the string, so that a following comment or key is no longer
+swallowed (<a class="reference external" href="https://github.com/pygments/pygments/issues/3633">#3633</a>)</p></li>
+<li><p>Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
+(<a class="reference external" href="https://github.com/pygments/pygments/issues/1041">#1041</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3652">#3652</a>, reported by bhreinb)</p></li>
 </ul>
 </li>
 </ul>
