@@ -173,6 +173,12 @@
 <li><p>Text with comments (<a class="reference external" href="https://github.com/pygments/pygments/issues/3113">#3113</a>)</p></li>
 </ul>
 </li>
+<li><p>Updated lexers:</p>
+<ul>
+<li><p>VHDL: Add the VHDL-2019 keywords <code class="docutils literal notranslate"><span class="pre">view</span></code> and <code class="docutils literal notranslate"><span class="pre">private</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3104">#3104</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3235">#3235</a>,
+reported by Paebbels)</p></li>
+</ul>
+</li>
 <li><p>Use a module-level <code class="docutils literal notranslate"><span class="pre">__getattr__</span></code> for the lazy lexer and formatter modules,
 so that static type checkers understand them (<a class="reference external" href="https://github.com/pygments/pygments/issues/2962">#2962</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3260">#3260</a>, reported by
 adamchainz)</p></li>
@@ -213,6 +219,8 @@ string inside the string, so that a following comment or key is no longer
 swallowed (<a class="reference external" href="https://github.com/pygments/pygments/issues/3633">#3633</a>)</p></li>
 <li><p>Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/1041">#1041</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3652">#3652</a>, reported by bhreinb)</p></li>
+<li><p>Mason, Myghty: End <code class="docutils literal notranslate"><span class="pre">&lt;%args&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;%def</span> <span class="pre">.foo&gt;</span></code> and other blocks at their
+closing tags, and fix cubic running time on many blocks (<a class="reference external" href="https://github.com/pygments/pygments/issues/3616">#3616</a>)</p></li>
 </ul>
 </li>
 </ul>
