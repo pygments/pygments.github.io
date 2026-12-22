@@ -186,6 +186,8 @@ lexer (HTML, XML and many template lexers) on text without a closing
 <li><p>Objective-J, JSLT, reStructuredText, Perl: Fix exponential regex
 backtracking on runs of backslashes in <code class="docutils literal notranslate"><span class="pre">&lt;...&gt;</span></code> include paths, JSLT
 import paths, field list names and <code class="docutils literal notranslate"><span class="pre">s!...!...!</span></code> substitutions (<a class="reference external" href="https://github.com/pygments/pygments/issues/3228">#3228</a>)</p></li>
+<li><p>Fix quadratic running time of the vim modeline detection used for
+guessing the lexer on lines with many <code class="docutils literal notranslate"><span class="pre">vi:</span></code> or <code class="docutils literal notranslate"><span class="pre">vim:</span></code> starts (<a class="reference external" href="https://github.com/pygments/pygments/issues/3410">#3410</a>)</p></li>
 </ul>
 </li>
 <li><p>Fixed bugs:</p>
