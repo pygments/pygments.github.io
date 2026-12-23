@@ -205,6 +205,9 @@ it allows escaping to LaTeX in string literals on the command line (<a class="re
 <a class="reference external" href="https://github.com/pygments/pygments/issues/1486">#1486</a>, suggested by cykerway)</p></li>
 <li><p>New LaTeX formatter option <code class="docutils literal notranslate"><span class="pre">docclassoptions</span></code> for the options of the
 <code class="docutils literal notranslate"><span class="pre">\documentclass</span></code> of a full document (<a class="reference external" href="https://github.com/pygments/pygments/issues/2529">#2529</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3523">#3523</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_lexer_for_mimetype</span></code> now ignores the case of the requested MIME type,
+so that for example the body of an HTTP response with
+<code class="docutils literal notranslate"><span class="pre">Content-Type:</span> <span class="pre">Application/JSON</span></code> is highlighted (<a class="reference external" href="https://github.com/pygments/pygments/issues/3555">#3555</a>)</p></li>
 <li><p>Fixed and updated lexers:</p>
 <ul class="simple">
 <li><p>AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,

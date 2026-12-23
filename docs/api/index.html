@@ -217,7 +217,8 @@ methods to figure out which one is more appropriate.</p>
 <dt class="sig sig-object py" id="pygments.lexers.get_lexer_for_mimetype">
 <span class="sig-prename descclassname"><span class="pre">pygments.lexers.</span></span><span class="sig-name descname"><span class="pre">get_lexer_for_mimetype</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_mime</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygments.lexers.get_lexer_for_mimetype" title="Link to this definition">¶</a></dt>
 <dd><p>Return a <cite>Lexer</cite> subclass instance that has <cite>mime</cite> in its mimetype
-list. The lexer is given the <cite>options</cite> at its instantiation.</p>
+list. The lexer is given the <cite>options</cite> at its instantiation.
+MIME types are matched case-insensitively.</p>
 <p>Will raise <a class="reference internal" href="#pygments.util.ClassNotFound" title="pygments.util.ClassNotFound"><code class="xref py py-exc docutils literal notranslate"><span class="pre">pygments.util.ClassNotFound</span></code></a> if not lexer for that mimetype
 is found.</p>
 </dd></dl>
@@ -393,7 +394,9 @@ e.g. every lexer for HTML and a template language should include
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pygments.lexer.Lexer.mimetypes">
 <span class="sig-name descname"><span class="pre">mimetypes</span></span><a class="headerlink" href="#pygments.lexer.Lexer.mimetypes" title="Link to this definition">¶</a></dt>
-<dd><p>A list of MIME types for content that can be lexed with this lexer.</p>
+<dd><p>A list of MIME types for content that can be lexed with this lexer.
+They must be lowercase, since the lookup ignores the case of the
+requested MIME type.</p>
 </dd></dl>
 
 <dl class="py attribute">
