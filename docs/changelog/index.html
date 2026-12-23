@@ -244,6 +244,9 @@ between digits (<a class="reference external" href="https://github.com/pygments/
 so that grammars were not detected by <code class="docutils literal notranslate"><span class="pre">guess_lexer</span></code>, and the target
 detection of the Objective-C variant (<a class="reference external" href="https://github.com/pygments/pygments/issues/3596">#3596</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3599">#3599</a>)</p></li>
 <li><p>Bash: End a comment inside backticks at the closing backtick (<a class="reference external" href="https://github.com/pygments/pygments/issues/983">#983</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3518">#3518</a>)</p></li>
+<li><p>Bash Session: Recognize BusyBox path prompts (<code class="docutils literal notranslate"><span class="pre">/var/log</span> <span class="pre">#</span> <span class="pre">ls</span></code>) and
+prompts that follow a <code class="docutils literal notranslate"><span class="pre">[...]</span></code> prefix without a space, and lex the
+prompt regex in a more readable layout (<a class="reference external" href="https://github.com/pygments/pygments/issues/3194">#3194</a>)</p></li>
 <li><p>ca65: Fix detection of ca65 assembly in <code class="docutils literal notranslate"><span class="pre">*.s</span></code> files; the analyser took a
 stray <code class="docutils literal notranslate"><span class="pre">self</span></code> argument and always scored 0 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3595">#3595</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3605">#3605</a>, reported by
 eseifert)</p></li>
