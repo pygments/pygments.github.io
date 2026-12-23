@@ -323,6 +323,9 @@ property name as interpolation, not as an ID selector (<a class="reference exter
 <li><p>SystemVerilog: Fix lexing of DPI imports such as <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">&quot;DPI-C&quot;</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2765">#2765</a>)</p></li>
 <li><p>Tcl: Allow any character except <code class="docutils literal notranslate"><span class="pre">}</span></code> in <code class="docutils literal notranslate"><span class="pre">${name}</span></code> variables (<a class="reference external" href="https://github.com/pygments/pygments/issues/965">#965</a>,
 <a class="reference external" href="https://github.com/pygments/pygments/issues/3398">#3398</a>)</p></li>
+<li><p>Tcl: Lex backslash substitutions such as <code class="docutils literal notranslate"><span class="pre">\n</span></code>, <code class="docutils literal notranslate"><span class="pre">\$</span></code>, <code class="docutils literal notranslate"><span class="pre">\}</span></code>, octal and
+<code class="docutils literal notranslate"><span class="pre">\x</span></code>/<code class="docutils literal notranslate"><span class="pre">\u</span></code> escapes as escapes, and a lone <code class="docutils literal notranslate"><span class="pre">$</span></code> as text, and not as
+errors (<a class="reference external" href="https://github.com/pygments/pygments/issues/2686">#2686</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3378">#3378</a>)</p></li>
 <li><p>TOML: Keep up to two quotes before the closing delimiter of a multiline
 string inside the string, so that a following comment or key is no longer
 swallowed (<a class="reference external" href="https://github.com/pygments/pygments/issues/3633">#3633</a>)</p></li>
