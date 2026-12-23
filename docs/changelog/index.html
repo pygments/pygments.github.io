@@ -252,6 +252,8 @@ detection of the Objective-C variant (<a class="reference external" href="https:
 <li><p>Archetype (cADL): Lex the tilde operator <code class="docutils literal notranslate"><span class="pre">∼</span></code> (U+223C); a typo in the
 escape made the rule match a control character followed by <code class="docutils literal notranslate"><span class="pre">C</span></code></p></li>
 <li><p>Bash: End a comment inside backticks at the closing backtick (<a class="reference external" href="https://github.com/pygments/pygments/issues/983">#983</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3518">#3518</a>)</p></li>
+<li><p>Bash: Highlight history expansion (<code class="docutils literal notranslate"><span class="pre">!!</span></code>, <code class="docutils literal notranslate"><span class="pre">!$</span></code>, <code class="docutils literal notranslate"><span class="pre">!n</span></code>, <code class="docutils literal notranslate"><span class="pre">!?string?</span></code>
+and the other forms from the Bash manual) as interpolation (<a class="reference external" href="https://github.com/pygments/pygments/issues/2721">#2721</a>)</p></li>
 <li><p>Bash, Fish, Tcsh: End a here-document at the line that contains only the
 delimiter, and not at the first occurrence of the delimiter in its body;
 with <code class="docutils literal notranslate"><span class="pre">&lt;&lt;-</span></code> the delimiter may be indented with tabs, and a here-document
