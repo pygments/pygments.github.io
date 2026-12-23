@@ -261,6 +261,9 @@ token type for their own escape syntax and so could inject LaTeX into the
 output (<a class="reference external" href="https://github.com/pygments/pygments/issues/3241">#3241</a>)</p></li>
 <li><p>Groff formatter: Write Unicode code points above U+FFFF with the four to
 six hexadecimal digits groff accepts, instead of eight (<a class="reference external" href="https://github.com/pygments/pygments/issues/3291">#3291</a>)</p></li>
+<li><p>ANTLR: Fix <code class="docutils literal notranslate"><span class="pre">analyse_text</span></code> returning match objects instead of scores,
+so that grammars were not detected by <code class="docutils literal notranslate"><span class="pre">guess_lexer</span></code>, and the target
+detection of the Objective-C variant (<a class="reference external" href="https://github.com/pygments/pygments/issues/3596">#3596</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3599">#3599</a>)</p></li>
 </ul>
 </li>
 </ul>
