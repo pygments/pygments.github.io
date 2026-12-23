@@ -208,6 +208,9 @@ for the verbatim LaTeX of <code class="docutils literal notranslate"><span class
 are <code class="docutils literal notranslate"><span class="pre">String.Interpol</span></code> and escapes in DN values are <code class="docutils literal notranslate"><span class="pre">String.Escape</span></code>, and
 LDIF now also finds escapes in the middle of a DN value. The <code class="docutils literal notranslate"><span class="pre">Escape</span></code>
 shortcut was removed from <code class="docutils literal notranslate"><span class="pre">pygments.token</span></code>; use <code class="docutils literal notranslate"><span class="pre">Token.Escape</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3241">#3241</a>)</p></li>
+<li><p>New LaTeX formatter option <code class="docutils literal notranslate"><span class="pre">escapeinstr</span></code>: together with <code class="docutils literal notranslate"><span class="pre">escapeinside</span></code>
+it allows escaping to LaTeX in string literals on the command line (<a class="reference external" href="https://github.com/pygments/pygments/issues/1485">#1485</a>,
+<a class="reference external" href="https://github.com/pygments/pygments/issues/1486">#1486</a>, suggested by cykerway)</p></li>
 <li><p>Fixed superlinear regex blowup bugs and infinite loops:</p>
 <ul class="simple">
 <li><p>Fix quadratic running time of the DOCTYPE lookup used for guessing the

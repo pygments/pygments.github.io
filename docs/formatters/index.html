@@ -766,11 +766,20 @@ is, <code class="docutils literal notranslate"><span class="pre">'$...$'</span><
 </dd>
 <dt><cite>escapeinside</cite></dt><dd><p>If set to a string of length 2, enables escaping to LaTeX. Text
 delimited by these 2 characters is read as LaTeX code and
-typeset accordingly. It has no effect in string literals. It has
-no effect in comments if <cite>texcomments</cite> or <cite>mathescape</cite> is
-set. (default: <code class="docutils literal notranslate"><span class="pre">''</span></code>).</p>
+typeset accordingly. It has no effect in string literals unless
+<cite>escapeinstr</cite> is set. It has no effect in comments if <cite>texcomments</cite>
+or <cite>mathescape</cite> is set. (default: <code class="docutils literal notranslate"><span class="pre">''</span></code>).</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.0.</span></p>
+</div>
+</dd>
+<dt><cite>escapeinstr</cite></dt><dd><p>If set to <code class="docutils literal notranslate"><span class="pre">True</span></code>, <cite>escapeinside</cite> also works in string literals. The
+delimiters are searched in the whole text, not only inside one string,
+so they should not otherwise occur in strings. Like <cite>escapeinside</cite> in
+code, this is done by <cite>LatexEmbeddedLexer</cite>, which the command line
+uses (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>).</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
 </div>
 </dd>
 <dt><cite>envname</cite></dt><dd><p>Allows you to pick an alternative environment name replacing Verbatim.
