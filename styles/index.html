@@ -200,6 +200,28 @@ result = <span style="color: #2C2CFF">sum</span>(Math.fib(<span style="color: #2
     </div>
 
     <div>
+    <h3 id="tomorrow-night-eighties">tomorrow-night-eighties</h3>
+    <div class="highlight" style="background: #2d2d2d"><pre style="line-height: 125%;"><span></span><span style="color: #6CC">from</span><span style="color: #CCC"> </span><span style="color: #FC6">collections.abc</span><span style="color: #CCC"> </span><span style="color: #6CC">import</span> <span style="color: #CCC">Iterator</span>
+
+
+<span style="color: #999"># This is an example</span>
+<span style="color: #C9C">class</span><span style="color: #CCC"> </span><span style="color: #FC6">Math</span><span style="color: #CCC">:</span>
+    <span style="color: #6CC">@staticmethod</span>
+    <span style="color: #C9C">def</span><span style="color: #CCC"> </span><span style="color: #69C">fib</span><span style="color: #CCC">(n:</span> <span style="color: #CCC">int)</span> <span style="color: #6CC">-&gt;</span> <span style="color: #CCC">Iterator[int]:</span>
+<span style="color: #CCC">        </span><span style="color: #999">"""Fibonacci series up to n."""</span>
+        <span style="color: #CCC">a,</span> <span style="color: #CCC">b</span> <span style="color: #6CC">=</span> <span style="color: #F99157">0</span><span style="color: #CCC">,</span> <span style="color: #F99157">1</span>
+        <span style="color: #C9C">while</span> <span style="color: #CCC">a</span> <span style="color: #6CC">&lt;</span> <span style="color: #CCC">n:</span>
+            <span style="color: #C9C">yield</span> <span style="color: #CCC">a</span>
+            <span style="color: #CCC">a,</span> <span style="color: #CCC">b</span> <span style="color: #6CC">=</span> <span style="color: #CCC">b,</span> <span style="color: #CCC">a</span> <span style="color: #6CC">+</span> <span style="color: #CCC">b</span>
+
+
+<span style="color: #CCC">result</span> <span style="color: #6CC">=</span> <span style="color: #CCC">sum(Math</span><span style="color: #6CC">.</span><span style="color: #CCC">fib(</span><span style="color: #F99157">42</span><span style="color: #CCC">))</span>
+<span style="color: #CCC">print(</span><span style="color: #9C9">f"The answer is </span><span style="color: #F99157">{</span><span style="color: #CCC">result</span><span style="color: #F99157">}</span><span style="color: #9C9">"</span><span style="color: #CCC">)</span>
+</pre></div>
+
+    </div>
+
+    <div>
     <h3 id="monokai">monokai</h3>
     <div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><span style="color: #FF4689">from</span><span style="color: #F8F8F2"> collections.abc </span><span style="color: #FF4689">import</span> <span style="color: #F8F8F2">Iterator</span>
 
