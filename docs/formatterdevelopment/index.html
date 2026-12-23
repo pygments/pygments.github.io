@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Write your own formatter &#8212; Pygments</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8c9d446b" />
     <link rel="stylesheet" type="text/css" href="../../_static/pygments14.css?v=410ebd58" />
     <script src="../../_static/documentation_options.js?v=10c9a794"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -128,27 +128,51 @@ method.</p>
 <h2>Styles<a class="headerlink" href="#styles" title="Link to this heading">¶</a></h2>
 <p>Styles aren’t instantiated but their metaclass provides some class functions
 so that you can access the style definitions easily.</p>
-<p>Styles are iterable and yield tuples in the form <code class="docutils literal notranslate"><span class="pre">(ttype,</span> <span class="pre">d)</span></code> where <cite>ttype</cite>
-is a token and <cite>d</cite> is a dict with the following keys:</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">iter_styles()</span></code> method yields tuples in the form <code class="docutils literal notranslate"><span class="pre">(ttype,</span> <span class="pre">s)</span></code> where
+<cite>ttype</cite> is a token and <cite>s</cite> is a <code class="xref py py-class docutils literal notranslate"><span class="pre">pygments.style.TokenStyle</span></code> with the
+following attributes; <code class="docutils literal notranslate"><span class="pre">token_style(ttype)</span></code> returns the same for a single
+token, and for a token type that the style does not define, for the nearest
+parent token type that it defines:</p>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">'color'</span></code></dt><dd><p>Hexadecimal color value (eg: <code class="docutils literal notranslate"><span class="pre">'ff0000'</span></code> for red) or <cite>None</cite> if not
-defined.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">color</span></code></dt><dd><p>RGB color value (eg: <code class="docutils literal notranslate"><span class="pre">'#ff0000'</span></code> for red) or <cite>None</cite> if not defined.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">'bold'</span></code></dt><dd><p><cite>True</cite> if the value should be bold</p>
+<dt><code class="docutils literal notranslate"><span class="pre">bold</span></code></dt><dd><p><cite>True</cite> if the value should be bold</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">'italic'</span></code></dt><dd><p><cite>True</cite> if the value should be italic</p>
+<dt><code class="docutils literal notranslate"><span class="pre">italic</span></code></dt><dd><p><cite>True</cite> if the value should be italic</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">'underline'</span></code></dt><dd><p><cite>True</cite> if the value should be underlined</p>
+<dt><code class="docutils literal notranslate"><span class="pre">underline</span></code></dt><dd><p><cite>True</cite> if the value should be underlined</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">'bgcolor'</span></code></dt><dd><p>Hexadecimal color value for the background (eg: <code class="docutils literal notranslate"><span class="pre">'eeeeeee'</span></code> for light
-gray) or <cite>None</cite> if not defined.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">bgcolor</span></code></dt><dd><p>RGB color value for the background (eg: <code class="docutils literal notranslate"><span class="pre">'#eeeeee'</span></code> for light gray) or
+<cite>None</cite> if not defined.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">'border'</span></code></dt><dd><p>Hexadecimal color value for the border (eg: <code class="docutils literal notranslate"><span class="pre">'0000aa'</span></code> for a dark
-blue) or <cite>None</cite> for no border.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">border</span></code></dt><dd><p>RGB color value for the border (eg: <code class="docutils literal notranslate"><span class="pre">'#0000aa'</span></code> for a dark blue) or
+<cite>None</cite> for no border.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">roman</span></code>, <code class="docutils literal notranslate"><span class="pre">sans</span></code>, <code class="docutils literal notranslate"><span class="pre">mono</span></code></dt><dd><p><cite>True</cite> if the value should be in a serif, sans-serif or monospaced font</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ansicolor</span></code>, <code class="docutils literal notranslate"><span class="pre">bgansicolor</span></code></dt><dd><p>The name of the color (eg: <code class="docutils literal notranslate"><span class="pre">'ansired'</span></code>) if the style gives the color or
+the background color as an ANSI color, otherwise <cite>None</cite>; the colors
+themselves are then the RGB values of the ANSI colors.</p>
 </dd>
 </dl>
-<p>Additional keys might appear in the future, formatters should ignore all keys
-they don’t support.</p>
+<p>A color is an RGB value (<code class="docutils literal notranslate"><span class="pre">'#rrggbb'</span></code>), or <cite>None</cite> if it is not defined or has
+no RGB value. A formatter for a format that knows CSS colors can pass
+<code class="docutils literal notranslate"><span class="pre">css_colors=True</span></code> to <code class="docutils literal notranslate"><span class="pre">iter_styles()</span></code> and <code class="docutils literal notranslate"><span class="pre">token_style()</span></code> to get the CSS
+values such as <code class="docutils literal notranslate"><span class="pre">'transparent'</span></code> or <code class="docutils literal notranslate"><span class="pre">'var(--text)'</span></code> as well, and an RGB value
+in its shortest form (<code class="docutils literal notranslate"><span class="pre">'#F00'</span></code>).</p>
+<p>The colors that apply to the style as a whole, such as the background of the
+code, are returned by <code class="docutils literal notranslate"><span class="pre">global_colors()</span></code>, again with the argument
+<code class="docutils literal notranslate"><span class="pre">css_colors</span></code>, as a <code class="xref py py-class docutils literal notranslate"><span class="pre">pygments.style.GlobalColors</span></code> with the attributes
+<code class="docutils literal notranslate"><span class="pre">background_color</span></code>, <code class="docutils literal notranslate"><span class="pre">highlight_color</span></code>, <code class="docutils literal notranslate"><span class="pre">line_number_color</span></code>,
+<code class="docutils literal notranslate"><span class="pre">line_number_background_color</span></code>, <code class="docutils literal notranslate"><span class="pre">line_number_special_color</span></code> and
+<code class="docutils literal notranslate"><span class="pre">line_number_special_background_color</span></code>.</p>
+<p>Additional attributes might appear in the future, formatters should ignore all
+attributes they don’t support.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 2.22: </span>Styles used to be iterable and yield dictionaries with the keys
+<code class="docutils literal notranslate"><span class="pre">'color'</span></code>, <code class="docutils literal notranslate"><span class="pre">'bgcolor'</span></code> and so on, in which an RGB value was without the
+<code class="docutils literal notranslate"><span class="pre">#</span></code>. This, <code class="docutils literal notranslate"><span class="pre">style_for_token()</span></code> and <code class="docutils literal notranslate"><span class="pre">list_styles()</span></code> are deprecated.</p>
+</div>
 </section>
 <section id="html-3-2-formatter">
 <h2>HTML 3.2 Formatter<a class="headerlink" href="#html-3-2-formatter" title="Link to this heading">¶</a></h2>
@@ -167,22 +191,22 @@ style this formatter isn’t in the standard library ;-)</p>
         <span class="c1"># method later</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">styles</span> <span class="o">=</span> <span class="p">{}</span>
 
-        <span class="c1"># we iterate over the `_styles` attribute of a style item</span>
-        <span class="c1"># that contains the parsed style values.</span>
-        <span class="k">for</span> <span class="n">token</span><span class="p">,</span> <span class="n">style</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">style</span><span class="p">:</span>
+        <span class="c1"># iter_styles() yields the parsed style of every token as a</span>
+        <span class="c1"># TokenStyle dataclass.  A color is '#rrggbb', or None if it has</span>
+        <span class="c1"># no RGB value.  A format that knows CSS colors can pass</span>
+        <span class="c1"># css_colors=True to also get values such as 'transparent'.</span>
+        <span class="k">for</span> <span class="n">token</span><span class="p">,</span> <span class="n">style</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">iter_styles</span><span class="p">():</span>
             <span class="n">start</span> <span class="o">=</span> <span class="n">end</span> <span class="o">=</span> <span class="s1">''</span>
-            <span class="c1"># a style item is a tuple in the following form:</span>
-            <span class="c1"># colors are readily specified in hex: 'RRGGBB'</span>
-            <span class="k">if</span> <span class="n">style</span><span class="p">[</span><span class="s1">'color'</span><span class="p">]:</span>
-                <span class="n">start</span> <span class="o">+=</span> <span class="s1">'&lt;font color="#</span><span class="si">%s</span><span class="s1">"&gt;'</span> <span class="o">%</span> <span class="n">style</span><span class="p">[</span><span class="s1">'color'</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">style</span><span class="o">.</span><span class="n">color</span><span class="p">:</span>
+                <span class="n">start</span> <span class="o">+=</span> <span class="s1">'&lt;font color="</span><span class="si">%s</span><span class="s1">"&gt;'</span> <span class="o">%</span> <span class="n">style</span><span class="o">.</span><span class="n">color</span>
                 <span class="n">end</span> <span class="o">=</span> <span class="s1">'&lt;/font&gt;'</span> <span class="o">+</span> <span class="n">end</span>
-            <span class="k">if</span> <span class="n">style</span><span class="p">[</span><span class="s1">'bold'</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="n">style</span><span class="o">.</span><span class="n">bold</span><span class="p">:</span>
                 <span class="n">start</span> <span class="o">+=</span> <span class="s1">'&lt;b&gt;'</span>
                 <span class="n">end</span> <span class="o">=</span> <span class="s1">'&lt;/b&gt;'</span> <span class="o">+</span> <span class="n">end</span>
-            <span class="k">if</span> <span class="n">style</span><span class="p">[</span><span class="s1">'italic'</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="n">style</span><span class="o">.</span><span class="n">italic</span><span class="p">:</span>
                 <span class="n">start</span> <span class="o">+=</span> <span class="s1">'&lt;i&gt;'</span>
                 <span class="n">end</span> <span class="o">=</span> <span class="s1">'&lt;/i&gt;'</span> <span class="o">+</span> <span class="n">end</span>
-            <span class="k">if</span> <span class="n">style</span><span class="p">[</span><span class="s1">'underline'</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="n">style</span><span class="o">.</span><span class="n">underline</span><span class="p">:</span>
                 <span class="n">start</span> <span class="o">+=</span> <span class="s1">'&lt;u&gt;'</span>
                 <span class="n">end</span> <span class="o">=</span> <span class="s1">'&lt;/u&gt;'</span> <span class="o">+</span> <span class="n">end</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">styles</span><span class="p">[</span><span class="n">token</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span>

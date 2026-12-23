@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Pygments changelog &#8212; Pygments</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8c9d446b" />
     <link rel="stylesheet" type="text/css" href="../../_static/pygments14.css?v=410ebd58" />
     <script src="../../_static/documentation_options.js?v=10c9a794"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -223,8 +223,28 @@ it allows escaping to LaTeX in string literals on the command line (<a class="re
 <a class="reference external" href="https://github.com/pygments/pygments/issues/1486">#1486</a>, suggested by cykerway)</p></li>
 <li><p>New LaTeX formatter option <code class="docutils literal notranslate"><span class="pre">docclassoptions</span></code> for the options of the
 <code class="docutils literal notranslate"><span class="pre">\documentclass</span></code> of a full document (<a class="reference external" href="https://github.com/pygments/pygments/issues/2529">#2529</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3523">#3523</a>)</p></li>
+<li><p>Image, LaTeX, RTF: No longer fail on a style color that has no RGB value,
+such as <code class="docutils literal notranslate"><span class="pre">transparent</span></code>, <code class="docutils literal notranslate"><span class="pre">var(...)</span></code> or <code class="docutils literal notranslate"><span class="pre">calc(...)</span></code>, or on an ANSI
+color name or a three-digit color in a border, the background, the
+highlight or the line numbers. The color is ignored, or in the case of the
+ANSI name converted to its RGB value (<a class="reference external" href="https://github.com/pygments/pygments/issues/3639">#3639</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3640">#3640</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3646">#3646</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3665">#3665</a>)</p></li>
+<li><p>Terminal256: Ignore such a style color, which used to be black</p></li>
+<li><p>Groff, Pango markup, BBCode: Do not write such a style color into the
+output</p></li>
+<li><p>SVG: Write such a style color as it is, instead of with a <code class="docutils literal notranslate"><span class="pre">#</span></code> in front</p></li>
+<li><p>HTML: Write every color in the CSS in the same short form, such as
+<code class="docutils literal notranslate"><span class="pre">#FFF</span></code> instead of <code class="docutils literal notranslate"><span class="pre">#ffffff</span></code>; only the colors of tokens used to be
+written like this, and not the background and line number colors</p></li>
+<li><p>RTF: Look up the style of each token type only once</p></li>
 </ul>
 </li>
+<li><p>Styles: The new methods <code class="docutils literal notranslate"><span class="pre">token_style()</span></code>, <code class="docutils literal notranslate"><span class="pre">iter_styles()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">global_colors()</span></code> return the style of a token, of all tokens and the colors
+of the style as a whole as dataclasses, with RGB colors as <code class="docutils literal notranslate"><span class="pre">#rrggbb</span></code>. A
+color that is not RGB is <code class="docutils literal notranslate"><span class="pre">None</span></code>, unless <code class="docutils literal notranslate"><span class="pre">css_colors=True</span></code> is passed,
+which also allows CSS values such as <code class="docutils literal notranslate"><span class="pre">transparent</span></code> and writes RGB colors in
+the shortest form. <code class="docutils literal notranslate"><span class="pre">style_for_token()</span></code>, <code class="docutils literal notranslate"><span class="pre">list_styles()</span></code> and iterating
+over a style object directly are deprecated.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">get_lexer_for_mimetype</span></code> now ignores the case of the requested MIME type,
 so that for example the body of an HTTP response with
 <code class="docutils literal notranslate"><span class="pre">Content-Type:</span> <span class="pre">Application/JSON</span></code> is highlighted (<a class="reference external" href="https://github.com/pygments/pygments/issues/3555">#3555</a>)</p></li>
