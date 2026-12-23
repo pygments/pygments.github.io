@@ -183,22 +183,6 @@ ZainabMehmut and WesR).</p>
 <li><p>Text with comments (<a class="reference external" href="https://github.com/pygments/pygments/issues/3113">#3113</a>)</p></li>
 </ul>
 </li>
-<li><p>Updated lexers:</p>
-<ul class="simple">
-<li><p>Bash: End a comment inside backticks at the closing backtick (<a class="reference external" href="https://github.com/pygments/pygments/issues/983">#983</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3518">#3518</a>)</p></li>
-<li><p>G-code: Recognize decimal command numbers such as <code class="docutils literal notranslate"><span class="pre">G38.2</span></code> and <code class="docutils literal notranslate"><span class="pre">G90.1</span></code>
-(<a class="reference external" href="https://github.com/pygments/pygments/issues/3657">#3657</a>)</p></li>
-<li><p>Gherkin: Highlight indented feature headings.</p></li>
-<li><p>JavaScript, TypeScript, JSX: Highlight escape sequences in strings and
-template literals as <code class="docutils literal notranslate"><span class="pre">String.Escape</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/1781">#1781</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3607">#3607</a>)</p></li>
-<li><p>Less: Lex the values of variable definitions and the variable references
-in values; a hex color in a variable is no longer an ID selector</p></li>
-<li><p>LilyPond: Lex bass figures and their modifiers, such as <code class="docutils literal notranslate"><span class="pre">\\</span></code> and <code class="docutils literal notranslate"><span class="pre">/</span></code>,
-inside angle brackets that start with a number (<a class="reference external" href="https://github.com/pygments/pygments/issues/2285">#2285</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3635">#3635</a>)</p></li>
-<li><p>VHDL: Add the VHDL-2019 keywords <code class="docutils literal notranslate"><span class="pre">view</span></code> and <code class="docutils literal notranslate"><span class="pre">private</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3104">#3104</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3235">#3235</a>,
-reported by Paebbels)</p></li>
-</ul>
-</li>
 <li><p>Use a module-level <code class="docutils literal notranslate"><span class="pre">__getattr__</span></code> for the lazy lexer and formatter modules,
 so that static type checkers understand them (<a class="reference external" href="https://github.com/pygments/pygments/issues/2962">#2962</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3260">#3260</a>, reported by
 adamchainz)</p></li>
@@ -219,6 +203,62 @@ shortcut was removed from <code class="docutils literal notranslate"><span class
 <li><p>New LaTeX formatter option <code class="docutils literal notranslate"><span class="pre">escapeinstr</span></code>: together with <code class="docutils literal notranslate"><span class="pre">escapeinside</span></code>
 it allows escaping to LaTeX in string literals on the command line (<a class="reference external" href="https://github.com/pygments/pygments/issues/1485">#1485</a>,
 <a class="reference external" href="https://github.com/pygments/pygments/issues/1486">#1486</a>, suggested by cykerway)</p></li>
+<li><p>Fixed and updated lexers:</p>
+<ul class="simple">
+<li><p>AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
+WebAssembly, Zeek: Fix number literals. An unescaped <code class="docutils literal notranslate"><span class="pre">.</span></code> in the number
+rules matched any character, and in several lexers the rule for floats
+was never reached because the rule for integers came first. WebAssembly
+hexadecimal integers and Zeek integers were lexed as floats</p></li>
+<li><p>Angular2, Django/Jinja, Handlebars, Smarty, Twig: Lex complete numeric
+literals; multi-digit integers, hexadecimal numbers and exponents such as
+<code class="docutils literal notranslate"><span class="pre">1e-10</span></code> were split into several tokens. Django/Jinja also accept <code class="docutils literal notranslate"><span class="pre">_</span></code>
+between digits (<a class="reference external" href="https://github.com/pygments/pygments/issues/3631">#3631</a>)</p></li>
+<li><p>ANTLR: Fix <code class="docutils literal notranslate"><span class="pre">analyse_text</span></code> returning match objects instead of scores,
+so that grammars were not detected by <code class="docutils literal notranslate"><span class="pre">guess_lexer</span></code>, and the target
+detection of the Objective-C variant (<a class="reference external" href="https://github.com/pygments/pygments/issues/3596">#3596</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3599">#3599</a>)</p></li>
+<li><p>Bash: End a comment inside backticks at the closing backtick (<a class="reference external" href="https://github.com/pygments/pygments/issues/983">#983</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3518">#3518</a>)</p></li>
+<li><p>ca65: Fix detection of ca65 assembly in <code class="docutils literal notranslate"><span class="pre">*.s</span></code> files; the analyser took a
+stray <code class="docutils literal notranslate"><span class="pre">self</span></code> argument and always scored 0 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3595">#3595</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3605">#3605</a>, reported by
+eseifert)</p></li>
+<li><p>Crystal, Terraform: Don’t duplicate the body of an unterminated heredoc;
+Terraform: Keep the whitespace between <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code> and the heredoc delimiter
+(<a class="reference external" href="https://github.com/pygments/pygments/issues/3316">#3316</a>)</p></li>
+<li><p>CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
+one token, and only hexadecimal digits after <code class="docutils literal notranslate"><span class="pre">#</span></code> as a hex color (<a class="reference external" href="https://github.com/pygments/pygments/issues/3609">#3609</a>)</p></li>
+<li><p>Docker: Recognize the <code class="docutils literal notranslate"><span class="pre">--platform</span></code> option of <code class="docutils literal notranslate"><span class="pre">FROM</span></code> before the base
+image (<a class="reference external" href="https://github.com/pygments/pygments/issues/3622">#3622</a>)</p></li>
+<li><p>G-code: Recognize decimal command numbers such as <code class="docutils literal notranslate"><span class="pre">G38.2</span></code> and <code class="docutils literal notranslate"><span class="pre">G90.1</span></code>
+(<a class="reference external" href="https://github.com/pygments/pygments/issues/3657">#3657</a>)</p></li>
+<li><p>Gherkin: Highlight indented feature headings.</p></li>
+<li><p>Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
+(<a class="reference external" href="https://github.com/pygments/pygments/issues/1041">#1041</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3652">#3652</a>, reported by bhreinb)</p></li>
+<li><p>JavaScript, TypeScript, JSX: Highlight escape sequences in strings and
+template literals as <code class="docutils literal notranslate"><span class="pre">String.Escape</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/1781">#1781</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3607">#3607</a>)</p></li>
+<li><p>Less: Lex the values of variable definitions and the variable references
+in values; a hex color in a variable is no longer an ID selector</p></li>
+<li><p>LilyPond: Lex bass figures and their modifiers, such as <code class="docutils literal notranslate"><span class="pre">\\</span></code> and <code class="docutils literal notranslate"><span class="pre">/</span></code>,
+inside angle brackets that start with a number (<a class="reference external" href="https://github.com/pygments/pygments/issues/2285">#2285</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3635">#3635</a>)</p></li>
+<li><p>Mason, Myghty: End <code class="docutils literal notranslate"><span class="pre">&lt;%args&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;%def</span> <span class="pre">.foo&gt;</span></code> and other blocks at their
+closing tags, and fix cubic running time on many blocks (<a class="reference external" href="https://github.com/pygments/pygments/issues/3616">#3616</a>)</p></li>
+<li><p>RawTokenLexer: Reject token names that are not identifiers, since the
+formatters copy them unescaped into their output (HTML class attributes,
+the LaTeX <code class="docutils literal notranslate"><span class="pre">\PY{...}</span></code> argument) (<a class="reference external" href="https://github.com/pygments/pygments/issues/3590">#3590</a>)</p></li>
+<li><p>Sass, SCSS: Lex interpolation (<code class="docutils literal notranslate"><span class="pre">#{...}</span></code>) after a selector part or in a
+property name as interpolation, not as an ID selector (<a class="reference external" href="https://github.com/pygments/pygments/issues/957">#957</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3630">#3630</a>)</p></li>
+<li><p>SystemVerilog: Fix lexing of DPI imports such as <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">&quot;DPI-C&quot;</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2765">#2765</a>)</p></li>
+<li><p>TOML: Keep up to two quotes before the closing delimiter of a multiline
+string inside the string, so that a following comment or key is no longer
+swallowed (<a class="reference external" href="https://github.com/pygments/pygments/issues/3633">#3633</a>)</p></li>
+<li><p>VB.NET: Lex decimal literals with digit separators (<code class="docutils literal notranslate"><span class="pre">1_000_000L</span></code>,
+<code class="docutils literal notranslate"><span class="pre">1_234.56</span></code>) as one number (<a class="reference external" href="https://github.com/pygments/pygments/issues/3653">#3653</a>)</p></li>
+<li><p>VB.NET: Recognize hexadecimal and octal literals (<code class="docutils literal notranslate"><span class="pre">&amp;HFF</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;O77</span></code>)
+instead of lexing the <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> as an operator, and add binary literals
+(<code class="docutils literal notranslate"><span class="pre">&amp;B101</span></code>), all with digit separators (<a class="reference external" href="https://github.com/pygments/pygments/issues/3446">#3446</a>)</p></li>
+<li><p>VHDL: Add the VHDL-2019 keywords <code class="docutils literal notranslate"><span class="pre">view</span></code> and <code class="docutils literal notranslate"><span class="pre">private</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3104">#3104</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3235">#3235</a>,
+reported by Paebbels)</p></li>
+</ul>
+</li>
 <li><p>Fixed superlinear regex blowup bugs and infinite loops:</p>
 <ul class="simple">
 <li><p>Fix quadratic running time of the DOCTYPE lookup used for guessing the
@@ -238,31 +278,8 @@ Matlab, Bugs, Jags, Stan, Promela, Rebol, Easytrieve) on long runs of
 blank lines, which made <code class="docutils literal notranslate"><span class="pre">guess_lexer()</span></code> very slow (<a class="reference external" href="https://github.com/pygments/pygments/issues/3425">#3425</a>)</p></li>
 </ul>
 </li>
-<li><p>Fixed bugs:</p>
+<li><p>Other fixed bugs:</p>
 <ul class="simple">
-<li><p>ca65: Fix detection of ca65 assembly in <code class="docutils literal notranslate"><span class="pre">*.s</span></code> files; the analyser took a
-stray <code class="docutils literal notranslate"><span class="pre">self</span></code> argument and always scored 0 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3595">#3595</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3605">#3605</a>, reported by
-eseifert)</p></li>
-<li><p>AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
-WebAssembly, Zeek: Fix number literals. An unescaped <code class="docutils literal notranslate"><span class="pre">.</span></code> in the number
-rules matched any character, and in several lexers the rule for floats
-was never reached because the rule for integers came first. WebAssembly
-hexadecimal integers and Zeek integers were lexed as floats</p></li>
-<li><p>VB.NET: Lex decimal literals with digit separators (<code class="docutils literal notranslate"><span class="pre">1_000_000L</span></code>,
-<code class="docutils literal notranslate"><span class="pre">1_234.56</span></code>) as one number (<a class="reference external" href="https://github.com/pygments/pygments/issues/3653">#3653</a>)</p></li>
-<li><p>VB.NET: Recognize hexadecimal and octal literals (<code class="docutils literal notranslate"><span class="pre">&amp;HFF</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;O77</span></code>)
-instead of lexing the <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> as an operator, and add binary literals
-(<code class="docutils literal notranslate"><span class="pre">&amp;B101</span></code>), all with digit separators (<a class="reference external" href="https://github.com/pygments/pygments/issues/3446">#3446</a>)</p></li>
-<li><p>TOML: Keep up to two quotes before the closing delimiter of a multiline
-string inside the string, so that a following comment or key is no longer
-swallowed (<a class="reference external" href="https://github.com/pygments/pygments/issues/3633">#3633</a>)</p></li>
-<li><p>Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
-(<a class="reference external" href="https://github.com/pygments/pygments/issues/1041">#1041</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3652">#3652</a>, reported by bhreinb)</p></li>
-<li><p>Mason, Myghty: End <code class="docutils literal notranslate"><span class="pre">&lt;%args&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;%def</span> <span class="pre">.foo&gt;</span></code> and other blocks at their
-closing tags, and fix cubic running time on many blocks (<a class="reference external" href="https://github.com/pygments/pygments/issues/3616">#3616</a>)</p></li>
-<li><p>RawTokenLexer: Reject token names that are not identifiers, since the
-formatters copy them unescaped into their output (HTML class attributes,
-the LaTeX <code class="docutils literal notranslate"><span class="pre">\PY{...}</span></code> argument) (<a class="reference external" href="https://github.com/pygments/pygments/issues/3590">#3590</a>)</p></li>
 <li><p>RegexLexer: Make the lazy processing of the token definitions thread-safe,
 so that using a lexer class from several threads can no longer produce
 wrong token tables (<a class="reference external" href="https://github.com/pygments/pygments/issues/3346">#3346</a>)</p></li>
@@ -272,20 +289,6 @@ token type for their own escape syntax and so could inject LaTeX into the
 output (<a class="reference external" href="https://github.com/pygments/pygments/issues/3241">#3241</a>)</p></li>
 <li><p>Groff formatter: Write Unicode code points above U+FFFF with the four to
 six hexadecimal digits groff accepts, instead of eight (<a class="reference external" href="https://github.com/pygments/pygments/issues/3291">#3291</a>)</p></li>
-<li><p>ANTLR: Fix <code class="docutils literal notranslate"><span class="pre">analyse_text</span></code> returning match objects instead of scores,
-so that grammars were not detected by <code class="docutils literal notranslate"><span class="pre">guess_lexer</span></code>, and the target
-detection of the Objective-C variant (<a class="reference external" href="https://github.com/pygments/pygments/issues/3596">#3596</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3599">#3599</a>)</p></li>
-<li><p>Crystal, Terraform: Don’t duplicate the body of an unterminated heredoc
-(<a class="reference external" href="https://github.com/pygments/pygments/issues/3316">#3316</a>)</p></li>
-<li><p>Terraform: Keep the whitespace between <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code> and the heredoc delimiter
-(<a class="reference external" href="https://github.com/pygments/pygments/issues/3316">#3316</a>)</p></li>
-<li><p>SystemVerilog: Fix lexing of DPI imports such as <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">&quot;DPI-C&quot;</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2765">#2765</a>)</p></li>
-<li><p>CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
-one token, and only hexadecimal digits after <code class="docutils literal notranslate"><span class="pre">#</span></code> as a hex color (<a class="reference external" href="https://github.com/pygments/pygments/issues/3609">#3609</a>)</p></li>
-<li><p>Docker: Recognize the <code class="docutils literal notranslate"><span class="pre">--platform</span></code> option of <code class="docutils literal notranslate"><span class="pre">FROM</span></code> before the base
-image (<a class="reference external" href="https://github.com/pygments/pygments/issues/3622">#3622</a>)</p></li>
-<li><p>Sass, SCSS: Lex interpolation (<code class="docutils literal notranslate"><span class="pre">#{...}</span></code>) after a selector part or in a
-property name as interpolation, not as an ID selector (<a class="reference external" href="https://github.com/pygments/pygments/issues/957">#957</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3630">#3630</a>)</p></li>
 <li><p>pygmentize: Allow external formatters (<code class="docutils literal notranslate"><span class="pre">-x</span></code>) when generating style
 definitions with <code class="docutils literal notranslate"><span class="pre">-S</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/1769">#1769</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3509">#3509</a>)</p></li>
 </ul>
