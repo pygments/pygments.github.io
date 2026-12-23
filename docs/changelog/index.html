@@ -249,7 +249,13 @@ between digits (<a class="reference external" href="https://github.com/pygments/
 <li><p>ANTLR: Fix <code class="docutils literal notranslate"><span class="pre">analyse_text</span></code> returning match objects instead of scores,
 so that grammars were not detected by <code class="docutils literal notranslate"><span class="pre">guess_lexer</span></code>, and the target
 detection of the Objective-C variant (<a class="reference external" href="https://github.com/pygments/pygments/issues/3596">#3596</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3599">#3599</a>)</p></li>
+<li><p>Archetype (cADL): Lex the tilde operator <code class="docutils literal notranslate"><span class="pre">∼</span></code> (U+223C); a typo in the
+escape made the rule match a control character followed by <code class="docutils literal notranslate"><span class="pre">C</span></code></p></li>
 <li><p>Bash: End a comment inside backticks at the closing backtick (<a class="reference external" href="https://github.com/pygments/pygments/issues/983">#983</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3518">#3518</a>)</p></li>
+<li><p>Bash, Fish, Tcsh: End a here-document at the line that contains only the
+delimiter, and not at the first occurrence of the delimiter in its body;
+with <code class="docutils literal notranslate"><span class="pre">&lt;&lt;-</span></code> the delimiter may be indented with tabs, and a here-document
+without a delimiter line extends to the end of the text (<a class="reference external" href="https://github.com/pygments/pygments/issues/3591">#3591</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3606">#3606</a>)</p></li>
 <li><p>Bash Session: Recognize BusyBox path prompts (<code class="docutils literal notranslate"><span class="pre">/var/log</span> <span class="pre">#</span> <span class="pre">ls</span></code>) and
 prompts that follow a <code class="docutils literal notranslate"><span class="pre">[...]</span></code> prefix without a space, and lex the
 prompt regex in a more readable layout (<a class="reference external" href="https://github.com/pygments/pygments/issues/3194">#3194</a>)</p></li>
@@ -303,6 +309,8 @@ template literals as <code class="docutils literal notranslate"><span class="pre
 <code class="docutils literal notranslate"><span class="pre">_</span></code> separators and suffixes as single tokens (<a class="reference external" href="https://github.com/pygments/pygments/issues/2961">#2961</a>)</p></li>
 <li><p>Kotlin: Lex a <code class="docutils literal notranslate"><span class="pre">$</span></code> in a string that does not start a template, such as
 a lone <code class="docutils literal notranslate"><span class="pre">$</span></code> or <code class="docutils literal notranslate"><span class="pre">$1</span></code>, as literal text and not as an error (<a class="reference external" href="https://github.com/pygments/pygments/issues/3269">#3269</a>)</p></li>
+<li><p>Kuin: Don’t accept a colon before the exponent of a float literal
+(<code class="docutils literal notranslate"><span class="pre">1.5:e+3</span></code>)</p></li>
 <li><p>Less: Lex the values of variable definitions and the variable references
 in values; a hex color in a variable is no longer an ID selector</p></li>
 <li><p>Less: Lex the blocks of at-rules like <code class="docutils literal notranslate"><span class="pre">&#64;media</span></code>, and nested rules, mixin
@@ -360,6 +368,8 @@ reported by Paebbels)</p></li>
 <code class="docutils literal notranslate"><span class="pre">#default=&quot;props&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">#[name]</span></code>) like <code class="docutils literal notranslate"><span class="pre">:</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>, and fix quadratic
 running time on many unclosed dynamic arguments such as <code class="docutils literal notranslate"><span class="pre">:[</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3079">#3079</a>,
 <a class="reference external" href="https://github.com/pygments/pygments/issues/3318">#3318</a>)</p></li>
+<li><p>X10: Highlight <code class="docutils literal notranslate"><span class="pre">void</span></code> as a type; the single letters <code class="docutils literal notranslate"><span class="pre">v</span></code>, <code class="docutils literal notranslate"><span class="pre">o</span></code>, <code class="docutils literal notranslate"><span class="pre">i</span></code>
+and <code class="docutils literal notranslate"><span class="pre">d</span></code> were highlighted as types instead</p></li>
 <li><p>YAML: Highlight block plain scalars as strings; they used the style-less
 <code class="docutils literal notranslate"><span class="pre">Literal.Scalar.Plain</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2149">#2149</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3443">#3443</a>)</p></li>
 </ul>
@@ -383,6 +393,17 @@ Matlab, Bugs, Jags, Stan, Promela, Rebol, Easytrieve) on long runs of
 blank lines, which made <code class="docutils literal notranslate"><span class="pre">guess_lexer()</span></code> very slow (<a class="reference external" href="https://github.com/pygments/pygments/issues/3425">#3425</a>)</p></li>
 <li><p>PacmanConf, Smalltalk: Fix quadratic running time on a long word that is
 followed by punctuation</p></li>
+<li><p>Bash, Fish, Pan, Tcsh: Fix cubic running time on <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code> followed by a long
+word without a line break</p></li>
+<li><p>Perl6: Fix quadratic running time on many <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> without a closing <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>;
+a <code class="docutils literal notranslate"><span class="pre">&lt;...&gt;</span></code> list of words can be at most 500 characters long</p></li>
+<li><p>Luau: Fix exponential running time on <code class="docutils literal notranslate"><span class="pre">type</span></code> or <code class="docutils literal notranslate"><span class="pre">export</span></code> followed by
+many comments</p></li>
+<li><p>Cypher: Fix quadratic running time on many <code class="docutils literal notranslate"><span class="pre">-[</span></code> without a closing
+<code class="docutils literal notranslate"><span class="pre">]-</span></code>; the part between the brackets of a relationship can be at most
+500 characters long</p></li>
+<li><p>Inform 6: Fix exponential running time on a keyword or name followed by a
+long run of blanks before something unexpected</p></li>
 </ul>
 </li>
 <li><p>Other fixed bugs:</p>
