@@ -287,6 +287,10 @@ declarations as well as rules (<a class="reference external" href="https://githu
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3267">#3267</a>)</p></li>
 <li><p>CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
 one token, and only hexadecimal digits after <code class="docutils literal notranslate"><span class="pre">#</span></code> as a hex color (<a class="reference external" href="https://github.com/pygments/pygments/issues/3609">#3609</a>)</p></li>
+<li><p>Dart: Lex digit separators in number literals (<code class="docutils literal notranslate"><span class="pre">1_000_000</span></code>,
+<code class="docutils literal notranslate"><span class="pre">0xFF_00</span></code>, <code class="docutils literal notranslate"><span class="pre">3.14_15</span></code>), and a <code class="docutils literal notranslate"><span class="pre">.</span></code> that no digit follows as
+punctuation, so that <code class="docutils literal notranslate"><span class="pre">1.toString()</span></code> and <code class="docutils literal notranslate"><span class="pre">1..toString()</span></code> keep the dot
+out of the number (<a class="reference external" href="https://github.com/pygments/pygments/issues/3669">#3669</a>)</p></li>
 <li><p>Debian Sourcelist: Lex the URI after an options block such as
 <code class="docutils literal notranslate"><span class="pre">[trusted=yes]</span></code> as a string instead of a component, and end a line
 without a URI at the line end (<a class="reference external" href="https://github.com/pygments/pygments/issues/2695">#2695</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3431">#3431</a>)</p></li>
