@@ -181,6 +181,7 @@ ZainabMehmut and WesR).</p>
 <li><p>New lexers:</p>
 <ul class="simple">
 <li><p>Magik (<a class="reference external" href="https://github.com/pygments/pygments/issues/2950">#2950</a>)</p></li>
+<li><p>MUMPS (<a class="reference external" href="https://github.com/pygments/pygments/issues/2089">#2089</a>)</p></li>
 <li><p>Text with comments (<a class="reference external" href="https://github.com/pygments/pygments/issues/3113">#3113</a>)</p></li>
 </ul>
 </li>
@@ -236,6 +237,9 @@ Terraform: Keep the whitespace between <code class="docutils literal notranslate
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3316">#3316</a>)</p></li>
 <li><p>CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
 one token, and only hexadecimal digits after <code class="docutils literal notranslate"><span class="pre">#</span></code> as a hex color (<a class="reference external" href="https://github.com/pygments/pygments/issues/3609">#3609</a>)</p></li>
+<li><p>Debian Sourcelist: Lex the URI after an options block such as
+<code class="docutils literal notranslate"><span class="pre">[trusted=yes]</span></code> as a string instead of a component, and end a line
+without a URI at the line end (<a class="reference external" href="https://github.com/pygments/pygments/issues/2695">#2695</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3431">#3431</a>)</p></li>
 <li><p>Docker: Recognize the <code class="docutils literal notranslate"><span class="pre">--platform</span></code> option of <code class="docutils literal notranslate"><span class="pre">FROM</span></code> before the base
 image (<a class="reference external" href="https://github.com/pygments/pygments/issues/3622">#3622</a>)</p></li>
 <li><p>G-code: Recognize decimal command numbers such as <code class="docutils literal notranslate"><span class="pre">G38.2</span></code> and <code class="docutils literal notranslate"><span class="pre">G90.1</span></code>
@@ -300,6 +304,8 @@ unexpected character (<a class="reference external" href="https://github.com/pyg
 25 lexers (C and its relatives, Antlr, VB.NET, Jasmin, Smali, Objective-J,
 Matlab, Bugs, Jags, Stan, Promela, Rebol, Easytrieve) on long runs of
 blank lines, which made <code class="docutils literal notranslate"><span class="pre">guess_lexer()</span></code> very slow (<a class="reference external" href="https://github.com/pygments/pygments/issues/3425">#3425</a>)</p></li>
+<li><p>PacmanConf, Smalltalk: Fix quadratic running time on a long word that is
+followed by punctuation</p></li>
 </ul>
 </li>
 <li><p>Other fixed bugs:</p>
