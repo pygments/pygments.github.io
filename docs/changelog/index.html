@@ -168,7 +168,8 @@
 <h2>Version 2.22.0<a class="headerlink" href="#version-2-22-0" title="Link to this heading">¶</a></h2>
 <p>(not released yet)</p>
 <ul>
-<li><p>HtmlFormatter, SvgFormatter: HTML-escape all string options that are put
+<li><p><strong>Potential breakage:</strong>
+HtmlFormatter, SvgFormatter: HTML-escape all string options that are put
 into the output (<code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">classprefix</span></code>, <code class="docutils literal notranslate"><span class="pre">prestyles</span></code>, <code class="docutils literal notranslate"><span class="pre">cssfile</span></code>,
 <code class="docutils literal notranslate"><span class="pre">fontfamily</span></code> and <code class="docutils literal notranslate"><span class="pre">fontsize</span></code> were missing), the token type names, and the
 links made with <code class="docutils literal notranslate"><span class="pre">tagurlformat</span></code>, whose file names from the tags file are
@@ -190,14 +191,20 @@ ZainabMehmut and WesR).</p>
 <li><p>Everforest dark and light (<a class="reference external" href="https://github.com/pygments/pygments/issues/2797">#2797</a>)</p></li>
 </ul>
 </li>
-<li><p>Use a module-level <code class="docutils literal notranslate"><span class="pre">__getattr__</span></code> for the lazy lexer and formatter modules,
-so that static type checkers understand them (<a class="reference external" href="https://github.com/pygments/pygments/issues/2962">#2962</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3260">#3260</a>, reported by
-adamchainz)</p></li>
-<li><p>Speed up the Python lexer by about 25% by trying the rules for whitespace,
-numbers, operators and punctuation before those for string prefixes (<a class="reference external" href="https://github.com/pygments/pygments/issues/3614">#3614</a>)</p></li>
-<li><p>Build the regular expressions of <code class="docutils literal notranslate"><span class="pre">words()</span></code> rules, which every lexer uses,
-about a third faster, so that a lexer is ready sooner on its first use
-(<a class="reference external" href="https://github.com/pygments/pygments/issues/3230">#3230</a>)</p></li>
+<li><p>Optimizations:</p>
+<ul class="simple">
+<li><p>Python: Lex about 25% faster by trying the rules for whitespace, numbers,
+operators and punctuation before those for string prefixes (<a class="reference external" href="https://github.com/pygments/pygments/issues/3614">#3614</a>)</p></li>
+<li><p>Build the regular expressions of <code class="docutils literal notranslate"><span class="pre">words()</span></code> rules, which every lexer
+uses, about a third faster, so that a lexer is ready sooner on its first
+use (<a class="reference external" href="https://github.com/pygments/pygments/issues/3230">#3230</a>)</p></li>
+<li><p>Many lexers: Match the rest of a line with <code class="docutils literal notranslate"><span class="pre">[^\n]*</span></code> instead of the lazy
+<code class="docutils literal notranslate"><span class="pre">.*?</span></code>, which makes text that is mostly long comments up to twice as fast
+to lex (<a class="reference external" href="https://github.com/pygments/pygments/issues/3188">#3188</a>)</p></li>
+</ul>
+</li>
+<li><p>Updated formatters:</p>
+<ul class="simple">
 <li><p>The Terminal, Terminal256, TerminalTrueColor and IRC formatters now escape
 the C0 and C1 control characters and <code class="docutils literal notranslate"><span class="pre">DEL</span></code> in token text using caret
 notation (<code class="docutils literal notranslate"><span class="pre">^[</span></code>, <code class="docutils literal notranslate"><span class="pre">M-^[</span></code>), so that control sequences in the highlighted
@@ -205,16 +212,13 @@ input no longer reach the terminal. Tab and newline are unchanged. Input
 that carries its own escape sequences, such as ANSI-colored text
 highlighted with <code class="docutils literal notranslate"><span class="pre">-l</span> <span class="pre">text</span></code>, now shows them instead of rendering them
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3624">#3624</a>)</p></li>
-<li><p>The APDL and LDIF lexers no longer use <code class="docutils literal notranslate"><span class="pre">Token.Escape</span></code>, which is reserved
-for the verbatim LaTeX of <code class="docutils literal notranslate"><span class="pre">LatexEmbeddedLexer</span></code>: <code class="docutils literal notranslate"><span class="pre">%param%</span></code> substitutions
-are <code class="docutils literal notranslate"><span class="pre">String.Interpol</span></code> and escapes in DN values are <code class="docutils literal notranslate"><span class="pre">String.Escape</span></code>, and
-LDIF now also finds escapes in the middle of a DN value. The <code class="docutils literal notranslate"><span class="pre">Escape</span></code>
-shortcut was removed from <code class="docutils literal notranslate"><span class="pre">pygments.token</span></code>; use <code class="docutils literal notranslate"><span class="pre">Token.Escape</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3241">#3241</a>)</p></li>
 <li><p>New LaTeX formatter option <code class="docutils literal notranslate"><span class="pre">escapeinstr</span></code>: together with <code class="docutils literal notranslate"><span class="pre">escapeinside</span></code>
 it allows escaping to LaTeX in string literals on the command line (<a class="reference external" href="https://github.com/pygments/pygments/issues/1485">#1485</a>,
 <a class="reference external" href="https://github.com/pygments/pygments/issues/1486">#1486</a>, suggested by cykerway)</p></li>
 <li><p>New LaTeX formatter option <code class="docutils literal notranslate"><span class="pre">docclassoptions</span></code> for the options of the
 <code class="docutils literal notranslate"><span class="pre">\documentclass</span></code> of a full document (<a class="reference external" href="https://github.com/pygments/pygments/issues/2529">#2529</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3523">#3523</a>)</p></li>
+</ul>
+</li>
 <li><p><code class="docutils literal notranslate"><span class="pre">get_lexer_for_mimetype</span></code> now ignores the case of the requested MIME type,
 so that for example the body of an HTTP response with
 <code class="docutils literal notranslate"><span class="pre">Content-Type:</span> <span class="pre">Application/JSON</span></code> is highlighted (<a class="reference external" href="https://github.com/pygments/pygments/issues/3555">#3555</a>)</p></li>
@@ -222,6 +226,9 @@ so that for example the body of an HTTP response with
 with the default <code class="docutils literal notranslate"><span class="pre">encoding='guess'</span></code>, instead of being lexed as an error
 token, and <code class="docutils literal notranslate"><span class="pre">guess_lexer</span></code> ignores it, so that it does not hide a shebang
 line or XML declaration (<a class="reference external" href="https://github.com/pygments/pygments/issues/3429">#3429</a>)</p></li>
+<li><p>Use a module-level <code class="docutils literal notranslate"><span class="pre">__getattr__</span></code> for the lazy lexer and formatter modules,
+so that static type checkers understand them (<a class="reference external" href="https://github.com/pygments/pygments/issues/2962">#2962</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3260">#3260</a>, reported by
+adamchainz)</p></li>
 <li><p>Fixed and updated lexers:</p>
 <ul class="simple">
 <li><p>AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
@@ -345,6 +352,8 @@ definitions with <code class="docutils literal notranslate"><span class="pre">-S
 know, such as <code class="docutils literal notranslate"><span class="pre">Token.Pitch</span></code> in the LilyPond lexer (<a class="reference external" href="https://github.com/pygments/pygments/issues/3662">#3662</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3663">#3663</a>)</p></li>
 <li><p>Man page: Document the <code class="docutils literal notranslate"><span class="pre">-v</span></code>, <code class="docutils literal notranslate"><span class="pre">-s</span></code>, <code class="docutils literal notranslate"><span class="pre">-x</span></code> and <code class="docutils literal notranslate"><span class="pre">--json</span></code> options of
 <code class="docutils literal notranslate"><span class="pre">pygmentize</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/1004">#1004</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3472">#3472</a>)</p></li>
+<li><p>Lexers no longer use <code class="docutils literal notranslate"><span class="pre">Token.Escape</span></code>, which is reserved for the verbatim
+LaTeX of <code class="docutils literal notranslate"><span class="pre">LatexEmbeddedLexer</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3241">#3241</a>)</p></li>
 </ul>
 </li>
 </ul>
