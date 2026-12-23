@@ -262,9 +262,19 @@ Terraform: Keep the whitespace between <code class="docutils literal notranslate
 <li><p>CSS: Add the <code class="docutils literal notranslate"><span class="pre">fr</span></code> and <code class="docutils literal notranslate"><span class="pre">x</span></code> units, <code class="docutils literal notranslate"><span class="pre">Q</span></code>, and the newer font-relative,
 viewport and container-query length units (<code class="docutils literal notranslate"><span class="pre">lh</span></code>, <code class="docutils literal notranslate"><span class="pre">dvh</span></code>, <code class="docutils literal notranslate"><span class="pre">cqw</span></code>, …)
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3279">#3279</a>)</p></li>
+<li><p>CSS: Keep a dashed identifier in a function argument, such as
+<code class="docutils literal notranslate"><span class="pre">attr(data-anchor)</span></code>, in one token, lex a <code class="docutils literal notranslate"><span class="pre">--name</span></code> value as a variable,
+and allow <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> in a function, as in <code class="docutils literal notranslate"><span class="pre">type(&lt;custom-ident&gt;)</span></code>
+(<a class="reference external" href="https://github.com/pygments/pygments/issues/3294">#3294</a>)</p></li>
+<li><p>CSS: Lex nested rules, and nested at-rules such as <code class="docutils literal notranslate"><span class="pre">&#64;media</span></code> inside a
+rule, instead of lexing them as errors; the block of an at-rule can hold
+declarations as well as rules (<a class="reference external" href="https://github.com/pygments/pygments/issues/3294">#3294</a>)</p></li>
 <li><p>CSS: Lex numbers and units in at-rule conditions such as
 <code class="docutils literal notranslate"><span class="pre">&#64;media</span> <span class="pre">(min-width:40rem)</span></code>, the declarations inside <code class="docutils literal notranslate"><span class="pre">&#64;font-face</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&#64;property</span></code> and similar at-rules, and the percentages in <code class="docutils literal notranslate"><span class="pre">&#64;keyframes</span></code></p></li>
+<li><p>CSS: Refresh the list of known properties (<a class="reference external" href="https://github.com/pygments/pygments/issues/3294">#3294</a>)</p></li>
+<li><p>CSS: Support nested parentheses inside functions such as <code class="docutils literal notranslate"><span class="pre">calc()</span></code>
+(<a class="reference external" href="https://github.com/pygments/pygments/issues/3267">#3267</a>)</p></li>
 <li><p>CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
 one token, and only hexadecimal digits after <code class="docutils literal notranslate"><span class="pre">#</span></code> as a hex color (<a class="reference external" href="https://github.com/pygments/pygments/issues/3609">#3609</a>)</p></li>
 <li><p>Debian Sourcelist: Lex the URI after an options block such as
