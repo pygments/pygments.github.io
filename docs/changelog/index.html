@@ -285,6 +285,8 @@ template literals as <code class="docutils literal notranslate"><span class="pre
 <li><p>Kotlin: Support nested block comments (<a class="reference external" href="https://github.com/pygments/pygments/issues/3613">#3613</a>)</p></li>
 <li><p>Kotlin: Lex hexadecimal, binary, float and unsigned number literals with
 <code class="docutils literal notranslate"><span class="pre">_</span></code> separators and suffixes as single tokens (<a class="reference external" href="https://github.com/pygments/pygments/issues/2961">#2961</a>)</p></li>
+<li><p>Kotlin: Lex a <code class="docutils literal notranslate"><span class="pre">$</span></code> in a string that does not start a template, such as
+a lone <code class="docutils literal notranslate"><span class="pre">$</span></code> or <code class="docutils literal notranslate"><span class="pre">$1</span></code>, as literal text and not as an error (<a class="reference external" href="https://github.com/pygments/pygments/issues/3269">#3269</a>)</p></li>
 <li><p>Less: Lex the values of variable definitions and the variable references
 in values; a hex color in a variable is no longer an ID selector</p></li>
 <li><p>Less: Lex the blocks of at-rules like <code class="docutils literal notranslate"><span class="pre">&#64;media</span></code>, and nested rules, mixin
@@ -366,6 +368,9 @@ followed by punctuation</p></li>
 </li>
 <li><p>Other fixed bugs:</p>
 <ul class="simple">
+<li><p>ASN.1, Boa, Clean, ColdFusion, Haxe, Janet, Luau, PostgreSQL EXPLAIN, Teal
+and USD: Fix misspelled token types, such as <code class="docutils literal notranslate"><span class="pre">Comment.Prepoc</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Keyword.Constants</span></code>, which were not highlighted as intended</p></li>
 <li><p>RegexLexer: Make the lazy processing of the token definitions thread-safe,
 so that using a lexer class from several threads can no longer produce
 wrong token tables (<a class="reference external" href="https://github.com/pygments/pygments/issues/3346">#3346</a>)</p></li>
@@ -467,7 +472,12 @@ words; names of more than 100 characters and host name labels of more than
 63 characters are no longer matched as one name</p></li>
 <li><p>PromQL: Fix quadratic running time on long words in label matchers; a
 label without a matcher is now a <code class="docutils literal notranslate"><span class="pre">Name.Label</span></code> and not an error</p></li>
+<li><p>Augeas: Fix quadratic running time on many unclosed <code class="docutils literal notranslate"><span class="pre">(</span></code></p></li>
 <li><p>Earl Grey: Fix quadratic running time on long runs of operator characters</p></li>
+<li><p>MCFunction, Mathematica: Fix quadratic running time on long words
+without a <code class="docutils literal notranslate"><span class="pre">/</span></code> or a backtick</p></li>
+<li><p>NASM, TASM, Rd, VimL: Fix quadratic running time on many blank lines; the
+line break before a directive or comment is no longer part of its token</p></li>
 <li><p>USD: Fix quadratic running time on long runs of hyphens</p></li>
 <li><p>HTML, XML, reStructuredText: Fix quadratic running time on many unclosed
 comments, CDATA sections, processing instructions and inline constructs;
