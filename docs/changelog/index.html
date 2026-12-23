@@ -261,6 +261,9 @@ property name as interpolation, not as an ID selector (<a class="reference exter
 <li><p>TOML: Keep up to two quotes before the closing delimiter of a multiline
 string inside the string, so that a following comment or key is no longer
 swallowed (<a class="reference external" href="https://github.com/pygments/pygments/issues/3633">#3633</a>)</p></li>
+<li><p>Typst: Lex chained inline code such as <code class="docutils literal notranslate"><span class="pre">#datetime.today().display(&quot;foo&quot;)</span></code>,
+end inline code at a <code class="docutils literal notranslate"><span class="pre">;</span></code>, and lex <code class="docutils literal notranslate"><span class="pre">==</span></code> and <code class="docutils literal notranslate"><span class="pre">=&gt;</span></code> as single operators
+(<a class="reference external" href="https://github.com/pygments/pygments/issues/2874">#2874</a>)</p></li>
 <li><p>VB.NET: Lex decimal literals with digit separators (<code class="docutils literal notranslate"><span class="pre">1_000_000L</span></code>,
 <code class="docutils literal notranslate"><span class="pre">1_234.56</span></code>) as one number (<a class="reference external" href="https://github.com/pygments/pygments/issues/3653">#3653</a>)</p></li>
 <li><p>VB.NET: Recognize hexadecimal and octal literals (<code class="docutils literal notranslate"><span class="pre">&amp;HFF</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;O77</span></code>)
