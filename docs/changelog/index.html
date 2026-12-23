@@ -292,6 +292,8 @@ as permitted since Python 3.12 (<a class="reference external" href="https://gith
 <li><p>RawTokenLexer: Reject token names that are not identifiers, since the
 formatters copy them unescaped into their output (HTML class attributes,
 the LaTeX <code class="docutils literal notranslate"><span class="pre">\PY{...}</span></code> argument) (<a class="reference external" href="https://github.com/pygments/pygments/issues/3590">#3590</a>)</p></li>
+<li><p>Rust: Recognize a character literal after <code class="docutils literal notranslate"><span class="pre">:</span></code> or <code class="docutils literal notranslate"><span class="pre">-&gt;</span></code>
+(<code class="docutils literal notranslate"><span class="pre">Punct</span> <span class="pre">{</span> <span class="pre">char:</span> <span class="pre">'\''</span> <span class="pre">}</span></code>) (<a class="reference external" href="https://github.com/pygments/pygments/issues/3273">#3273</a>)</p></li>
 <li><p>Rust: Highlight C string literals (<code class="docutils literal notranslate"><span class="pre">c&quot;...&quot;</span></code>) and raw C strings
 (<code class="docutils literal notranslate"><span class="pre">cr#&quot;...&quot;#</span></code>) (<a class="reference external" href="https://github.com/pygments/pygments/issues/3447">#3447</a>)</p></li>
 <li><p>Sass, SCSS: Lex interpolation (<code class="docutils literal notranslate"><span class="pre">#{...}</span></code>) after a selector part or in a
