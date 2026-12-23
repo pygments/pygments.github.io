@@ -195,6 +195,9 @@ so that static type checkers understand them (<a class="reference external" href
 adamchainz)</p></li>
 <li><p>Speed up the Python lexer by about 25% by trying the rules for whitespace,
 numbers, operators and punctuation before those for string prefixes (<a class="reference external" href="https://github.com/pygments/pygments/issues/3614">#3614</a>)</p></li>
+<li><p>Build the regular expressions of <code class="docutils literal notranslate"><span class="pre">words()</span></code> rules, which every lexer uses,
+about a third faster, so that a lexer is ready sooner on its first use
+(<a class="reference external" href="https://github.com/pygments/pygments/issues/3230">#3230</a>)</p></li>
 <li><p>The Terminal, Terminal256, TerminalTrueColor and IRC formatters now escape
 the C0 and C1 control characters and <code class="docutils literal notranslate"><span class="pre">DEL</span></code> in token text using caret
 notation (<code class="docutils literal notranslate"><span class="pre">^[</span></code>, <code class="docutils literal notranslate"><span class="pre">M-^[</span></code>), so that control sequences in the highlighted
