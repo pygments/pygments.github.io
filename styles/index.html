@@ -673,6 +673,28 @@ result <span style="color: #666">=</span> <span style="color: #A2F">sum</span>(M
     </div>
     
     <div>
+    <h3 id="everforest-light">everforest-light</h3>
+    <div class="highlight" style="background: #fdf6e3"><pre style="line-height: 125%;"><span></span><span style="color: #8DA101; font-weight: bold">from</span><span style="color: #5C6A72"> </span><span style="color: #DFA000; font-weight: bold">collections.abc</span><span style="color: #5C6A72"> </span><span style="color: #8DA101; font-weight: bold">import</span> <span style="color: #5C6A72">Iterator</span>
+
+
+<span style="color: #829181; font-style: italic"># This is an example</span>
+<span style="color: #8DA101; font-weight: bold">class</span><span style="color: #5C6A72"> </span><span style="color: #DFA000; font-weight: bold">Math</span><span style="color: #5C6A72">:</span>
+    <span style="color: #FE8019; font-weight: bold">@staticmethod</span>
+    <span style="color: #8DA101; font-weight: bold">def</span><span style="color: #5C6A72"> </span><span style="color: #8DA101">fib</span><span style="color: #5C6A72">(n:</span> <span style="color: #3A94C5">int</span><span style="color: #5C6A72">)</span> <span style="color: #FE8019">-&gt;</span> <span style="color: #5C6A72">Iterator[</span><span style="color: #3A94C5">int</span><span style="color: #5C6A72">]:</span>
+<span style="color: #5C6A72">        </span><span style="color: #35A77C; font-style: italic">"""Fibonacci series up to n."""</span>
+        <span style="color: #5C6A72">a,</span> <span style="color: #5C6A72">b</span> <span style="color: #FE8019">=</span> <span style="color: #DF69BA">0</span><span style="color: #5C6A72">,</span> <span style="color: #DF69BA">1</span>
+        <span style="color: #8DA101; font-weight: bold">while</span> <span style="color: #5C6A72">a</span> <span style="color: #FE8019">&lt;</span> <span style="color: #5C6A72">n:</span>
+            <span style="color: #8DA101; font-weight: bold">yield</span> <span style="color: #5C6A72">a</span>
+            <span style="color: #5C6A72">a,</span> <span style="color: #5C6A72">b</span> <span style="color: #FE8019">=</span> <span style="color: #5C6A72">b,</span> <span style="color: #5C6A72">a</span> <span style="color: #FE8019">+</span> <span style="color: #5C6A72">b</span>
+
+
+<span style="color: #5C6A72">result</span> <span style="color: #FE8019">=</span> <span style="color: #3A94C5">sum</span><span style="color: #5C6A72">(Math</span><span style="color: #FE8019">.</span><span style="color: #5C6A72">fib(</span><span style="color: #DF69BA">42</span><span style="color: #5C6A72">))</span>
+<span style="color: #3A94C5">print</span><span style="color: #5C6A72">(</span><span style="color: #35A77C">f"The answer is </span><span style="color: #5C6A72; font-style: italic">{</span><span style="color: #5C6A72">result</span><span style="color: #5C6A72; font-style: italic">}</span><span style="color: #35A77C">"</span><span style="color: #5C6A72">)</span>
+</pre></div>
+
+    </div>
+    
+    <div>
     <h3 id="solarized-light">solarized-light</h3>
     <div class="highlight" style="background: #fdf6e3"><pre style="line-height: 125%;"><span></span><span style="color: #CB4B16">from</span><span style="color: #657B83"> </span><span style="color: #268BD2">collections.abc</span><span style="color: #657B83"> </span><span style="color: #CB4B16">import</span> <span style="color: #657B83">Iterator</span>
 
@@ -844,6 +866,28 @@ result = <span style="color: #658B00">sum</span>(Math.fib(<span style="color: #B
 
 <span style="color: #DCDCCC">result</span> <span style="color: #F0EFD0">=</span> <span style="color: #EFEF8F">sum</span><span style="color: #F0EFD0">(</span><span style="color: #DCDCCC">Math</span><span style="color: #F0EFD0">.</span><span style="color: #DCDCCC">fib</span><span style="color: #F0EFD0">(</span><span style="color: #8CD0D3">42</span><span style="color: #F0EFD0">))</span>
 <span style="color: #EFEF8F">print</span><span style="color: #F0EFD0">(</span><span style="color: #CC9393">f"The answer is </span><span style="color: #DCA3A3; font-weight: bold">{</span><span style="color: #DCDCCC">result</span><span style="color: #DCA3A3; font-weight: bold">}</span><span style="color: #CC9393">"</span><span style="color: #F0EFD0">)</span>
+</pre></div>
+
+    </div>
+    
+    <div>
+    <h3 id="everforest-dark">everforest-dark</h3>
+    <div class="highlight" style="background: #2d353b"><pre style="line-height: 125%;"><span></span><span style="color: #A7C080; font-weight: bold">from</span><span style="color: #D3C6AA"> </span><span style="color: #DBBC7F; font-weight: bold">collections.abc</span><span style="color: #D3C6AA"> </span><span style="color: #A7C080; font-weight: bold">import</span> <span style="color: #D3C6AA">Iterator</span>
+
+
+<span style="color: #859289; font-style: italic"># This is an example</span>
+<span style="color: #A7C080; font-weight: bold">class</span><span style="color: #D3C6AA"> </span><span style="color: #DBBC7F; font-weight: bold">Math</span><span style="color: #D3C6AA">:</span>
+    <span style="color: #E69875; font-weight: bold">@staticmethod</span>
+    <span style="color: #A7C080; font-weight: bold">def</span><span style="color: #D3C6AA"> </span><span style="color: #A7C080">fib</span><span style="color: #D3C6AA">(n:</span> <span style="color: #7FBBB3">int</span><span style="color: #D3C6AA">)</span> <span style="color: #E69875">-&gt;</span> <span style="color: #D3C6AA">Iterator[</span><span style="color: #7FBBB3">int</span><span style="color: #D3C6AA">]:</span>
+<span style="color: #D3C6AA">        </span><span style="color: #83C092; font-style: italic">"""Fibonacci series up to n."""</span>
+        <span style="color: #D3C6AA">a,</span> <span style="color: #D3C6AA">b</span> <span style="color: #E69875">=</span> <span style="color: #D699B6">0</span><span style="color: #D3C6AA">,</span> <span style="color: #D699B6">1</span>
+        <span style="color: #A7C080; font-weight: bold">while</span> <span style="color: #D3C6AA">a</span> <span style="color: #E69875">&lt;</span> <span style="color: #D3C6AA">n:</span>
+            <span style="color: #A7C080; font-weight: bold">yield</span> <span style="color: #D3C6AA">a</span>
+            <span style="color: #D3C6AA">a,</span> <span style="color: #D3C6AA">b</span> <span style="color: #E69875">=</span> <span style="color: #D3C6AA">b,</span> <span style="color: #D3C6AA">a</span> <span style="color: #E69875">+</span> <span style="color: #D3C6AA">b</span>
+
+
+<span style="color: #D3C6AA">result</span> <span style="color: #E69875">=</span> <span style="color: #7FBBB3">sum</span><span style="color: #D3C6AA">(Math</span><span style="color: #E69875">.</span><span style="color: #D3C6AA">fib(</span><span style="color: #D699B6">42</span><span style="color: #D3C6AA">))</span>
+<span style="color: #7FBBB3">print</span><span style="color: #D3C6AA">(</span><span style="color: #83C092">f"The answer is </span><span style="color: #D3C6AA; font-style: italic">{</span><span style="color: #D3C6AA">result</span><span style="color: #D3C6AA; font-style: italic">}</span><span style="color: #83C092">"</span><span style="color: #D3C6AA">)</span>
 </pre></div>
 
     </div>
