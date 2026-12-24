@@ -420,6 +420,8 @@ guessing the lexer on lines with many <code class="docutils literal notranslate"
 <li><p>ADL: Fix quadratic running time on a long run of blanks followed by an
 unexpected character (<a class="reference external" href="https://github.com/pygments/pygments/issues/3328">#3328</a>, reported by BrianWillows)</p></li>
 <li><p>Gherkin, LDIF, Zone: Fix quadratic running time on long runs of blanks</p></li>
+<li><p>Java, Thrift: Fix quadratic running time of method detection on long runs
+of generic and array brackets without whitespace, such as <code class="docutils literal notranslate"><span class="pre">&lt;a&lt;a&lt;a</span></code></p></li>
 <li><p>Fix quadratic running time of the <code class="docutils literal notranslate"><span class="pre">analyse_text()</span></code> heuristics of about
 25 lexers (C and its relatives, Antlr, VB.NET, Jasmin, Smali, Objective-J,
 Matlab, Bugs, Jags, Stan, Promela, Rebol, Easytrieve) on long runs of
