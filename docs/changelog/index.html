@@ -356,6 +356,7 @@ of a regex, and fix <code class="docutils literal notranslate"><span class="pre"
 a tag name being read after whitespace or from a digit (<code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">&lt;</span> <span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">a&lt;5</span></code>)</p></li>
 <li><p>Mason, Myghty: End <code class="docutils literal notranslate"><span class="pre">&lt;%args&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;%def</span> <span class="pre">.foo&gt;</span></code> and other blocks at their
 closing tags, and fix cubic running time on many blocks (<a class="reference external" href="https://github.com/pygments/pygments/issues/3616">#3616</a>)</p></li>
+<li><p>Org Mode: Lex a target such as <code class="docutils literal notranslate"><span class="pre">&lt;&lt;target&gt;&gt;</span></code> as a target and not as a date</p></li>
 <li><p>PostScript: Lex immediately evaluated names such as <code class="docutils literal notranslate"><span class="pre">//name</span></code> as one token
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/1487">#1487</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3264">#3264</a>)</p></li>
 <li><p>Python: Highlight <code class="docutils literal notranslate"><span class="pre">type</span></code> statements, with <code class="docutils literal notranslate"><span class="pre">type</span></code> as a keyword and the
@@ -425,6 +426,13 @@ unexpected character (<a class="reference external" href="https://github.com/pyg
 <li><p>Gherkin, LDIF, Zone: Fix quadratic running time on long runs of blanks</p></li>
 <li><p>Java, Thrift: Fix quadratic running time of method detection on long runs
 of generic and array brackets without whitespace, such as <code class="docutils literal notranslate"><span class="pre">&lt;a&lt;a&lt;a</span></code></p></li>
+<li><p>Earl Grey: Fix exponential regex backtracking on a long import path that
+is not followed by whitespace, <code class="docutils literal notranslate"><span class="pre">;</span></code> or <code class="docutils literal notranslate"><span class="pre">,</span></code>, and quadratic running time
+on a long name in a line without <code class="docutils literal notranslate"><span class="pre">%</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3673">#3673</a>)</p></li>
+<li><p>Lua, NumbaIR, Org Mode, Perl, TypoScript: Fix quadratic running time on
+many <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> without a closing <code class="docutils literal notranslate"><span class="pre">&gt;</span></code></p></li>
+<li><p>REBOL, Red: Fix quadratic running time on a long word of letters and
+brackets, in the rules for URLs and email addresses</p></li>
 <li><p>Fix quadratic running time of the <code class="docutils literal notranslate"><span class="pre">analyse_text()</span></code> heuristics of about
 25 lexers (C and its relatives, Antlr, VB.NET, Jasmin, Smali, Objective-J,
 Matlab, Bugs, Jags, Stan, Promela, Rebol, Easytrieve) on long runs of
