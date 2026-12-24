@@ -365,6 +365,8 @@ string, and an extern block can have backquotes in it; lex the operators
 <li><p>Org Mode: Lex a target such as <code class="docutils literal notranslate"><span class="pre">&lt;&lt;target&gt;&gt;</span></code> as a target and not as a date</p></li>
 <li><p>Org Mode: End a link at the first closing brackets, and not at those of a
 later link</p></li>
+<li><p>PEG: Lex an escaped bracket in a character class, as in <code class="docutils literal notranslate"><span class="pre">[\]]</span></code>, as part
+of the class</p></li>
 <li><p>PostScript: Lex immediately evaluated names such as <code class="docutils literal notranslate"><span class="pre">//name</span></code> as one token
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/1487">#1487</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3264">#3264</a>)</p></li>
 <li><p>Python: Highlight <code class="docutils literal notranslate"><span class="pre">type</span></code> statements, with <code class="docutils literal notranslate"><span class="pre">type</span></code> as a keyword and the
@@ -450,6 +452,15 @@ string (S) and words with <code class="docutils literal notranslate"><span class
 blanks, on a word ending in <code class="docutils literal notranslate"><span class="pre">&quot;</span></code> followed by blanks, and on <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> followed
 by a long name</p></li>
 <li><p>MoinWiki, Org Mode: Fix quadratic running time on many <code class="docutils literal notranslate"><span class="pre">[</span></code></p></li>
+<li><p>Angular2, Desktop file, Systemd, NewLisp, PEG, PowerShell, tiddler,
+Transact-SQL: Fix quadratic running time on many <code class="docutils literal notranslate"><span class="pre">[</span></code> without a closing
+<code class="docutils literal notranslate"><span class="pre">]</span></code></p></li>
+<li><p>Lua, MoonScript: Fix quadratic running time on many <code class="docutils literal notranslate"><span class="pre">[[</span></code> without a
+closing <code class="docutils literal notranslate"><span class="pre">]]</span></code>; the rest of the text after the last one is a string</p></li>
+<li><p>C#: Fix quadratic running time on many <code class="docutils literal notranslate"><span class="pre">$</span></code> and TOML on a <code class="docutils literal notranslate"><span class="pre">'</span></code> without a
+closing quote</p></li>
+<li><p>Windows registry: Fix quadratic running time on a line of blanks and
+colons without a <code class="docutils literal notranslate"><span class="pre">=</span></code></p></li>
 <li><p>Fix quadratic running time of the <code class="docutils literal notranslate"><span class="pre">analyse_text()</span></code> heuristics of about
 25 lexers (C and its relatives, Antlr, VB.NET, Jasmin, Smali, Objective-J,
 Matlab, Bugs, Jags, Stan, Promela, Rebol, Easytrieve) on long runs of
