@@ -274,6 +274,8 @@ detection of the Objective-C variant (<a class="reference external" href="https:
 not as two</p></li>
 <li><p>Archetype (cADL): Lex the tilde operator <code class="docutils literal notranslate"><span class="pre">∼</span></code> (U+223C); a typo in the
 escape made the rule match a control character followed by <code class="docutils literal notranslate"><span class="pre">C</span></code></p></li>
+<li><p>Awk: Lex the two-way pipe <code class="docutils literal notranslate"><span class="pre">|&amp;</span></code> of gawk as an operator (<a class="reference external" href="https://github.com/pygments/pygments/issues/1450">#1450</a>, reported by
+idnsunset)</p></li>
 <li><p>Bash: End a comment inside backticks at the closing backtick (<a class="reference external" href="https://github.com/pygments/pygments/issues/983">#983</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3518">#3518</a>)</p></li>
 <li><p>Bash: Highlight history expansion (<code class="docutils literal notranslate"><span class="pre">!!</span></code>, <code class="docutils literal notranslate"><span class="pre">!$</span></code>, <code class="docutils literal notranslate"><span class="pre">!n</span></code>, <code class="docutils literal notranslate"><span class="pre">!?string?</span></code>
 and the other forms from the Bash manual) as interpolation (<a class="reference external" href="https://github.com/pygments/pygments/issues/2721">#2721</a>)</p></li>
@@ -287,6 +289,9 @@ prompt regex in a more readable layout (<a class="reference external" href="http
 <li><p>ca65: Fix detection of ca65 assembly in <code class="docutils literal notranslate"><span class="pre">*.s</span></code> files; the analyser took a
 stray <code class="docutils literal notranslate"><span class="pre">self</span></code> argument and always scored 0 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3595">#3595</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3605">#3605</a>, reported by
 eseifert)</p></li>
+<li><p>C, C++: A comment in a function parameter list, such as <code class="docutils literal notranslate"><span class="pre">//</span> <span class="pre">)</span></code>, no longer
+ends the parameter list, so that the text of the comment is not lexed as
+code (<a class="reference external" href="https://github.com/pygments/pygments/issues/1139">#1139</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3667">#3667</a>)</p></li>
 <li><p>Crystal, Terraform: Don’t duplicate the body of an unterminated heredoc;
 Terraform: Keep the whitespace between <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code> and the heredoc delimiter
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3316">#3316</a>)</p></li>
@@ -324,9 +329,13 @@ image (<a class="reference external" href="https://github.com/pygments/pygments/
 <li><p>Gherkin: Highlight indented feature headings.</p></li>
 <li><p>Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/1041">#1041</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3652">#3652</a>, reported by bhreinb)</p></li>
+<li><p>Gnuplot: Lex nested parentheses in the condition of an <code class="docutils literal notranslate"><span class="pre">if</span></code>, and blocks
+in braces (<a class="reference external" href="https://github.com/pygments/pygments/issues/1552">#1552</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3676">#3676</a>, reported by alexander-novo)</p></li>
 <li><p>GraphQL: Lex type system definitions (schemas, types, interfaces, unions,
 enums, inputs, scalars and directive definitions) and block strings, and
 do not lex the start of a float such as <code class="docutils literal notranslate"><span class="pre">123.5</span></code> as an integer</p></li>
+<li><p>Groovy: Lex a <code class="docutils literal notranslate"><span class="pre">/</span></code> after an operand, as in <code class="docutils literal notranslate"><span class="pre">30</span> <span class="pre">/</span> <span class="pre">3</span></code>, as the division
+operator and not as the start of a slashy string (<a class="reference external" href="https://github.com/pygments/pygments/issues/538">#538</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3659">#3659</a>)</p></li>
 <li><p>Handlebars: Lex comments that start with <code class="docutils literal notranslate"><span class="pre">{{~!</span></code>, span several lines or
 contain <code class="docutils literal notranslate"><span class="pre">}}</span></code>, and end a <code class="docutils literal notranslate"><span class="pre">{{!</span> <span class="pre">}}</span></code> comment at the first <code class="docutils literal notranslate"><span class="pre">}}</span></code> instead of
 the last one on the line; a comment without an end runs to the end of the
@@ -349,6 +358,9 @@ token, and recognize unquoted keys that start with <code class="docutils literal
 <code class="docutils literal notranslate"><span class="pre">_</span></code> separators and suffixes as single tokens (<a class="reference external" href="https://github.com/pygments/pygments/issues/2961">#2961</a>)</p></li>
 <li><p>Kotlin: Lex a <code class="docutils literal notranslate"><span class="pre">$</span></code> in a string that does not start a template, such as
 a lone <code class="docutils literal notranslate"><span class="pre">$</span></code> or <code class="docutils literal notranslate"><span class="pre">$1</span></code>, as literal text and not as an error (<a class="reference external" href="https://github.com/pygments/pygments/issues/3269">#3269</a>)</p></li>
+<li><p>Kotlin: Support multi-dollar string interpolation (<code class="docutils literal notranslate"><span class="pre">$$&quot;...&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">$$$&quot;...&quot;</span></code>, including raw strings), where only as many <code class="docutils literal notranslate"><span class="pre">$</span></code> as the
+prefix start a template and fewer are literal text</p></li>
 <li><p>Kuin: Don’t accept a colon before the exponent of a float literal
 (<code class="docutils literal notranslate"><span class="pre">1.5:e+3</span></code>)</p></li>
 <li><p>Less: Lex the values of variable definitions and the variable references
@@ -377,6 +389,9 @@ string, and an extern block can have backquotes in it; lex the operators
 later link</p></li>
 <li><p>PEG: Lex an escaped bracket in a character class, as in <code class="docutils literal notranslate"><span class="pre">[\]]</span></code>, as part
 of the class</p></li>
+<li><p>Perl: Lex the modulus operators <code class="docutils literal notranslate"><span class="pre">%</span></code> and <code class="docutils literal notranslate"><span class="pre">%=</span></code> as operators and not as the
+sigil of a hash, and recognize all special variables such as <code class="docutils literal notranslate"><span class="pre">$^V</span></code>,
+<code class="docutils literal notranslate"><span class="pre">%^H</span></code>, <code class="docutils literal notranslate"><span class="pre">${^GLOBAL_PHASE}</span></code> and <code class="docutils literal notranslate"><span class="pre">%+</span></code></p></li>
 <li><p>PHP: Recognize comments and heredocs right after an operator
 (<code class="docutils literal notranslate"><span class="pre">$a=&lt;&lt;&lt;EOT</span></code>), end a single-line comment at <code class="docutils literal notranslate"><span class="pre">?&gt;</span></code>, and extend a comment
 without an end to the end of the text</p></li>
@@ -423,6 +438,9 @@ command, as in <code class="docutils literal notranslate"><span class="pre">{</s
 <li><p>TOML: Keep up to two quotes before the closing delimiter of a multiline
 string inside the string, so that a following comment or key is no longer
 swallowed (<a class="reference external" href="https://github.com/pygments/pygments/issues/3633">#3633</a>)</p></li>
+<li><p>TypeScript: Lex the values in an object that initializes a <code class="docutils literal notranslate"><span class="pre">const</span></code>,
+<code class="docutils literal notranslate"><span class="pre">let</span></code> or <code class="docutils literal notranslate"><span class="pre">var</span></code>, as in <code class="docutils literal notranslate"><span class="pre">let</span> <span class="pre">o</span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">a:</span> <span class="pre">true,</span> <span class="pre">b:</span> <span class="pre">1</span> <span class="pre">}</span></code>, as expressions and
+not as type annotations (<a class="reference external" href="https://github.com/pygments/pygments/issues/1403">#1403</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3664">#3664</a>)</p></li>
 <li><p>Typst: Lex chained inline code such as <code class="docutils literal notranslate"><span class="pre">#datetime.today().display(&quot;foo&quot;)</span></code>,
 end inline code at a <code class="docutils literal notranslate"><span class="pre">;</span></code>, and lex <code class="docutils literal notranslate"><span class="pre">==</span></code> and <code class="docutils literal notranslate"><span class="pre">=&gt;</span></code> as single operators
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/2874">#2874</a>)</p></li>
@@ -508,6 +526,9 @@ many comments</p></li>
 500 characters long</p></li>
 <li><p>Inform 6: Fix exponential running time on a keyword or name followed by a
 long run of blanks before something unexpected</p></li>
+<li><p>YAML: Fix quadratic running time on a long line without a <a href="#id123"><span class="problematic" id="id124">``</span></a>: <a href="#id125"><span class="problematic" id="id126">``</span></a>; a key
+can be at most 1024 characters long, as the YAML specification limits an
+implicit key (<a class="reference external" href="https://github.com/pygments/pygments/issues/3688">#3688</a>)</p></li>
 </ul>
 </li>
 <li><p>Other fixed bugs:</p>
