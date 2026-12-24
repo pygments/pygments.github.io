@@ -461,6 +461,13 @@ closing <code class="docutils literal notranslate"><span class="pre">]]</span></
 closing quote</p></li>
 <li><p>Windows registry: Fix quadratic running time on a line of blanks and
 colons without a <code class="docutils literal notranslate"><span class="pre">=</span></code></p></li>
+<li><p>HTML, XML, ActionScript’s MXML, tiddler, Wikitext and all lexers that use
+the HTML or XML rules: Fix quadratic running time on many <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> without a
+<code class="docutils literal notranslate"><span class="pre">;</span></code>; an entity can no longer contain another <code class="docutils literal notranslate"><span class="pre">&amp;</span></code></p></li>
+<li><p>LDIF, Mscgen, ODIN: Fix quadratic running time on a long word after a
+<code class="docutils literal notranslate"><span class="pre">;</span></code> (LDIF) or <code class="docutils literal notranslate"><span class="pre">[</span></code></p></li>
+<li><p>ASN.1, ABNF, Pointless: Fix quadratic running time on a long name that is
+followed by an underscore</p></li>
 <li><p>Fix quadratic running time of the <code class="docutils literal notranslate"><span class="pre">analyse_text()</span></code> heuristics of about
 25 lexers (C and its relatives, Antlr, VB.NET, Jasmin, Smali, Objective-J,
 Matlab, Bugs, Jags, Stan, Promela, Rebol, Easytrieve) on long runs of
