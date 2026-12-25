@@ -533,6 +533,10 @@ can be at most 1024 characters long (<a class="reference external" href="https:/
 that grows exponentially with the length of the input, or an endless loop
 in the case of Tact, on a short unterminated string, regex or
 interpolation (<a class="reference external" href="https://github.com/pygments/pygments/issues/3697">#3697</a>)</p></li>
+<li><p>Python Traceback, Python console: Fix an endless loop on a <code class="docutils literal notranslate"><span class="pre">File</span></code> line
+with other text after the line number than <code class="docutils literal notranslate"><span class="pre">,</span> <span class="pre">in</span> <span class="pre">&lt;name&gt;</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3695">#3695</a>)</p></li>
+<li><p>Batch: Fix exponential running time on an unterminated <code class="docutils literal notranslate"><span class="pre">'</span></code> or `` ` ``
+string of <code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">/f</span></code> with many <code class="docutils literal notranslate"><span class="pre">%%</span></code> or variables (<a class="reference external" href="https://github.com/pygments/pygments/issues/3696">#3696</a>)</p></li>
 </ul>
 </li>
 <li><p>Other fixed bugs:</p>
