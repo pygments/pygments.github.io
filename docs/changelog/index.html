@@ -179,15 +179,14 @@ for example to use HTML in the <code class="docutils literal notranslate"><span 
 <a class="reference external" href="https://github.com/pygments/pygments/issues/3236">#3236</a>, reported by ksanjeev284, eGkritsis, kpatsakis, geostergiop, warsang,
 ZainabMehmut and WesR).</p>
 </li>
-<li><p>Almost all lexers now lex significantly faster, up to 2 times.
-At each position, they try only the rules that can match the character there,
+<li><p>Almost all lexers now lex significantly faster, up to 5 times.  At each
+position, they now try only the rules that can match the character there,
 instead of every rule of the state in turn.</p>
 <p>The rules that qualify are found by analyzing their regular expressions,
-and the order of the rules, and so the tokens, stay the same. Lexing is up
-to about twice as fast. For the built-in lexers, this analysis is done
-ahead of time, so that their first use is not slower: after a change to
-the patterns of a lexer, run <code class="docutils literal notranslate"><span class="pre">tox</span> <span class="pre">-e</span> <span class="pre">firstchars</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3262">#3262</a>, suggested by
-jvoisin)</p>
+and the order of the rules, and so the tokens, stay the same.  For the
+built-in lexers, this analysis is done ahead of time, so that their first
+use is not slower: after a change to the patterns of a lexer, run
+<code class="docutils literal notranslate"><span class="pre">tox</span> <span class="pre">-e</span> <span class="pre">firstchars</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3262">#3262</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3240">#3240</a>, implemented by jvoisin)</p>
 </li>
 <li><p>New lexers:</p>
 <ul class="simple">
@@ -300,6 +299,9 @@ without a delimiter line extends to the end of the text (<a class="reference ext
 <li><p>Bash Session: Recognize BusyBox path prompts (<code class="docutils literal notranslate"><span class="pre">/var/log</span> <span class="pre">#</span> <span class="pre">ls</span></code>) and
 prompts that follow a <code class="docutils literal notranslate"><span class="pre">[...]</span></code> prefix without a space, and lex the
 prompt regex in a more readable layout (<a class="reference external" href="https://github.com/pygments/pygments/issues/3194">#3194</a>)</p></li>
+<li><p>Bash Session, Tcsh Session, MSDOS Session, PowerShell Session: Keep the
+last line of a session that does not end with a newline, which was lost
+with <code class="docutils literal notranslate"><span class="pre">ensurenl=False</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3592">#3592</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3601">#3601</a>)</p></li>
 <li><p>ca65: Fix detection of ca65 assembly in <code class="docutils literal notranslate"><span class="pre">*.s</span></code> files; the analyser took a
 stray <code class="docutils literal notranslate"><span class="pre">self</span></code> argument and always scored 0 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3595">#3595</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3605">#3605</a>, reported by
 eseifert)</p></li>
@@ -348,6 +350,11 @@ with many <code class="docutils literal notranslate"><span class="pre">${</span>
 without a URI at the line end (<a class="reference external" href="https://github.com/pygments/pygments/issues/2695">#2695</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3431">#3431</a>)</p></li>
 <li><p>Docker: Recognize the <code class="docutils literal notranslate"><span class="pre">--platform</span></code> option of <code class="docutils literal notranslate"><span class="pre">FROM</span></code> before the base
 image (<a class="reference external" href="https://github.com/pygments/pygments/issues/3622">#3622</a>)</p></li>
+<li><p>Dylan session, Elixir iex session, Erlang erl session, Literate Agda,
+Literate Haskell, Matlab session, Node.js REPL, PostgreSQL console, PsySH
+console, R console, Ruby irb session, sqlite3 console, Raw token data:
+Keep the last line of a text that does not end with a newline, as for the
+shell sessions, with a prompt that has no code after it (<a class="reference external" href="https://github.com/pygments/pygments/issues/3592">#3592</a>)</p></li>
 <li><p>Elixir: Lex sigils with an uppercase name of several letters, such as
 <code class="docutils literal notranslate"><span class="pre">~HTML&quot;&quot;&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">~MAT[1</span> <span class="pre">2</span> <span class="pre">3]</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3723">#3723</a>)</p></li>
 <li><p>Erlang: Lex sigils on strings (<code class="docutils literal notranslate"><span class="pre">~&quot;text&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">~b[text]</span></code>, <code class="docutils literal notranslate"><span class="pre">~S/text/</span></code>)
@@ -524,6 +531,9 @@ reported by Paebbels)</p></li>
 <code class="docutils literal notranslate"><span class="pre">#default=&quot;props&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">#[name]</span></code>) like <code class="docutils literal notranslate"><span class="pre">:</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>, and fix quadratic
 running time on many unclosed dynamic arguments such as <code class="docutils literal notranslate"><span class="pre">:[</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3079">#3079</a>,
 <a class="reference external" href="https://github.com/pygments/pygments/issues/3318">#3318</a>)</p></li>
+<li><p>Wikitext: Lex the content of a <code class="docutils literal notranslate"><span class="pre">&lt;graph&gt;</span></code> tag as plain text, as for the
+other such tags; its rule matched <code class="docutils literal notranslate"><span class="pre">&lt;gallery&gt;</span></code> and never <code class="docutils literal notranslate"><span class="pre">&lt;graph&gt;</span></code>
+(<a class="reference external" href="https://github.com/pygments/pygments/issues/3292">#3292</a>)</p></li>
 <li><p>X10: Highlight <code class="docutils literal notranslate"><span class="pre">void</span></code> as a type; the single letters <code class="docutils literal notranslate"><span class="pre">v</span></code>, <code class="docutils literal notranslate"><span class="pre">o</span></code>, <code class="docutils literal notranslate"><span class="pre">i</span></code>
 and <code class="docutils literal notranslate"><span class="pre">d</span></code> were highlighted as types instead</p></li>
 <li><p>YAML: Highlight block plain scalars as strings; they used the style-less
