@@ -293,6 +293,11 @@ eseifert)</p></li>
 <li><p>C, C++: A comment in a function parameter list, such as <code class="docutils literal notranslate"><span class="pre">//</span> <span class="pre">)</span></code>, no longer
 ends the parameter list, so that the text of the comment is not lexed as
 code (<a class="reference external" href="https://github.com/pygments/pygments/issues/1139">#1139</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3667">#3667</a>)</p></li>
+<li><p>C, C++ and the other lexers of the C family: Lex the newline that ends a
+preprocessor directive as whitespace and not as part of the directive
+(<a class="reference external" href="https://github.com/pygments/pygments/issues/2284">#2284</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3720">#3720</a>)</p></li>
+<li><p>C#: Lex the <code class="docutils literal notranslate"><span class="pre">#nullable</span></code> directive as a preprocessor directive, and not
+as an error (<a class="reference external" href="https://github.com/pygments/pygments/issues/3724">#3724</a>)</p></li>
 <li><p>Crystal, Terraform: Don’t duplicate the body of an unterminated heredoc;
 Terraform: Keep the whitespace between <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code> and the heredoc delimiter
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3316">#3316</a>)</p></li>
@@ -316,15 +321,24 @@ declarations as well as rules (<a class="reference external" href="https://githu
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3267">#3267</a>)</p></li>
 <li><p>CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
 one token, and only hexadecimal digits after <code class="docutils literal notranslate"><span class="pre">#</span></code> as a hex color (<a class="reference external" href="https://github.com/pygments/pygments/issues/3609">#3609</a>)</p></li>
+<li><p>Cypher: Lex query parameters such as <code class="docutils literal notranslate"><span class="pre">$name</span></code> and the <code class="docutils literal notranslate"><span class="pre">=~</span></code> operator,
+and not as errors (<a class="reference external" href="https://github.com/pygments/pygments/issues/3725">#3725</a>)</p></li>
 <li><p>Dart: Lex digit separators in number literals (<code class="docutils literal notranslate"><span class="pre">1_000_000</span></code>,
 <code class="docutils literal notranslate"><span class="pre">0xFF_00</span></code>, <code class="docutils literal notranslate"><span class="pre">3.14_15</span></code>), and a <code class="docutils literal notranslate"><span class="pre">.</span></code> that no digit follows as
 punctuation, so that <code class="docutils literal notranslate"><span class="pre">1.toString()</span></code> and <code class="docutils literal notranslate"><span class="pre">1..toString()</span></code> keep the dot
 out of the number (<a class="reference external" href="https://github.com/pygments/pygments/issues/3669">#3669</a>)</p></li>
+<li><p>Dart: Lex symbol literals such as <code class="docutils literal notranslate"><span class="pre">#foo</span></code> and <code class="docutils literal notranslate"><span class="pre">#[]=</span></code> as one token, and
+keep code with braces inside <code class="docutils literal notranslate"><span class="pre">${...}</span></code> in strings highlighted; a string
+with many <code class="docutils literal notranslate"><span class="pre">${</span></code> and no <code class="docutils literal notranslate"><span class="pre">}</span></code> no longer takes quadratic time (<a class="reference external" href="https://github.com/pygments/pygments/issues/3728">#3728</a>)</p></li>
 <li><p>Debian Sourcelist: Lex the URI after an options block such as
 <code class="docutils literal notranslate"><span class="pre">[trusted=yes]</span></code> as a string instead of a component, and end a line
 without a URI at the line end (<a class="reference external" href="https://github.com/pygments/pygments/issues/2695">#2695</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3431">#3431</a>)</p></li>
 <li><p>Docker: Recognize the <code class="docutils literal notranslate"><span class="pre">--platform</span></code> option of <code class="docutils literal notranslate"><span class="pre">FROM</span></code> before the base
 image (<a class="reference external" href="https://github.com/pygments/pygments/issues/3622">#3622</a>)</p></li>
+<li><p>Elixir: Lex sigils with an uppercase name of several letters, such as
+<code class="docutils literal notranslate"><span class="pre">~HTML&quot;&quot;&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">~MAT[1</span> <span class="pre">2</span> <span class="pre">3]</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3723">#3723</a>)</p></li>
+<li><p>Erlang: Lex sigils on strings (<code class="docutils literal notranslate"><span class="pre">~&quot;text&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">~b[text]</span></code>, <code class="docutils literal notranslate"><span class="pre">~S/text/</span></code>)
+and triple-quoted strings (<a class="reference external" href="https://github.com/pygments/pygments/issues/3722">#3722</a>)</p></li>
 <li><p>F#: Lex hexadecimal, octal and binary literals such as <code class="docutils literal notranslate"><span class="pre">0xFF</span></code> as one
 number and not as <code class="docutils literal notranslate"><span class="pre">0</span></code> and a name (<a class="reference external" href="https://github.com/pygments/pygments/issues/3699">#3699</a>)</p></li>
 <li><p>G-code: Recognize decimal command numbers such as <code class="docutils literal notranslate"><span class="pre">G38.2</span></code> and <code class="docutils literal notranslate"><span class="pre">G90.1</span></code>
@@ -399,7 +413,8 @@ highlighted, the code between two long strings is no longer part of the
 string, and an extern block can have backquotes in it; lex the operators
 <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>, <code class="docutils literal notranslate"><span class="pre">|</span></code>, <code class="docutils literal notranslate"><span class="pre">^</span></code> and <code class="docutils literal notranslate"><span class="pre">~</span></code></p></li>
 <li><p>OCaml: Lex quoted strings (<code class="docutils literal notranslate"><span class="pre">{|...|}</span></code>, <code class="docutils literal notranslate"><span class="pre">{id|...|id}</span></code>, <code class="docutils literal notranslate"><span class="pre">{%ext|...|}</span></code>),
-and the escape sequences <code class="docutils literal notranslate"><span class="pre">\o101</span></code>, <code class="docutils literal notranslate"><span class="pre">\u{1F600}</span></code> and <a href="#id87"><span class="problematic" id="id88">``</span></a>`` (<a class="reference external" href="https://github.com/pygments/pygments/issues/3691">#3691</a>)</p></li>
+and the escape sequences <code class="docutils literal notranslate"><span class="pre">\o101</span></code>, <code class="docutils literal notranslate"><span class="pre">\u{1F600}</span></code> and a backslash followed
+by a space (<a class="reference external" href="https://github.com/pygments/pygments/issues/3691">#3691</a>)</p></li>
 <li><p>Org Mode: Lex a target such as <code class="docutils literal notranslate"><span class="pre">&lt;&lt;target&gt;&gt;</span></code> as a target and not as a date</p></li>
 <li><p>Org Mode: End a link at the first closing brackets, and not at those of a
 later link</p></li>
@@ -419,6 +434,10 @@ so that <code class="docutils literal notranslate"><span class="pre">E'it\'s'</s
 the next line (<a class="reference external" href="https://github.com/pygments/pygments/issues/3706">#3706</a>)</p></li>
 <li><p>PostScript: Lex immediately evaluated names such as <code class="docutils literal notranslate"><span class="pre">//name</span></code> as one token
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/1487">#1487</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3264">#3264</a>)</p></li>
+<li><p>Prolog: Lex the dot after an integer as the end of the clause and not as
+part of the number, and lex escaped quotes in quoted atoms, escapes in
+character codes such as <code class="docutils literal notranslate"><span class="pre">0'\n</span></code>, backquoted strings and digit groups;
+quoted text without an end runs to the end of the text (<a class="reference external" href="https://github.com/pygments/pygments/issues/3729">#3729</a>)</p></li>
 <li><p>Protocol Buffer: Lex strings with escaped quotes as one token, and a
 string without an end up to the end of the line</p></li>
 <li><p>Python: Highlight <code class="docutils literal notranslate"><span class="pre">type</span></code> statements, with <code class="docutils literal notranslate"><span class="pre">type</span></code> as a keyword and the
@@ -557,8 +576,8 @@ many comments</p></li>
 500 characters long</p></li>
 <li><p>Inform 6: Fix exponential running time on a keyword or name followed by a
 long run of blanks before something unexpected</p></li>
-<li><p>YAML: Fix quadratic running time on a long line without a <a href="#id136"><span class="problematic" id="id137">``</span></a>: <a href="#id138"><span class="problematic" id="id139">``</span></a>; a key
-can be at most 1024 characters long (<a class="reference external" href="https://github.com/pygments/pygments/issues/3688">#3688</a>)</p></li>
+<li><p>YAML: Fix quadratic running time on a long line without a colon followed
+by a space; a key can be at most 1024 characters long (<a class="reference external" href="https://github.com/pygments/pygments/issues/3688">#3688</a>)</p></li>
 <li><p>Inform 6, ooc, Racket, Raku, Rita, Tact, TADS 3: Fix running time
 that grows exponentially with the length of the input, or an endless loop
 in the case of Tact, on a short unterminated string, regex or
