@@ -7499,7 +7499,7 @@ prototype based programming language) source.</p>
 <dd class="field-odd"><p>kql, kusto</p>
 </dd>
 <dt class="field-even">Filenames<span class="colon">:</span></dt>
-<dd class="field-even"><p>*.kql, *.kusto, .csl</p>
+<dd class="field-even"><p>*.kql, *.kusto, *.csl</p>
 </dd>
 <dt class="field-odd">MIME types<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None</p>
@@ -12453,7 +12453,7 @@ compatibility between the two is not a target for this lexer.</p>
 <span class="go"> x</span>
 <span class="go">(1 row)</span>
 
-<span class="gp">regression=#</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="sa">E</span><span class="s1">'\x'</span><span class="p">;</span>
+<span class="gp">regression=#</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="sa">E</span><span class="s1">'</span><span class="se">\x</span><span class="s1">'</span><span class="p">;</span>
 
 <span class="gp">piro=&gt;</span><span class="w"> </span><span class="kp">\set</span><span class="w"> </span><span class="ss">foo</span><span class="w"> </span><span class="ss">30;</span>
 <span class="gp">piro=&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">test</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">foo</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nv">:foo</span><span class="p">;</span>
