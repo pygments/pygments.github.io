@@ -232,6 +232,7 @@ ANSI name converted to its RGB value (<a class="reference external" href="https:
 <li><p>Terminal256: Ignore such a style color, which used to be black</p></li>
 <li><p>Groff, Pango markup, BBCode: Do not write such a style color into the
 output</p></li>
+<li><p>Groff: Define background colors before using them in the output (<a class="reference external" href="https://github.com/pygments/pygments/issues/3717">#3717</a>)</p></li>
 <li><p>SVG: Write such a style color as it is, instead of with a <code class="docutils literal notranslate"><span class="pre">#</span></code> in front</p></li>
 <li><p>HTML: Write every color in the CSS in the same short form, such as
 <code class="docutils literal notranslate"><span class="pre">#FFF</span></code> instead of <code class="docutils literal notranslate"><span class="pre">#ffffff</span></code>; only the colors of tokens used to be
@@ -526,7 +527,7 @@ many comments</p></li>
 500 characters long</p></li>
 <li><p>Inform 6: Fix exponential running time on a keyword or name followed by a
 long run of blanks before something unexpected</p></li>
-<li><p>YAML: Fix quadratic running time on a long line without a <a href="#id123"><span class="problematic" id="id124">``</span></a>: <a href="#id125"><span class="problematic" id="id126">``</span></a>; a key
+<li><p>YAML: Fix quadratic running time on a long line without a <a href="#id124"><span class="problematic" id="id125">``</span></a>: <a href="#id126"><span class="problematic" id="id127">``</span></a>; a key
 can be at most 1024 characters long, as the YAML specification limits an
 implicit key (<a class="reference external" href="https://github.com/pygments/pygments/issues/3688">#3688</a>)</p></li>
 </ul>
