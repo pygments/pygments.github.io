@@ -242,7 +242,7 @@ written like this, and not the background and line number colors</p></li>
 </li>
 <li><p>Styles: The new methods <code class="docutils literal notranslate"><span class="pre">token_style()</span></code>, <code class="docutils literal notranslate"><span class="pre">iter_styles()</span></code> and
 <code class="docutils literal notranslate"><span class="pre">global_colors()</span></code> return the style of a token, of all tokens and the colors
-of the style as a whole as dataclasses, with RGB colors as <code class="docutils literal notranslate"><span class="pre">#rrggbb</span></code>. A
+of the style as a whole as named tuples, with RGB colors as <code class="docutils literal notranslate"><span class="pre">#rrggbb</span></code>. A
 color that is not RGB is <code class="docutils literal notranslate"><span class="pre">None</span></code>, unless <code class="docutils literal notranslate"><span class="pre">css_colors=True</span></code> is passed,
 which also allows CSS values such as <code class="docutils literal notranslate"><span class="pre">transparent</span></code> and writes RGB colors in
 the shortest form. <code class="docutils literal notranslate"><span class="pre">style_for_token()</span></code>, <code class="docutils literal notranslate"><span class="pre">list_styles()</span></code> and iterating

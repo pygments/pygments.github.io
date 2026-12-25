@@ -192,8 +192,8 @@ style this formatter isn’t in the standard library ;-)</p>
         <span class="bp">self</span><span class="o">.</span><span class="n">styles</span> <span class="o">=</span> <span class="p">{}</span>
 
         <span class="c1"># iter_styles() yields the parsed style of every token as a</span>
-        <span class="c1"># TokenStyle dataclass.  A color is '#rrggbb', or None if it has</span>
-        <span class="c1"># no RGB value.  A format that knows CSS colors can pass</span>
+        <span class="c1"># TokenStyle.  A color is '#rrggbb', or None if it has no RGB</span>
+        <span class="c1"># value.  A format that knows CSS colors can pass</span>
         <span class="c1"># css_colors=True to also get values such as 'transparent'.</span>
         <span class="k">for</span> <span class="n">token</span><span class="p">,</span> <span class="n">style</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">iter_styles</span><span class="p">():</span>
             <span class="n">start</span> <span class="o">=</span> <span class="n">end</span> <span class="o">=</span> <span class="s1">''</span>
