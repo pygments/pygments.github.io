@@ -149,6 +149,11 @@ lexer   is the only class in the module).</p>
 </div>
 </li>
 </ul>
+<p>After a change to the patterns of a lexer, the data that makes it start up
+faster has to be regenerated. The tests tell you when this is needed.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>tox<span class="w"> </span>-e<span class="w"> </span>firstchars
+</pre></div>
+</div>
 </section>
 <section id="how-to-test-your-lexer">
 <h2>How to test your lexer<a class="headerlink" href="#how-to-test-your-lexer" title="Link to this heading">¶</a></h2>
