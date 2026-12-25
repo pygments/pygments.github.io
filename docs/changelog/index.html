@@ -239,6 +239,9 @@ such as <code class="docutils literal notranslate"><span class="pre">transparent
 color name or a three-digit color in a border, the background, the
 highlight or the line numbers. The color is ignored, or in the case of the
 ANSI name converted to its RGB value (<a class="reference external" href="https://github.com/pygments/pygments/issues/3639">#3639</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3640">#3640</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3646">#3646</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3665">#3665</a>)</p></li>
+<li><p>LaTeX: With <code class="docutils literal notranslate"><span class="pre">texcomments</span></code>, escape LaTeX special characters in
+preprocessor directives, file names and shebang lines, such as
+<code class="docutils literal notranslate"><span class="pre">#include</span> <span class="pre">&lt;type_traits&gt;</span></code>, and not only in other text (<a class="reference external" href="https://github.com/pygments/pygments/issues/1209">#1209</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3731">#3731</a>)</p></li>
 <li><p>Terminal256: Ignore such a style color, which used to be black</p></li>
 <li><p>Groff, Pango markup, BBCode: Do not write such a style color into the
 output</p></li>
