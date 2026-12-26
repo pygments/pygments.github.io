@@ -628,6 +628,8 @@
       <option value="#lexers-for-the-rebol-and-related-languages">Lexers for the REBOL and related languages</option>
       <option value="#pygments.lexers.rebol.RebolLexer">RebolLexer</option>
       <option value="#pygments.lexers.rebol.RedLexer">RedLexer</option>
+      <option value="#lexer-for-redis-commands-and-redis-cli-sessions">Lexer for Redis commands and redis-cli sessions</option>
+      <option value="#pygments.lexers.redis.RedisLexer">RedisLexer</option>
       <option value="#lexers-for-the-rego-policy-languages">Lexers for the Rego policy languages</option>
       <option value="#pygments.lexers.rego.RegoLexer">RegoLexer</option>
       <option value="#lexers-for-the-rell-language">Lexers for the Rell language</option>
@@ -11053,6 +11055,35 @@ and <a class="reference external" href="http://developer.r-project.org/parseRd.p
 <blockquote>
 <div><div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.0.</span></p>
+</div>
+</div></blockquote>
+</section>
+<section id="lexer-for-redis-commands-and-redis-cli-sessions">
+<span id="module-pygments.lexers.redis"></span><h2>Lexer for Redis commands and <code class="docutils literal notranslate"><span class="pre">redis-cli</span></code> sessions<a class="headerlink" href="#lexer-for-redis-commands-and-redis-cli-sessions" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="pygments.lexers.redis.RedisLexer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygments.lexers.redis.</span></span><span class="sig-name descname"><span class="pre">RedisLexer</span></span><a class="headerlink" href="#pygments.lexers.redis.RedisLexer" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Short names<span class="colon">:</span></dt>
+<dd class="field-odd"><p>redis, redis-cli</p>
+</dd>
+<dt class="field-even">Filenames<span class="colon">:</span></dt>
+<dd class="field-even"><p>*.redis</p>
+</dd>
+<dt class="field-odd">MIME types<span class="colon">:</span></dt>
+<dd class="field-odd"><p>text/x-redis</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Lexer for Redis commands, as typed into <code class="docutils literal notranslate"><span class="pre">redis-cli</span></code> or kept in a
+script file, including the prompt and the replies of a <code class="docutils literal notranslate"><span class="pre">redis-cli</span></code>
+session.</p>
+<p>If the input contains <code class="docutils literal notranslate"><span class="pre">redis-cli</span></code> prompts, it is treated as a session
+and only the text right after a prompt is lexed as a command.</p>
+<blockquote>
+<div><div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
 </div>
 </div></blockquote>
 </section>
