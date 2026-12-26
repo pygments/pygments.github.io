@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Available lexers &#8212; Pygments</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8c9d446b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=021c6e5f" />
     <link rel="stylesheet" type="text/css" href="../../_static/pygments14.css?v=410ebd58" />
     <script src="../../_static/documentation_options.js?v=10c9a794"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -146,6 +146,7 @@
       <option value="#pygments.lexers.c_like.ClayLexer">ClayLexer</option>
       <option value="#pygments.lexers.c_like.CudaLexer">CudaLexer</option>
       <option value="#pygments.lexers.c_like.ECLexer">ECLexer</option>
+      <option value="#pygments.lexers.c_like.FlexLexer">FlexLexer</option>
       <option value="#pygments.lexers.c_like.MqlLexer">MqlLexer</option>
       <option value="#pygments.lexers.c_like.NesCLexer">NesCLexer</option>
       <option value="#pygments.lexers.c_like.OmgIdlLexer">OmgIdlLexer</option>
@@ -2552,6 +2553,28 @@ of C++</p>
 <blockquote>
 <div><div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.5.</span></p>
+</div>
+</div></blockquote>
+<dl class="py class">
+<dt class="sig sig-object py" id="pygments.lexers.c_like.FlexLexer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygments.lexers.c_like.</span></span><span class="sig-name descname"><span class="pre">FlexLexer</span></span><a class="headerlink" href="#pygments.lexers.c_like.FlexLexer" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Short names<span class="colon">:</span></dt>
+<dd class="field-odd"><p>flex</p>
+</dd>
+<dt class="field-even">Filenames<span class="colon">:</span></dt>
+<dd class="field-even"><p>*.lex, *.l</p>
+</dd>
+<dt class="field-odd">MIME types<span class="colon">:</span></dt>
+<dd class="field-odd"><p>text/x-lex</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Lexer for <a class="reference external" href="https://github.com/westes/flex">Flex</a> scanner definitions.</p>
+<blockquote>
+<div><div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
 </div>
 </div></blockquote>
 <dl class="py class">
@@ -10770,15 +10793,15 @@ or library</p></li>
 <span class="go">Error: syntax error</span>
 <span class="gp">&gt; </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
 <span class="gp">&gt; </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="gp">+ </span><span class="nf">cat</span><span class="p">(</span><span class="s">"hello"</span><span class="p">)</span>
-<span class="gp">+ </span><span class="nf">cat</span><span class="p">(</span><span class="s">"world"</span><span class="p">)</span>
+<span class="gp">+ </span><span class="fc">cat</span><span class="p">(</span><span class="s">"hello"</span><span class="p">)</span>
+<span class="gp">+ </span><span class="fc">cat</span><span class="p">(</span><span class="s">"world"</span><span class="p">)</span>
 <span class="gp">+ </span><span class="p">}</span>
 <span class="gp">&gt; </span><span class="n">x</span>
 <span class="go">function() {</span>
 <span class="go">cat("hello")</span>
 <span class="go">cat("world")</span>
 <span class="go">}</span>
-<span class="gp">&gt; </span><span class="nf">x</span><span class="p">()</span>
+<span class="gp">&gt; </span><span class="fc">x</span><span class="p">()</span>
 <span class="go">helloworld</span>
 <span class="gp">&gt; </span><span class="m">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">2</span>
 <span class="go">[1] 4</span>

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Pygments changelog &#8212; Pygments</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8c9d446b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=021c6e5f" />
     <link rel="stylesheet" type="text/css" href="../../_static/pygments14.css?v=410ebd58" />
     <script src="../../_static/documentation_options.js?v=10c9a794"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -188,8 +188,17 @@ built-in lexers, this analysis is done ahead of time, so that their first
 use is not slower: after a change to the patterns of a lexer, run
 <code class="docutils literal notranslate"><span class="pre">tox</span> <span class="pre">-e</span> <span class="pre">firstchars</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3262">#3262</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3240">#3240</a>, implemented by jvoisin)</p>
 </li>
+<li><p>Add standard token types <code class="docutils literal notranslate"><span class="pre">Name.Function.Call</span></code>, <code class="docutils literal notranslate"><span class="pre">Name.Class.Ref</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Name.Namespace.Ref</span></code> for function calls and references to classes and
+namespaces (as opposed to the definition site).  The lexers now use them
+where appropriate, and add subdued styling for them in existing styles.
+HTML output uses new classes, so existing stylesheets should be regenerated.</p>
+<p>Patches for existing lexers that add the new subdued token types instead
+of plain <cite>Name</cite> are welcome.</p>
+</li>
 <li><p>New lexers:</p>
 <ul class="simple">
+<li><p>Flex scanner definitions (<a class="reference external" href="https://github.com/pygments/pygments/issues/3524">#3524</a>)</p></li>
 <li><p>Magik (<a class="reference external" href="https://github.com/pygments/pygments/issues/2950">#2950</a>)</p></li>
 <li><p>MoonBit (<a class="reference external" href="https://github.com/pygments/pygments/issues/3684">#3684</a>)</p></li>
 <li><p>MUMPS (<a class="reference external" href="https://github.com/pygments/pygments/issues/2089">#2089</a>)</p></li>
@@ -576,6 +585,9 @@ and <code class="docutils literal notranslate"><span class="pre">d</span></code>
 </li>
 <li><p>Fixed superlinear regex blowup bugs and infinite loops:</p>
 <ul class="simple">
+<li><p>AmbientTalk, Smalltalk and Terraform: Avoid quadratic lexing time on
+unterminated annotations, long message names and long runs of whitespace
+in incomplete block declarations</p></li>
 <li><p>Fix quadratic running time of the DOCTYPE lookup used for guessing the
 lexer (HTML, XML and many template lexers) on text without a closing
 <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3626">#3626</a>)</p></li>

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Builtin Tokens &#8212; Pygments</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8c9d446b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=021c6e5f" />
     <link rel="stylesheet" type="text/css" href="../../_static/pygments14.css?v=410ebd58" />
     <script src="../../_static/documentation_options.js?v=10c9a794"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -251,8 +251,10 @@ versions).</p>
 </dd>
 <dt><cite>Name.Builtin.Pseudo</cite></dt><dd><p>Builtin names that are implicit (e.g. <code class="docutils literal notranslate"><span class="pre">self</span></code> in Ruby, <code class="docutils literal notranslate"><span class="pre">this</span></code> in Java).</p>
 </dd>
-<dt><cite>Name.Class</cite></dt><dd><p>Class names. Because no lexer can know if a name is a class or a function
-or something else this token is meant for class declarations.</p>
+<dt><cite>Name.Class</cite></dt><dd><p>Class names in definitions and declarations.</p>
+</dd>
+<dt><cite>Name.Class.Ref</cite></dt><dd><p>Class names used as references, for example in type annotations or base
+class lists, when the lexer can recognize them.</p>
 </dd>
 <dt><cite>Name.Constant</cite></dt><dd><p>Token type for constants. In some languages you can recognise a token by the
 way it’s defined (the value after a <code class="docutils literal notranslate"><span class="pre">const</span></code> keyword for example). In
@@ -267,15 +269,19 @@ language. Similar syntax elements exist in C# and Java.</p>
 define exceptions in the function signature (Java). You can highlight
 the name of that exception using this token then.</p>
 </dd>
-<dt><cite>Name.Function</cite></dt><dd><p>Token type for function names.</p>
+<dt><cite>Name.Function</cite></dt><dd><p>Token type for function names in definitions and declarations.</p>
+</dd>
+<dt><cite>Name.Function.Call</cite></dt><dd><p>Token type for function names used in calls.</p>
 </dd>
 <dt><cite>Name.Function.Magic</cite></dt><dd><p>same as <cite>Name.Function</cite> but for special function names that have an implicit use
 in a language (e.g. <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method in Python).</p>
 </dd>
 <dt><cite>Name.Label</cite></dt><dd><p>Token type for label names (e.g. in languages that support <code class="docutils literal notranslate"><span class="pre">goto</span></code>).</p>
 </dd>
-<dt><cite>Name.Namespace</cite></dt><dd><p>Token type for namespaces. (e.g. import paths in Java/Python), names following
-the <code class="docutils literal notranslate"><span class="pre">module</span></code>/<code class="docutils literal notranslate"><span class="pre">namespace</span></code> keyword in other languages.</p>
+<dt><cite>Name.Namespace</cite></dt><dd><p>Namespace names in definitions, declarations, and imports, such as names
+following a <code class="docutils literal notranslate"><span class="pre">module</span></code>, <code class="docutils literal notranslate"><span class="pre">namespace</span></code> or <code class="docutils literal notranslate"><span class="pre">import</span></code> keyword.</p>
+</dd>
+<dt><cite>Name.Namespace.Ref</cite></dt><dd><p>Namespace qualifiers used in code, such as <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> in <code class="docutils literal notranslate"><span class="pre">x::y::z</span></code>.</p>
 </dd>
 <dt><cite>Name.Other</cite></dt><dd><p>Other names. Normally unused.</p>
 </dd>
