@@ -5254,6 +5254,7 @@ Support ES|QL features (Commands, Functions and Punctuation updates) up to 9.1 v
 </dd></dl>
 
 <p>Lexer for fixed format Fortran.</p>
+<p>Accepts the <cite>backslash_escapes</cite> option documented for <cite>FortranLexer</cite>.</p>
 <blockquote>
 <div><div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.1.</span></p>
@@ -5276,11 +5277,20 @@ Support ES|QL features (Commands, Functions and Punctuation updates) up to 9.1 v
 </dd></dl>
 
 <p>Lexer for FORTRAN 90 code.</p>
-<blockquote>
-<div><div class="versionadded">
+<p>Additional options accepted:</p>
+<dl>
+<dt><cite>backslash_escapes</cite></dt><dd><p>Treat backslashes in strings as escape characters (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>).
+A backslash is an ordinary character in Fortran, and in GNU Fortran
+unless it is compiled with <code class="docutils literal notranslate"><span class="pre">-fbackslash</span></code>; set this to <code class="docutils literal notranslate"><span class="pre">True</span></code> for
+code that is compiled with it, or for a compiler with C-style strings.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
+</div>
+<div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.10.</span></p>
 </div>
-</div></blockquote>
+</dd>
+</dl>
 </section>
 <section id="simple-lexer-for-microsoft-visual-foxpro-source-code">
 <span id="module-pygments.lexers.foxpro"></span><h2>Simple lexer for Microsoft Visual FoxPro source code<a class="headerlink" href="#simple-lexer-for-microsoft-visual-foxpro-source-code" title="Link to this heading">¶</a></h2>
