@@ -274,6 +274,13 @@ over a style object directly are deprecated.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">get_lexer_for_mimetype</span></code> now ignores the case of the requested MIME type,
 so that for example the body of an HTTP response with
 <code class="docutils literal notranslate"><span class="pre">Content-Type:</span> <span class="pre">Application/JSON</span></code> is highlighted (<a class="reference external" href="https://github.com/pygments/pygments/issues/3555">#3555</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_lexer_for_filename</span></code> and <code class="docutils literal notranslate"><span class="pre">find_lexer_class_for_filename</span></code> now take the
+<code class="docutils literal notranslate"><span class="pre">priority</span></code> of the lexers into account when the code is given and the
+<code class="docutils literal notranslate"><span class="pre">analyse_text()</span></code> of the lexers rate it the same, as
+<code class="docutils literal notranslate"><span class="pre">guess_lexer_for_filename</span></code> does. The result for such a file is a lexer of a
+higher priority and not the one that is last in the alphabet: <code class="docutils literal notranslate"><span class="pre">*.sql</span></code> is
+SQL and not Transact-SQL, <code class="docutils literal notranslate"><span class="pre">*.h</span></code> is C and not Objective-C, <code class="docutils literal notranslate"><span class="pre">*.hh</span></code> is C++,
+and <code class="docutils literal notranslate"><span class="pre">*.asm</span></code> is NASM and not TASM (<a class="reference external" href="https://github.com/pygments/pygments/issues/2405">#2405</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3621">#3621</a>)</p></li>
 <li><p>A UTF-8 byte order mark at the start of byte string input is now removed
 with the default <code class="docutils literal notranslate"><span class="pre">encoding='guess'</span></code>, instead of being lexed as an error
 token, and <code class="docutils literal notranslate"><span class="pre">guess_lexer</span></code> ignores it, so that it does not hide a shebang
@@ -326,6 +333,8 @@ in <code class="docutils literal notranslate"><span class="pre">auto</span> <spa
 <li><p>C, C++ and the other lexers of the C family: Lex the newline that ends a
 preprocessor directive as whitespace and not as part of the directive
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/2284">#2284</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3720">#3720</a>)</p></li>
+<li><p>C++: Highlight the first method after an access specifier such as
+<code class="docutils literal notranslate"><span class="pre">public:</span></code> as a function; it was a plain name (<a class="reference external" href="https://github.com/pygments/pygments/issues/791">#791</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3632">#3632</a>)</p></li>
 <li><p>C#: Lex the <code class="docutils literal notranslate"><span class="pre">#nullable</span></code> directive as a preprocessor directive, and not
 as an error (<a class="reference external" href="https://github.com/pygments/pygments/issues/3724">#3724</a>)</p></li>
 <li><p>ca65: Fix detection of ca65 assembly in <code class="docutils literal notranslate"><span class="pre">*.s</span></code> files; the analyser took a
@@ -422,17 +431,27 @@ case, such as <code class="docutils literal notranslate"><span class="pre">Appli
 (<code class="docutils literal notranslate"><span class="pre">?.</span></code>, <code class="docutils literal notranslate"><span class="pre">+.</span></code>, <code class="docutils literal notranslate"><span class="pre">{:</span></code>, <code class="docutils literal notranslate"><span class="pre">{::</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;.:</span></code>) as one operator (<a class="reference external" href="https://github.com/pygments/pygments/issues/1149">#1149</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3412">#3412</a>)</p></li>
 <li><p>Java: Lex octal escapes such as <code class="docutils literal notranslate"><span class="pre">'\123'</span></code> in character literals, and
 Unicode escapes with more than one <code class="docutils literal notranslate"><span class="pre">u</span></code> (<code class="docutils literal notranslate"><span class="pre">'\uuuu0041'</span></code>) (<a class="reference external" href="https://github.com/pygments/pygments/issues/3713">#3713</a>)</p></li>
+<li><p>Java: Lex <code class="docutils literal notranslate"><span class="pre">module</span></code> as a name unless it starts a module declaration, with
+a name and a <code class="docutils literal notranslate"><span class="pre">{</span></code> after it, possibly with comments between them, so that
+a variable such as <code class="docutils literal notranslate"><span class="pre">Module</span> <span class="pre">module</span> <span class="pre">=</span> <span class="pre">...</span></code> has no error tokens (<a class="reference external" href="https://github.com/pygments/pygments/issues/3625">#3625</a>)</p></li>
 <li><p>JavaScript, TypeScript, JSX: Highlight escape sequences in strings and
 template literals as <code class="docutils literal notranslate"><span class="pre">String.Escape</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/1781">#1781</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3607">#3607</a>)</p></li>
 <li><p>JavaScript, TypeScript, JSX: End the expression <code class="docutils literal notranslate"><span class="pre">${...}</span></code> of a template
 literal at its own <code class="docutils literal notranslate"><span class="pre">}</span></code>, and not at the first one, so that an object such
 as <code class="docutils literal notranslate"><span class="pre">${format({id:</span> <span class="pre">1}).trim()}</span></code> is part of the expression; a <code class="docutils literal notranslate"><span class="pre">}</span></code> in a
 string, a comment or a regex in it does not end it either (<a class="reference external" href="https://github.com/pygments/pygments/issues/3584">#3584</a>)</p></li>
+<li><p>JavaScript, TypeScript, JSX: Lex private names with a <code class="docutils literal notranslate"><span class="pre">$</span></code> or with
+non-ASCII letters, such as <code class="docutils literal notranslate"><span class="pre">#$count</span></code>, <code class="docutils literal notranslate"><span class="pre">#π</span></code> and <code class="docutils literal notranslate"><span class="pre">#total$</span></code>, as one
+name; the <code class="docutils literal notranslate"><span class="pre">#</span></code> of the first two was an error (<a class="reference external" href="https://github.com/pygments/pygments/issues/3610">#3610</a>)</p></li>
 <li><p>JavaScript, TypeScript, JSX, QML, Objective-J, Awk: Lex a <code class="docutils literal notranslate"><span class="pre">/</span></code> after <code class="docutils literal notranslate"><span class="pre">++</span></code>
 or <code class="docutils literal notranslate"><span class="pre">--</span></code>, as in <code class="docutils literal notranslate"><span class="pre">i++</span> <span class="pre">/</span> <span class="pre">2</span></code>, as the division operator, not as the start of
 a regular expression</p></li>
 <li><p>JSON5: Lex numbers such as <code class="docutils literal notranslate"><span class="pre">3.14159</span></code>, <code class="docutils literal notranslate"><span class="pre">1e+5</span></code> and <code class="docutils literal notranslate"><span class="pre">-NaN</span></code> as one
 token, and recognize unquoted keys that start with <code class="docutils literal notranslate"><span class="pre">$</span></code></p></li>
+<li><p>Julia console, MATLAB session: Keep the text in its order and do not lose
+it: a <code class="docutils literal notranslate"><span class="pre">help?&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">shell&gt;</span></code> prompt of Julia came before the code of
+the prompt before it, a <code class="docutils literal notranslate"><span class="pre">???</span></code> error line of MATLAB came after the output
+that follows it, and a final <code class="docutils literal notranslate"><span class="pre">julia&gt;</span></code> prompt was dropped (<a class="reference external" href="https://github.com/pygments/pygments/issues/3598">#3598</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3600">#3600</a>)</p></li>
 <li><p>Kotlin: Support nested block comments (<a class="reference external" href="https://github.com/pygments/pygments/issues/3613">#3613</a>)</p></li>
 <li><p>Kotlin: Lex hexadecimal, binary, float and unsigned number literals with
 <code class="docutils literal notranslate"><span class="pre">_</span></code> separators and suffixes as single tokens (<a class="reference external" href="https://github.com/pygments/pygments/issues/2961">#2961</a>)</p></li>
