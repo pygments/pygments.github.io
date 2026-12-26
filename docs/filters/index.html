@@ -155,8 +155,16 @@ iterable for all known filters.</p>
 highlight <code class="docutils literal notranslate"><span class="pre">XXX</span></code>, <code class="docutils literal notranslate"><span class="pre">TODO</span></code>, <code class="docutils literal notranslate"><span class="pre">FIXME</span></code>, <code class="docutils literal notranslate"><span class="pre">BUG</span></code> and <code class="docutils literal notranslate"><span class="pre">NOTE</span></code>.</p>
 </dd>
 </dl>
+<p>Tags match literally and cannot start immediately after a word character.
+At the same position the longest matching tag wins. A tag ending in a
+word character needs a word boundary, so <code class="docutils literal notranslate"><span class="pre">&#64;todo</span></code> does not match
+<code class="docutils literal notranslate"><span class="pre">&#64;todos</span></code>, but <code class="docutils literal notranslate"><span class="pre">TODO:</span></code> matches <code class="docutils literal notranslate"><span class="pre">TODO:fix</span></code>.</p>
 <div class="versionchanged">
 <p><span class="versionmodified changed">Changed in version 2.13: </span>Now recognizes <code class="docutils literal notranslate"><span class="pre">FIXME</span></code> by default.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 2.22: </span>Tags with punctuation, such as <code class="docutils literal notranslate"><span class="pre">TODO:</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;todo</span></code>, are matched,
+and the longest tag wins.</p>
 </div>
 <dl class="py class">
 <dt class="sig sig-object py" id="KeywordCaseFilter">
