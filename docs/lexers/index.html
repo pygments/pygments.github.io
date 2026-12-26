@@ -2174,11 +2174,19 @@ keywords, but also comments, punctuations, strings, numbers, and variables.</p>
 </dd></dl>
 
 <p>A lexer for BibTeX bibliography data format.</p>
-<blockquote>
-<div><div class="versionadded">
+<p>Additional options accepted:</p>
+<dl>
+<dt><cite>startinline</cite></dt><dd><p>Start with a field assignment instead of a complete entry. This is
+useful for documentation snippets such as <code class="docutils literal notranslate"><span class="pre">author</span> <span class="pre">=</span> <span class="pre">{Braun,</span> <span class="pre">Jan},</span></code>.
+Defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>, so text outside entries remains a comment.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
+</div>
+<div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.2.</span></p>
 </div>
-</div></blockquote>
+</dd>
+</dl>
 </section>
 <section id="lexers-for-biological-sequence-files">
 <span id="module-pygments.lexers.bio"></span><h2>Lexers for biological sequence files<a class="headerlink" href="#lexers-for-biological-sequence-files" title="Link to this heading">¶</a></h2>
