@@ -72,6 +72,12 @@ Here a small overview of all allowed styles:
     render text underlined
 ``nounderline``
     don't render text underlined
+``mono``
+    use the monospaced font family in LaTeX
+``sans``
+    use the sans-serif font family in LaTeX
+``roman``
+    use the roman font family in LaTeX
 ``bg:``
     transparent background
 ``bg:#000000``
