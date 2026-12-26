@@ -291,6 +291,9 @@ so that static type checkers understand them (<a class="reference external" href
 adamchainz)</p></li>
 <li><p>Fixed and updated lexers:</p>
 <ul class="simple">
+<li><p>Dart, Groovy, Hare, Java, JavaScript, Kotlin, Kusto, Magik, MoonBit and
+VB.NET: Mark more function calls with <code class="docutils literal notranslate"><span class="pre">Name.Function.Call</span></code>. Magik also
+marks <code class="docutils literal notranslate"><span class="pre">_self</span></code>, <code class="docutils literal notranslate"><span class="pre">_super</span></code> and <code class="docutils literal notranslate"><span class="pre">_clone</span></code> as pseudo built-ins.</p></li>
 <li><p>ABAP: End a field symbol at its own <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>, so that <code class="docutils literal notranslate"><span class="pre">&lt;node&gt;-&gt;get_name(</span> <span class="pre">)</span></code>
 is a field symbol, the operator <code class="docutils literal notranslate"><span class="pre">-&gt;</span></code> and a method call, and lex <code class="docutils literal notranslate"><span class="pre">-&gt;</span></code>
 and <code class="docutils literal notranslate"><span class="pre">=&gt;</span></code> as one operator each (<a class="reference external" href="https://github.com/pygments/pygments/issues/3587">#3587</a>)</p></li>

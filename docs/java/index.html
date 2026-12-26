@@ -125,16 +125,16 @@ project running Pygments:</p>
 <div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="n">PythonInterpreter</span><span class="w"> </span><span class="n">interpreter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PythonInterpreter</span><span class="p">();</span>
 
 <span class="c1">// Set a variable with the content you want to work with</span>
-<span class="n">interpreter</span><span class="p">.</span><span class="na">set</span><span class="p">(</span><span class="s">"code"</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">);</span>
+<span class="n">interpreter</span><span class="p">.</span><span class="fc">set</span><span class="p">(</span><span class="s">"code"</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">);</span>
 
 <span class="c1">// Simple use Pygments as you would in Python</span>
-<span class="n">interpreter</span><span class="p">.</span><span class="na">exec</span><span class="p">(</span><span class="s">"from pygments import highlight\n"</span>
+<span class="n">interpreter</span><span class="p">.</span><span class="fc">exec</span><span class="p">(</span><span class="s">"from pygments import highlight\n"</span>
 <span class="w">    </span><span class="o">+</span><span class="w"> </span><span class="s">"from pygments.lexers import PythonLexer\n"</span>
 <span class="w">    </span><span class="o">+</span><span class="w"> </span><span class="s">"from pygments.formatters import HtmlFormatter\n"</span>
 <span class="w">    </span><span class="o">+</span><span class="w"> </span><span class="s">"\nresult = highlight(code, PythonLexer(), HtmlFormatter())"</span><span class="p">);</span>
 
 <span class="c1">// Get the result that has been set in a variable</span>
-<span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">interpreter</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">"result"</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="na">class</span><span class="p">));</span>
+<span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="fc">println</span><span class="p">(</span><span class="n">interpreter</span><span class="p">.</span><span class="fc">get</span><span class="p">(</span><span class="s">"result"</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="na">class</span><span class="p">));</span>
 </pre></div>
 </div>
 <p>will print something like:</p>
