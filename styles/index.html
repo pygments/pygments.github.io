@@ -376,6 +376,28 @@ result = <span style="color: #2C2CFF">sum</span>(Math.fib(<span style="color: #2
     </div>
 
     <div>
+    <h3 id="emacs-dark">emacs-dark</h3>
+    <div class="highlight" style="background: #000"><pre style="line-height: 125%;"><span></span><span style="color: #0FF">from</span><span style="color: #444"> </span><span style="color: #98FB98">collections.abc</span><span style="color: #444"> </span><span style="color: #0FF">import</span> <span style="color: #CCC">Iterator</span>
+
+
+<span style="color: #FF7F24; font-style: italic"># This is an example</span>
+<span style="color: #0FF">class</span><span style="color: #444"> </span><span style="color: #98FB98">Math</span><span style="color: #CCC">:</span>
+    <span style="color: #98FB98">@staticmethod</span>
+    <span style="color: #0FF">def</span><span style="color: #444"> </span><span style="color: #87CEFA">fib</span><span style="color: #CCC">(n:</span> <span style="color: #B0C4DE">int</span><span style="color: #CCC">)</span> <span style="color: #CCC">-&gt;</span> <span style="color: #CCC">Iterator[</span><span style="color: #B0C4DE">int</span><span style="color: #CCC">]:</span>
+<span style="color: #444">        </span><span style="color: #FFA07A; font-style: italic">"""Fibonacci series up to n."""</span>
+        <span style="color: #CCC">a,</span> <span style="color: #CCC">b</span> <span style="color: #CCC">=</span> <span style="color: #CCC">0,</span> <span style="color: #CCC">1</span>
+        <span style="color: #0FF">while</span> <span style="color: #CCC">a</span> <span style="color: #CCC">&lt;</span> <span style="color: #CCC">n:</span>
+            <span style="color: #0FF">yield</span> <span style="color: #CCC">a</span>
+            <span style="color: #CCC">a,</span> <span style="color: #CCC">b</span> <span style="color: #CCC">=</span> <span style="color: #CCC">b,</span> <span style="color: #CCC">a</span> <span style="color: #CCC">+</span> <span style="color: #CCC">b</span>
+
+
+<span style="color: #CCC">result</span> <span style="color: #CCC">=</span> <span style="color: #B0C4DE">sum</span><span style="color: #CCC">(Math.fib(42))</span>
+<span style="color: #B0C4DE">print</span><span style="color: #CCC">(</span><span style="color: #FFA07A">f"The answer is </span><span style="color: #B68; font-weight: bold">{</span><span style="color: #CCC">result</span><span style="color: #B68; font-weight: bold">}</span><span style="color: #FFA07A">"</span><span style="color: #CCC">)</span>
+</pre></div>
+
+    </div>
+
+    <div>
     <h3 id="rrt">rrt</h3>
     <div class="highlight" style="background: #000"><pre style="line-height: 125%;"><span></span><span style="color: #F00">from</span><span style="color: #DDD"> collections.abc </span><span style="color: #F00">import</span> <span style="color: #DDD">Iterator</span>
 
