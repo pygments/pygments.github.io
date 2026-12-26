@@ -543,6 +543,8 @@ a backslash before a quote in a raw string as an escape</p></li>
 <a class="reference external" href="https://github.com/pygments/pygments/issues/3393">#3393</a>)</p></li>
 <li><p>Kotlin: Support a character literal with a Unicode escape, such as
 <code class="docutils literal notranslate"><span class="pre">'\u0041'</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3452">#3452</a>)</p></li>
+<li><p>Kotlin: Support nested type arguments in the bounds of the type parameters
+of a function, such as <code class="docutils literal notranslate"><span class="pre">fun</span> <span class="pre">&lt;T</span> <span class="pre">:</span> <span class="pre">Comparable&lt;T&gt;&gt;</span> <span class="pre">maximum()</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/1155">#1155</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3522">#3522</a>)</p></li>
 <li><p>Kuin: Don’t accept a colon before the exponent of a float literal
 (<code class="docutils literal notranslate"><span class="pre">1.5:e+3</span></code>)</p></li>
 <li><p>Kusto: Lex <code class="docutils literal notranslate"><span class="pre">$left</span></code> and <code class="docutils literal notranslate"><span class="pre">$right</span></code>, <code class="docutils literal notranslate"><span class="pre">in~</span></code> and <code class="docutils literal notranslate"><span class="pre">!in~</span></code> and more string
@@ -619,6 +621,9 @@ sigil of a hash, and recognize all special variables such as <code class="docuti
 prefix, and numbers with <code class="docutils literal notranslate"><span class="pre">_</span></code> separators such as <code class="docutils literal notranslate"><span class="pre">1_000</span></code> and <code class="docutils literal notranslate"><span class="pre">0x1F_FF</span></code></p></li>
 <li><p>PHP: Support the escapes <code class="docutils literal notranslate"><span class="pre">\u{...}</span></code>, <code class="docutils literal notranslate"><span class="pre">\e</span></code>, <code class="docutils literal notranslate"><span class="pre">\v</span></code> and <code class="docutils literal notranslate"><span class="pre">\f</span></code> in strings,
 and floats that start with a dot, such as <code class="docutils literal notranslate"><span class="pre">.5</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3778">#3778</a>)</p></li>
+<li><p>Pony: Highlight annotations, such as <code class="docutils literal notranslate"><span class="pre">\nodoc\</span></code> and <code class="docutils literal notranslate"><span class="pre">\inline(500),</span>
+<span class="pre">nodoc\</span></code>, the <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> of a FFI call, and <code class="docutils literal notranslate"><span class="pre">#alias</span></code>, and lex a name with a
+prime, such as <code class="docutils literal notranslate"><span class="pre">if'</span></code>, as a name (<a class="reference external" href="https://github.com/pygments/pygments/issues/3519">#3519</a>)</p></li>
 <li><p>PostgreSQL, psql, PL/pgSQL: Lex backslash escapes in <code class="docutils literal notranslate"><span class="pre">E'...'</span></code> strings
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3706">#3706</a>)</p></li>
 <li><p>PostgreSQL, psql, PL/pgSQL: Fix the token positions in function and <code class="docutils literal notranslate"><span class="pre">DO</span></code>
@@ -698,6 +703,8 @@ formatters copy them unescaped into their output (HTML class attributes,
 the LaTeX <code class="docutils literal notranslate"><span class="pre">\PY{...}</span></code> argument) (<a class="reference external" href="https://github.com/pygments/pygments/issues/3590">#3590</a>)</p></li>
 <li><p>R console: Keep a prompt line without any code, such as a lone <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>, in
 its place before the output that follows it (<a class="reference external" href="https://github.com/pygments/pygments/issues/3460">#3460</a>)</p></li>
+<li><p>REBOL, Red: Support parentheses in quoted file literals, such as
+<code class="docutils literal notranslate"><span class="pre">%&quot;Photos</span> <span class="pre">(2026)/a</span> <span class="pre">(1).jpg&quot;</span></code>, and in comment blocks (<a class="reference external" href="https://github.com/pygments/pygments/issues/3520">#3520</a>)</p></li>
 <li><p>Registry: Lex a <code class="docutils literal notranslate"><span class="pre">hex:</span></code> or <code class="docutils literal notranslate"><span class="pre">hex(n):</span></code> value that continues on the next
 line after a <code class="docutils literal notranslate"><span class="pre">\</span></code> as one value (<a class="reference external" href="https://github.com/pygments/pygments/issues/3486">#3486</a>)</p></li>
 <li><p>Rexx: Recognize hex or binary strings such as <code class="docutils literal notranslate"><span class="pre">'0A'x</span></code> or
@@ -760,6 +767,9 @@ without a decimal point or an exponent, such as <code class="docutils literal no
 <code class="docutils literal notranslate"><span class="pre">#&quot;a</span> <span class="pre">&quot;b&quot;</span> <span class="pre">c&quot;#</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3734">#3734</a>)</p></li>
 <li><p>Swift: Recognize regex literals with extended delimiters, such as
 <code class="docutils literal notranslate"><span class="pre">#/(\d+)/#</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3750">#3750</a>)</p></li>
+<li><p>Swift: Recognize the delimiters of a block comment inside a run of <code class="docutils literal notranslate"><span class="pre">/</span></code>
+and <code class="docutils literal notranslate"><span class="pre">*</span></code>, so that <code class="docutils literal notranslate"><span class="pre">/***/</span></code> is a comment and <code class="docutils literal notranslate"><span class="pre">/*</span> <span class="pre">a</span> <span class="pre">//*</span> <span class="pre">b</span> <span class="pre">*/</span> <span class="pre">c</span> <span class="pre">*/</span></code> has a
+nested comment (<a class="reference external" href="https://github.com/pygments/pygments/issues/767">#767</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3521">#3521</a>)</p></li>
 <li><p>Swift: Recognize hexadecimal floats such as <code class="docutils literal notranslate"><span class="pre">0x1.8p3</span></code> and the escape
 <code class="docutils literal notranslate"><span class="pre">\u{...}</span></code>, and lex the integers of the ranges <code class="docutils literal notranslate"><span class="pre">0...5</span></code> and <code class="docutils literal notranslate"><span class="pre">0..&lt;n</span></code> as
 integers (<a class="reference external" href="https://github.com/pygments/pygments/issues/3773">#3773</a>)</p></li>
