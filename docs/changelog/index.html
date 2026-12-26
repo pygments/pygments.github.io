@@ -185,8 +185,9 @@ instead of every rule of the state in turn.</p>
 <p>The rules that qualify are found by analyzing their regular expressions,
 and the order of the rules, and so the tokens, stay the same.  For the
 built-in lexers, this analysis is done ahead of time, so that their first
-use is not slower: after a change to the patterns of a lexer, run
-<code class="docutils literal notranslate"><span class="pre">tox</span> <span class="pre">-e</span> <span class="pre">firstchars</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3262">#3262</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3240">#3240</a>, implemented by jvoisin)</p>
+use, and that of lexers that inherit from them, is not slower: after a
+change to the patterns of a lexer, run <code class="docutils literal notranslate"><span class="pre">tox</span> <span class="pre">-e</span> <span class="pre">firstchars</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3262">#3262</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3240">#3240</a>,
+implemented by jvoisin)</p>
 </li>
 <li><p>Add standard token types <code class="docutils literal notranslate"><span class="pre">Name.Function.Call</span></code>, <code class="docutils literal notranslate"><span class="pre">Name.Class.Ref</span></code> and
 <code class="docutils literal notranslate"><span class="pre">Name.Namespace.Ref</span></code> for function calls and references to classes and
@@ -227,6 +228,9 @@ operators and punctuation before those for string prefixes (<a class="reference 
 <li><p>Build the regular expressions of <code class="docutils literal notranslate"><span class="pre">words()</span></code> rules, which every lexer
 uses, about a third faster, so that a lexer is ready sooner on its first
 use (<a class="reference external" href="https://github.com/pygments/pygments/issues/3230">#3230</a>)</p></li>
+<li><p>Python, TypeScript, TSX, Rust, Julia: Avoid character classes that take long
+to compile, so that these lexers are ready sooner on their first use, Julia
+seven times as fast (<a class="reference external" href="https://github.com/pygments/pygments/issues/3736">#3736</a>)</p></li>
 <li><p>Many lexers: Match the rest of a line with <code class="docutils literal notranslate"><span class="pre">[^\n]*</span></code> instead of the lazy
 <code class="docutils literal notranslate"><span class="pre">.*?</span></code>, which makes text that is mostly long comments up to twice as fast
 to lex (<a class="reference external" href="https://github.com/pygments/pygments/issues/3188">#3188</a>)</p></li>
