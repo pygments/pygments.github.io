@@ -72,6 +72,7 @@
 <li><a class="reference internal" href="#pygments.formatters.get_formatter_for_filename"><code class="docutils literal notranslate"><span class="pre">get_formatter_for_filename()</span></code></a></li>
 <li><a class="reference internal" href="#pygments.formatters.load_formatter_from_file"><code class="docutils literal notranslate"><span class="pre">load_formatter_from_file()</span></code></a></li>
 <li><a class="reference internal" href="#pygments.styles.get_style_by_name"><code class="docutils literal notranslate"><span class="pre">get_style_by_name()</span></code></a></li>
+<li><a class="reference internal" href="#pygments.styles.load_style_from_file"><code class="docutils literal notranslate"><span class="pre">load_style_from_file()</span></code></a></li>
 <li><a class="reference internal" href="#pygments.styles.get_all_styles"><code class="docutils literal notranslate"><span class="pre">get_all_styles()</span></code></a></li>
 <li><a class="reference internal" href="#pygments.styles.STYLE_MAP"><code class="docutils literal notranslate"><span class="pre">STYLE_MAP</span></code></a></li>
 </ul>
@@ -383,6 +384,21 @@ the formatter.</p>
 are listed in <a class="reference internal" href="#pygments.styles.STYLE_MAP" title="pygments.styles.STYLE_MAP"><code class="xref py py-data docutils literal notranslate"><span class="pre">pygments.styles.STYLE_MAP</span></code></a>.</p>
 <p>Will raise <a class="reference internal" href="#pygments.util.ClassNotFound" title="pygments.util.ClassNotFound"><code class="xref py py-exc docutils literal notranslate"><span class="pre">pygments.util.ClassNotFound</span></code></a> if no style of that name is
 found.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pygments.styles.load_style_from_file">
+<span class="sig-prename descclassname"><span class="pre">pygments.styles.</span></span><span class="sig-name descname"><span class="pre">load_style_from_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stylename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'CustomStyle'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygments.styles.load_style_from_file" title="Link to this definition">¶</a></dt>
+<dd><p>Return a style class loaded from the provided file, relative to the current
+directory.</p>
+<p>The file is expected to contain a Style class named <code class="docutils literal notranslate"><span class="pre">stylename</span></code> (by
+default, CustomStyle). Users should be very careful with the input, because
+this method is equivalent to running <code class="docutils literal notranslate"><span class="pre">eval()</span></code> on the input file.</p>
+<p>Will raise <a class="reference internal" href="#pygments.util.ClassNotFound" title="pygments.util.ClassNotFound"><code class="xref py py-exc docutils literal notranslate"><span class="pre">pygments.util.ClassNotFound</span></code></a> if there are any errors
+loading the style.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
+</div>
 </dd></dl>
 
 <dl class="py function">

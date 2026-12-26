@@ -157,6 +157,11 @@ way that you would have instantiated the previous filter by calling
 <cite>uncolor</cite> is a class which subclasses an internal filter class. The class
 <cite>uncolor</cite> uses the decorated function as a method for filtering.  (That’s why
 there is a <cite>self</cite> argument that you probably won’t end up using in the method.)</p>
+<p>To try out a filter without registering it as a plugin, give its file to
+<code class="docutils literal notranslate"><span class="pre">pygmentize</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ pygmentize -x -F your_filter.py:UncolorFilter:classtoo=1 test.py
+</pre></div>
+</div>
 </section>
 </section>
 

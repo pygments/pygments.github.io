@@ -58,7 +58,7 @@
 <li><a class="reference internal" href="#getting-lexer-names">Getting lexer names</a></li>
 <li><a class="reference internal" href="#guessing-the-lexer-from-the-file-contents">Guessing the lexer from the file contents</a></li>
 <li><a class="reference internal" href="#highlighting-stdin-until-eof">Highlighting stdin until EOF</a></li>
-<li><a class="reference internal" href="#custom-lexers-and-formatters">Custom Lexers and Formatters</a></li>
+<li><a class="reference internal" href="#custom-lexers-formatters-styles-and-filters">Custom Lexers, Formatters, Styles and Filters</a></li>
 <li><a class="reference internal" href="#getting-help">Getting help</a></li>
 <li><a class="reference internal" href="#a-note-on-encodings">A note on encodings</a></li>
 </ul>
@@ -230,8 +230,8 @@ from <cite>tail -f</cite>. Usage is as follows:</p>
 </pre></div>
 </div>
 </section>
-<section id="custom-lexers-and-formatters">
-<h2>Custom Lexers and Formatters<a class="headerlink" href="#custom-lexers-and-formatters" title="Link to this heading">¶</a></h2>
+<section id="custom-lexers-formatters-styles-and-filters">
+<h2>Custom Lexers, Formatters, Styles and Filters<a class="headerlink" href="#custom-lexers-formatters-styles-and-filters" title="Link to this heading">¶</a></h2>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.2.</span></p>
 </div>
@@ -246,6 +246,19 @@ CustomLexer or CustomFormatter, then specify it on the command line:</p>
 </pre></div>
 </div>
 <p>For more information, see <a class="reference internal" href="../lexerdevelopment/"><span class="doc">the Pygments documentation on Lexer development</span></a>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
+</div>
+<p>Styles and filters can be loaded in the same way. The default class names are
+CustomStyle and CustomFilter:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ pygmentize -O style=your_style.py -F your_filter.py -x test.py
+$ pygmentize -S your_style.py:SomeStyle -f html -x
+</pre></div>
+</div>
+<p>Options for a filter follow after another colon:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ pygmentize -F your_filter.py:SomeFilter:option=value -x test.py
+</pre></div>
+</div>
 </section>
 <section id="getting-help">
 <h2>Getting help<a class="headerlink" href="#getting-help" title="Link to this heading">¶</a></h2>
