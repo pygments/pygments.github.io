@@ -283,6 +283,8 @@
       <option value="#pygments.lexers.esoteric.CAmkESLexer">CAmkESLexer</option>
       <option value="#pygments.lexers.esoteric.CapDLLexer">CapDLLexer</option>
       <option value="#pygments.lexers.esoteric.RedcodeLexer">RedcodeLexer</option>
+      <option value="#lexers-for-elasticsearch-query-language-es-ql">Lexers for Elasticsearch Query Language (ES|QL)</option>
+      <option value="#pygments.lexers.esql.ESQLLexer">ESQLLexer</option>
       <option value="#pygments-lexers-for-ezhil-language">Pygments lexers for Ezhil language</option>
       <option value="#pygments.lexers.ezhil.EzhilLexer">EzhilLexer</option>
       <option value="#lexers-for-the-factor-language">Lexers for the Factor language</option>
@@ -1108,65 +1110,65 @@ Nested AS3 in &lt;script&gt; tags is highlighted by the appropriate lexer.</p>
 <div><div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <div class="highlight-gap-console notranslate"><div class="highlight"><pre><span></span><span class="go">#@local checkEuclideanRing</span>
-<span class="gp">gap&gt; </span><span class="nv">START_TEST</span><span class="p">(</span><span class="s">"euclidean.tst"</span><span class="p">)</span><span class="o">;</span>
+<span class="gp">gap&gt; </span><span class="nv">START_TEST</span><span class="p">(</span><span class="s">"euclidean.tst"</span><span class="p">);</span>
 
 <span class="go"># test consistency of EuclideanDegree, EuclideanQuotient, EuclideanRemainder,</span>
 <span class="go"># and QuotientRemainder for some ring and elements of it</span>
 <span class="gp">gap&gt; </span><span class="nv">checkEuclideanRing</span> <span class="o">:=</span>
-<span class="gp">&gt; </span><span class="k">function</span><span class="p">(</span><span class="nv">R</span><span class="o">,</span> <span class="nv">colls</span><span class="o">...</span><span class="p">)</span>
-<span class="gp">&gt; </span>  <span class="k">local</span> <span class="nv">coll1</span><span class="o">,</span> <span class="nv">coll2</span><span class="o">,</span> <span class="nv">a</span><span class="o">,</span> <span class="nv">b</span><span class="o">,</span> <span class="nv">deg_b</span><span class="o">,</span> <span class="nv">deg_r</span><span class="o">,</span> <span class="nv">q</span><span class="o">,</span> <span class="nv">r</span><span class="o">,</span> <span class="nv">qr</span><span class="o">;</span>
-<span class="gp">&gt; </span>  <span class="k">if</span> <span class="nv">Length</span><span class="p">(</span><span class="nv">colls</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="nv">1</span> <span class="k">then</span> <span class="nv">coll1</span><span class="o">:=</span><span class="nv">colls</span><span class="p">[</span><span class="nv">1</span><span class="p">]</span><span class="o">;</span>
-<span class="gp">&gt; </span>  <span class="k">elif</span> <span class="nv">Size</span><span class="p">(</span><span class="nv">R</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="nv">100</span> <span class="k">then</span> <span class="nv">coll1</span> <span class="o">:=</span> <span class="nv">R</span><span class="o">;</span>
-<span class="gp">&gt; </span>  <span class="k">else</span> <span class="nv">coll1</span> <span class="o">:=</span> <span class="nv">List</span><span class="p">([</span><span class="nv">1</span><span class="o">..</span><span class="nv">100</span><span class="p">]</span><span class="o">,</span><span class="nv">i</span><span class="o">-&gt;</span><span class="nv">Random</span><span class="p">(</span><span class="nv">R</span><span class="p">))</span><span class="o">;</span>
-<span class="gp">&gt; </span>  <span class="k">fi</span><span class="o">;</span>
-<span class="gp">&gt; </span>  <span class="k">if</span> <span class="nv">Length</span><span class="p">(</span><span class="nv">colls</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="nv">2</span> <span class="k">then</span> <span class="nv">coll2</span><span class="o">:=</span><span class="nv">colls</span><span class="p">[</span><span class="nv">2</span><span class="p">]</span><span class="o">;</span>
-<span class="gp">&gt; </span>  <span class="k">elif</span> <span class="nv">Size</span><span class="p">(</span><span class="nv">R</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="nv">100</span> <span class="k">then</span> <span class="nv">coll2</span> <span class="o">:=</span> <span class="nv">R</span><span class="o">;</span>
-<span class="gp">&gt; </span>  <span class="k">else</span> <span class="nv">coll2</span> <span class="o">:=</span> <span class="nv">List</span><span class="p">([</span><span class="nv">1</span><span class="o">..</span><span class="nv">100</span><span class="p">]</span><span class="o">,</span><span class="nv">i</span><span class="o">-&gt;</span><span class="nv">Random</span><span class="p">(</span><span class="nv">R</span><span class="p">))</span><span class="o">;</span>
-<span class="gp">&gt; </span>  <span class="k">fi</span><span class="o">;</span>
+<span class="gp">&gt; </span><span class="k">function</span><span class="p">(</span><span class="nv">R</span><span class="p">,</span> <span class="nv">colls</span><span class="o">...</span><span class="p">)</span>
+<span class="gp">&gt; </span>  <span class="k">local</span> <span class="nv">coll1</span><span class="p">,</span> <span class="nv">coll2</span><span class="p">,</span> <span class="nv">a</span><span class="p">,</span> <span class="nv">b</span><span class="p">,</span> <span class="nv">deg_b</span><span class="p">,</span> <span class="nv">deg_r</span><span class="p">,</span> <span class="nv">q</span><span class="p">,</span> <span class="nv">r</span><span class="p">,</span> <span class="nv">qr</span><span class="p">;</span>
+<span class="gp">&gt; </span>  <span class="k">if</span> <span class="nv">Length</span><span class="p">(</span><span class="nv">colls</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="k">then</span> <span class="nv">coll1</span><span class="o">:=</span><span class="nv">colls</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
+<span class="gp">&gt; </span>  <span class="k">elif</span> <span class="nv">Size</span><span class="p">(</span><span class="nv">R</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">100</span> <span class="k">then</span> <span class="nv">coll1</span> <span class="o">:=</span> <span class="nv">R</span><span class="p">;</span>
+<span class="gp">&gt; </span>  <span class="k">else</span> <span class="nv">coll1</span> <span class="o">:=</span> <span class="nv">List</span><span class="p">([</span><span class="mi">1</span><span class="o">..</span><span class="mi">100</span><span class="p">],</span><span class="nv">i</span><span class="o">-&gt;</span><span class="nv">Random</span><span class="p">(</span><span class="nv">R</span><span class="p">));</span>
+<span class="gp">&gt; </span>  <span class="k">fi</span><span class="p">;</span>
+<span class="gp">&gt; </span>  <span class="k">if</span> <span class="nv">Length</span><span class="p">(</span><span class="nv">colls</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="k">then</span> <span class="nv">coll2</span><span class="o">:=</span><span class="nv">colls</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="gp">&gt; </span>  <span class="k">elif</span> <span class="nv">Size</span><span class="p">(</span><span class="nv">R</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">100</span> <span class="k">then</span> <span class="nv">coll2</span> <span class="o">:=</span> <span class="nv">R</span><span class="p">;</span>
+<span class="gp">&gt; </span>  <span class="k">else</span> <span class="nv">coll2</span> <span class="o">:=</span> <span class="nv">List</span><span class="p">([</span><span class="mi">1</span><span class="o">..</span><span class="mi">100</span><span class="p">],</span><span class="nv">i</span><span class="o">-&gt;</span><span class="nv">Random</span><span class="p">(</span><span class="nv">R</span><span class="p">));</span>
+<span class="gp">&gt; </span>  <span class="k">fi</span><span class="p">;</span>
 <span class="gp">&gt; </span>  <span class="k">for</span> <span class="nv">b</span> <span class="ow">in</span> <span class="nv">coll1</span> <span class="k">do</span>
-<span class="gp">&gt; </span>    <span class="k">if</span> <span class="nv">IsZero</span><span class="p">(</span><span class="nv">b</span><span class="p">)</span> <span class="k">then</span> <span class="k">continue</span><span class="o">;</span> <span class="k">fi</span><span class="o">;</span>
-<span class="gp">&gt; </span>    <span class="nv">deg_b</span> <span class="o">:=</span> <span class="nv">EuclideanDegree</span><span class="p">(</span><span class="nv">R</span><span class="o">,</span> <span class="nv">b</span><span class="p">)</span><span class="o">;</span>
+<span class="gp">&gt; </span>    <span class="k">if</span> <span class="nv">IsZero</span><span class="p">(</span><span class="nv">b</span><span class="p">)</span> <span class="k">then</span> <span class="k">continue</span><span class="p">;</span> <span class="k">fi</span><span class="p">;</span>
+<span class="gp">&gt; </span>    <span class="nv">deg_b</span> <span class="o">:=</span> <span class="nv">EuclideanDegree</span><span class="p">(</span><span class="nv">R</span><span class="p">,</span> <span class="nv">b</span><span class="p">);</span>
 <span class="gp">&gt; </span>    <span class="k">for</span> <span class="nv">a</span> <span class="ow">in</span> <span class="nv">coll2</span> <span class="k">do</span>
-<span class="gp">&gt; </span>      <span class="nv">q</span> <span class="o">:=</span> <span class="nv">EuclideanQuotient</span><span class="p">(</span><span class="nv">R</span><span class="o">,</span> <span class="nv">a</span><span class="o">,</span> <span class="nv">b</span><span class="p">)</span><span class="o">;</span> <span class="k">Assert</span><span class="p">(</span><span class="nv">0</span><span class="o">,</span> <span class="nv">q</span> <span class="ow">in</span> <span class="nv">R</span><span class="p">)</span><span class="o">;</span>
-<span class="gp">&gt; </span>      <span class="nv">r</span> <span class="o">:=</span> <span class="nv">EuclideanRemainder</span><span class="p">(</span><span class="nv">R</span><span class="o">,</span> <span class="nv">a</span><span class="o">,</span> <span class="nv">b</span><span class="p">)</span><span class="o">;</span> <span class="k">Assert</span><span class="p">(</span><span class="nv">0</span><span class="o">,</span> <span class="nv">r</span> <span class="ow">in</span> <span class="nv">R</span><span class="p">)</span><span class="o">;</span>
-<span class="gp">&gt; </span>      <span class="k">if</span> <span class="nv">a</span> <span class="o">&lt;&gt;</span> <span class="nv">q</span><span class="o">*</span><span class="nv">b</span> <span class="o">+</span> <span class="nv">r</span> <span class="k">then</span> <span class="nv">Error</span><span class="p">(</span><span class="s">"a &lt;&gt; q*b + r for "</span><span class="o">,</span> <span class="p">[</span><span class="nv">R</span><span class="o">,</span><span class="nv">a</span><span class="o">,</span><span class="nv">b</span><span class="p">])</span><span class="o">;</span> <span class="k">fi</span><span class="o">;</span>
-<span class="gp">&gt; </span>      <span class="nv">deg_r</span> <span class="o">:=</span> <span class="nv">EuclideanDegree</span><span class="p">(</span><span class="nv">R</span><span class="o">,</span> <span class="nv">r</span><span class="p">)</span><span class="o">;</span>
-<span class="gp">&gt; </span>      <span class="k">if</span> <span class="ow">not</span> <span class="nv">IsZero</span><span class="p">(</span><span class="nv">r</span><span class="p">)</span> <span class="ow">and</span> <span class="nv">deg_r</span> <span class="o">&gt;=</span> <span class="nv">deg_b</span> <span class="k">then</span> <span class="nv">Error</span><span class="p">(</span><span class="s">"Euclidean degree did not decrease for "</span><span class="o">,</span><span class="p">[</span><span class="nv">R</span><span class="o">,</span><span class="nv">a</span><span class="o">,</span><span class="nv">b</span><span class="p">])</span><span class="o">;</span> <span class="k">fi</span><span class="o">;</span>
-<span class="gp">&gt; </span>      <span class="nv">qr</span> <span class="o">:=</span> <span class="nv">QuotientRemainder</span><span class="p">(</span><span class="nv">R</span><span class="o">,</span> <span class="nv">a</span><span class="o">,</span> <span class="nv">b</span><span class="p">)</span><span class="o">;</span>
-<span class="gp">&gt; </span>      <span class="k">if</span> <span class="nv">qr</span> <span class="o">&lt;&gt;</span> <span class="p">[</span><span class="nv">q</span><span class="o">,</span> <span class="nv">r</span><span class="p">]</span> <span class="k">then</span> <span class="nv">Error</span><span class="p">(</span><span class="s">"QuotientRemainder inconsistent for "</span><span class="o">,</span> <span class="p">[</span><span class="nv">R</span><span class="o">,</span><span class="nv">a</span><span class="o">,</span><span class="nv">b</span><span class="p">])</span><span class="o">;</span> <span class="k">fi</span><span class="o">;</span>
-<span class="gp">&gt; </span>    <span class="k">od</span><span class="o">;</span>
-<span class="gp">&gt; </span>  <span class="k">od</span><span class="o">;</span>
-<span class="gp">&gt; </span>  <span class="k">return</span> <span class="no">true</span><span class="o">;</span>
-<span class="gp">&gt; </span><span class="k">end</span><span class="o">;;</span>
+<span class="gp">&gt; </span>      <span class="nv">q</span> <span class="o">:=</span> <span class="nv">EuclideanQuotient</span><span class="p">(</span><span class="nv">R</span><span class="p">,</span> <span class="nv">a</span><span class="p">,</span> <span class="nv">b</span><span class="p">);</span> <span class="k">Assert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nv">q</span> <span class="ow">in</span> <span class="nv">R</span><span class="p">);</span>
+<span class="gp">&gt; </span>      <span class="nv">r</span> <span class="o">:=</span> <span class="nv">EuclideanRemainder</span><span class="p">(</span><span class="nv">R</span><span class="p">,</span> <span class="nv">a</span><span class="p">,</span> <span class="nv">b</span><span class="p">);</span> <span class="k">Assert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nv">r</span> <span class="ow">in</span> <span class="nv">R</span><span class="p">);</span>
+<span class="gp">&gt; </span>      <span class="k">if</span> <span class="nv">a</span> <span class="o">&lt;&gt;</span> <span class="nv">q</span><span class="o">*</span><span class="nv">b</span> <span class="o">+</span> <span class="nv">r</span> <span class="k">then</span> <span class="nv">Error</span><span class="p">(</span><span class="s">"a &lt;&gt; q*b + r for "</span><span class="p">,</span> <span class="p">[</span><span class="nv">R</span><span class="p">,</span><span class="nv">a</span><span class="p">,</span><span class="nv">b</span><span class="p">]);</span> <span class="k">fi</span><span class="p">;</span>
+<span class="gp">&gt; </span>      <span class="nv">deg_r</span> <span class="o">:=</span> <span class="nv">EuclideanDegree</span><span class="p">(</span><span class="nv">R</span><span class="p">,</span> <span class="nv">r</span><span class="p">);</span>
+<span class="gp">&gt; </span>      <span class="k">if</span> <span class="ow">not</span> <span class="nv">IsZero</span><span class="p">(</span><span class="nv">r</span><span class="p">)</span> <span class="ow">and</span> <span class="nv">deg_r</span> <span class="o">&gt;=</span> <span class="nv">deg_b</span> <span class="k">then</span> <span class="nv">Error</span><span class="p">(</span><span class="s">"Euclidean degree did not decrease for "</span><span class="p">,[</span><span class="nv">R</span><span class="p">,</span><span class="nv">a</span><span class="p">,</span><span class="nv">b</span><span class="p">]);</span> <span class="k">fi</span><span class="p">;</span>
+<span class="gp">&gt; </span>      <span class="nv">qr</span> <span class="o">:=</span> <span class="nv">QuotientRemainder</span><span class="p">(</span><span class="nv">R</span><span class="p">,</span> <span class="nv">a</span><span class="p">,</span> <span class="nv">b</span><span class="p">);</span>
+<span class="gp">&gt; </span>      <span class="k">if</span> <span class="nv">qr</span> <span class="o">&lt;&gt;</span> <span class="p">[</span><span class="nv">q</span><span class="p">,</span> <span class="nv">r</span><span class="p">]</span> <span class="k">then</span> <span class="nv">Error</span><span class="p">(</span><span class="s">"QuotientRemainder inconsistent for "</span><span class="p">,</span> <span class="p">[</span><span class="nv">R</span><span class="p">,</span><span class="nv">a</span><span class="p">,</span><span class="nv">b</span><span class="p">]);</span> <span class="k">fi</span><span class="p">;</span>
+<span class="gp">&gt; </span>    <span class="k">od</span><span class="p">;</span>
+<span class="gp">&gt; </span>  <span class="k">od</span><span class="p">;</span>
+<span class="gp">&gt; </span>  <span class="k">return</span> <span class="no">true</span><span class="p">;</span>
+<span class="gp">&gt; </span><span class="k">end</span><span class="p">;;</span>
 
 <span class="go"># rings in characteristic 0</span>
-<span class="gp">gap&gt; </span><span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">Integers</span><span class="o">,</span><span class="p">[</span><span class="o">-</span><span class="nv">100</span><span class="o">..</span><span class="nv">100</span><span class="p">]</span><span class="o">,</span><span class="p">[</span><span class="o">-</span><span class="nv">100</span><span class="o">..</span><span class="nv">100</span><span class="p">])</span><span class="o">;</span>
+<span class="gp">gap&gt; </span><span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">Integers</span><span class="p">,[</span><span class="o">-</span><span class="mi">100</span><span class="o">..</span><span class="mi">100</span><span class="p">],[</span><span class="o">-</span><span class="mi">100</span><span class="o">..</span><span class="mi">100</span><span class="p">]);</span>
 <span class="go">true</span>
-<span class="gp">gap&gt; </span><span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">Rationals</span><span class="p">)</span><span class="o">;</span>
+<span class="gp">gap&gt; </span><span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">Rationals</span><span class="p">);</span>
 <span class="go">true</span>
-<span class="gp">gap&gt; </span><span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">GaussianIntegers</span><span class="p">)</span><span class="o">;</span>
+<span class="gp">gap&gt; </span><span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">GaussianIntegers</span><span class="p">);</span>
 <span class="go">true</span>
-<span class="gp">gap&gt; </span><span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">GaussianRationals</span><span class="p">)</span><span class="o">;</span>
+<span class="gp">gap&gt; </span><span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">GaussianRationals</span><span class="p">);</span>
 <span class="go">true</span>
 
 <span class="go"># finite fields</span>
-<span class="gp">gap&gt; </span><span class="nv">ForAll</span><span class="p">(</span><span class="nv">Filtered</span><span class="p">([</span><span class="nv">2</span><span class="o">..</span><span class="nv">50</span><span class="p">]</span><span class="o">,</span> <span class="nv">IsPrimePowerInt</span><span class="p">)</span><span class="o">,</span> <span class="nv">q</span><span class="o">-&gt;</span><span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">GF</span><span class="p">(</span><span class="nv">q</span><span class="p">)))</span><span class="o">;</span>
+<span class="gp">gap&gt; </span><span class="nv">ForAll</span><span class="p">(</span><span class="nv">Filtered</span><span class="p">([</span><span class="mi">2</span><span class="o">..</span><span class="mi">50</span><span class="p">],</span> <span class="nv">IsPrimePowerInt</span><span class="p">),</span> <span class="nv">q</span><span class="o">-&gt;</span><span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">GF</span><span class="p">(</span><span class="nv">q</span><span class="p">)));</span>
 <span class="go">true</span>
 
 <span class="go"># ZmodnZ</span>
-<span class="gp">gap&gt; </span><span class="nv">ForAll</span><span class="p">([</span><span class="nv">1</span><span class="o">..</span><span class="nv">50</span><span class="p">]</span><span class="o">,</span> <span class="nv">m</span> <span class="o">-&gt;</span> <span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">Integers</span> <span class="ow">mod</span> <span class="nv">m</span><span class="p">))</span><span class="o">;</span>
+<span class="gp">gap&gt; </span><span class="nv">ForAll</span><span class="p">([</span><span class="mi">1</span><span class="o">..</span><span class="mi">50</span><span class="p">],</span> <span class="nv">m</span> <span class="o">-&gt;</span> <span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">Integers</span> <span class="ow">mod</span> <span class="nv">m</span><span class="p">));</span>
 <span class="go">true</span>
-<span class="gp">gap&gt; </span><span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">Integers</span> <span class="ow">mod</span> <span class="p">((</span><span class="nv">2</span><span class="o">*</span><span class="nv">3</span><span class="o">*</span><span class="nv">5</span><span class="p">)</span><span class="o">^</span><span class="nv">2</span><span class="p">))</span><span class="o">;</span>
+<span class="gp">gap&gt; </span><span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">Integers</span> <span class="ow">mod</span> <span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="mi">3</span><span class="o">*</span><span class="mi">5</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">));</span>
 <span class="go">true</span>
-<span class="gp">gap&gt; </span><span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">Integers</span> <span class="ow">mod</span> <span class="p">((</span><span class="nv">2</span><span class="o">*</span><span class="nv">3</span><span class="o">*</span><span class="nv">5</span><span class="p">)</span><span class="o">^</span><span class="nv">3</span><span class="p">))</span><span class="o">;</span>
+<span class="gp">gap&gt; </span><span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">Integers</span> <span class="ow">mod</span> <span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="mi">3</span><span class="o">*</span><span class="mi">5</span><span class="p">)</span><span class="o">^</span><span class="mi">3</span><span class="p">));</span>
 <span class="go">true</span>
-<span class="gp">gap&gt; </span><span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">Integers</span> <span class="ow">mod</span> <span class="p">((</span><span class="nv">2</span><span class="o">*</span><span class="nv">3</span><span class="o">*</span><span class="nv">5</span><span class="o">*</span><span class="nv">7</span><span class="p">)</span><span class="o">^</span><span class="nv">2</span><span class="p">))</span><span class="o">;</span>
+<span class="gp">gap&gt; </span><span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">Integers</span> <span class="ow">mod</span> <span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="mi">3</span><span class="o">*</span><span class="mi">5</span><span class="o">*</span><span class="mi">7</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">));</span>
 <span class="go">true</span>
-<span class="gp">gap&gt; </span><span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">Integers</span> <span class="ow">mod</span> <span class="p">((</span><span class="nv">2</span><span class="o">*</span><span class="nv">3</span><span class="o">*</span><span class="nv">5</span><span class="o">*</span><span class="nv">7</span><span class="p">)</span><span class="o">^</span><span class="nv">3</span><span class="p">))</span><span class="o">;</span>
+<span class="gp">gap&gt; </span><span class="nv">checkEuclideanRing</span><span class="p">(</span><span class="nv">Integers</span> <span class="ow">mod</span> <span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="mi">3</span><span class="o">*</span><span class="mi">5</span><span class="o">*</span><span class="mi">7</span><span class="p">)</span><span class="o">^</span><span class="mi">3</span><span class="p">));</span>
 <span class="go">true</span>
 
 <span class="go">#</span>
-<span class="gp">gap&gt; </span><span class="nv">STOP_TEST</span><span class="p">(</span> <span class="s">"euclidean.tst"</span><span class="o">,</span> <span class="nv">1</span><span class="p">)</span><span class="o">;</span>
+<span class="gp">gap&gt; </span><span class="nv">STOP_TEST</span><span class="p">(</span> <span class="s">"euclidean.tst"</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
@@ -5023,6 +5025,34 @@ Contributed by Adam Blinkinsop &lt;<a class="reference external" href="mailto:bl
 <blockquote>
 <div><div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.8.</span></p>
+</div>
+</div></blockquote>
+</section>
+<section id="lexers-for-elasticsearch-query-language-es-ql">
+<span id="module-pygments.lexers.esql"></span><h2>Lexers for Elasticsearch Query Language (ES|QL)<a class="headerlink" href="#lexers-for-elasticsearch-query-language-es-ql" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="pygments.lexers.esql.ESQLLexer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygments.lexers.esql.</span></span><span class="sig-name descname"><span class="pre">ESQLLexer</span></span><a class="headerlink" href="#pygments.lexers.esql.ESQLLexer" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Short names<span class="colon">:</span></dt>
+<dd class="field-odd"><p>esql, es|ql</p>
+</dd>
+<dt class="field-even">Filenames<span class="colon">:</span></dt>
+<dd class="field-even"><p>*.esql</p>
+</dd>
+<dt class="field-odd">MIME types<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+<p>Lexer for Elasticsearch Query Language (ES|QL).</p>
+</dd></dl>
+
+<p>ES|QL is a piped language which allows to chain together multiple commands to query data in Kibana from the Elastic stack.</p>
+<p>First released based on ES|QL 8.17.
+Support ES|QL features (Commands, Functions and Punctuation updates) up to 9.1 version (including preview, 8.18 and 8.19).</p>
+<blockquote>
+<div><div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
 </div>
 </div></blockquote>
 </section>
