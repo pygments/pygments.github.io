@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Filters &#8212; Pygments</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=021c6e5f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=c95b3b57" />
     <link rel="stylesheet" type="text/css" href="../../_static/pygments14.css?v=410ebd58" />
     <script src="../../_static/documentation_options.js?v=10c9a794"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -240,7 +240,7 @@ The default is <cite>pygments.filters.ErrorToken</cite>.</p>
 </dd></dl>
 
 <p>Options accepted:</p>
-<dl class="simple">
+<dl>
 <dt><cite>spaces</cite><span class="classifier">string or bool</span></dt><dd><p>If this is a one-character string, spaces will be replaces by this string.
 If it is another true value, spaces will be replaced by <code class="docutils literal notranslate"><span class="pre">·</span></code> (unicode
 MIDDLE DOT).  If it is a false value, spaces will not be replaced.  The
@@ -261,6 +261,13 @@ The default is <code class="docutils literal notranslate"><span class="pre">8</s
 <dt><cite>wstokentype</cite><span class="classifier">bool</span></dt><dd><p>If true, give whitespace the special <cite>Whitespace</cite> token type.  This allows
 styling the visible whitespace differently (e.g. greyed out), but it can
 disrupt background colors.  The default is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</dd>
+<dt><cite>trailing</cite><span class="classifier">bool</span></dt><dd><p>If true, only spaces and tabs at the end of a line are replaced (and,
+with <cite>wstokentype</cite>, given the <cite>Whitespace</cite> token type).  The default is
+<code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
+</div>
 </dd>
 </dl>
 <div class="versionadded">

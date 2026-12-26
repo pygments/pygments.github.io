@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Pygments changelog &#8212; Pygments</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=021c6e5f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=c95b3b57" />
     <link rel="stylesheet" type="text/css" href="../../_static/pygments14.css?v=410ebd58" />
     <script src="../../_static/documentation_options.js?v=10c9a794"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -236,6 +236,9 @@ seven times as fast (<a class="reference external" href="https://github.com/pygm
 to lex (<a class="reference external" href="https://github.com/pygments/pygments/issues/3188">#3188</a>)</p></li>
 <li><p>GoogleSQL: Look up the words of a text in a set and not in a list in the
 analyser, which <code class="docutils literal notranslate"><span class="pre">guess_lexer()</span></code> runs for every text (<a class="reference external" href="https://github.com/pygments/pygments/issues/3402">#3402</a>)</p></li>
+<li><p>Find the lexer for a file name, in <code class="docutils literal notranslate"><span class="pre">get_lexer_for_filename()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">pygmentize</span></code>, by testing only the patterns that can match the end of the
+name, about 14 and not all of the 947 (<a class="reference external" href="https://github.com/pygments/pygments/issues/2787">#2787</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3501">#3501</a>)</p></li>
 </ul>
 </li>
 <li><p>Updated formatters:</p>
@@ -275,7 +278,17 @@ not collapse a leading blank line (<a class="reference external" href="https://g
 argument writes the rule for the background of the container, like the
 rules of the tokens, for the <code class="docutils literal notranslate"><span class="pre">cssclass</span></code> and not only for an explicit
 selector (<a class="reference external" href="https://github.com/pygments/pygments/issues/2735">#2735</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3480">#3480</a>)</p></li>
+<li><p>HTML: Write <code class="docutils literal notranslate"><span class="pre">font-weight:</span> <span class="pre">normal</span></code> and <code class="docutils literal notranslate"><span class="pre">font-style:</span> <span class="pre">normal</span></code> for a token
+that a style gives <code class="docutils literal notranslate"><span class="pre">nobold</span></code> or <code class="docutils literal notranslate"><span class="pre">noitalic</span></code>, so that it is not bold or
+italic inside an element that is (<a class="reference external" href="https://github.com/pygments/pygments/issues/968">#968</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3507">#3507</a>)</p></li>
 <li><p>RTF: Look up the style of each token type only once</p></li>
+</ul>
+</li>
+<li><p>Updated filters:</p>
+<ul class="simple">
+<li><p>whitespace: The new option <code class="docutils literal notranslate"><span class="pre">trailing</span></code> shows only the spaces and tabs at
+the end of a line, as in <code class="docutils literal notranslate"><span class="pre">-F</span> <span class="pre">whitespace:spaces=True,trailing=True</span></code>
+(<a class="reference external" href="https://github.com/pygments/pygments/issues/3493">#3493</a>)</p></li>
 </ul>
 </li>
 <li><p>Styles: The new methods <code class="docutils literal notranslate"><span class="pre">token_style()</span></code>, <code class="docutils literal notranslate"><span class="pre">iter_styles()</span></code> and
@@ -328,6 +341,11 @@ detection of the Objective-C variant (<a class="reference external" href="https:
 not as two</p></li>
 <li><p>Archetype (cADL): Lex the tilde operator <code class="docutils literal notranslate"><span class="pre">∼</span></code> (U+223C); a typo in the
 escape made the rule match a control character followed by <code class="docutils literal notranslate"><span class="pre">C</span></code></p></li>
+<li><p>Arturo, Mathematica, MQL, Qlik, Tera Term: Highlight the predicates
+<code class="docutils literal notranslate"><span class="pre">block?</span></code>, <code class="docutils literal notranslate"><span class="pre">char?</span></code>, <code class="docutils literal notranslate"><span class="pre">floating?</span></code> and <code class="docutils literal notranslate"><span class="pre">symbol?</span></code> of Arturo, the
+operators <code class="docutils literal notranslate"><span class="pre">!=</span></code> and <code class="docutils literal notranslate"><span class="pre">==</span></code> of Mathematica, <code class="docutils literal notranslate"><span class="pre">REASON_PROGRAM</span></code> of MQL,
+<code class="docutils literal notranslate"><span class="pre">LINEST_B</span></code> of Qlik and five commands of Tera Term, such as <code class="docutils literal notranslate"><span class="pre">setspeed</span></code>
+(<a class="reference external" href="https://github.com/pygments/pygments/issues/3534">#3534</a>)</p></li>
 <li><p>Awk: Lex the two-way pipe <code class="docutils literal notranslate"><span class="pre">|&amp;</span></code> of gawk as an operator (<a class="reference external" href="https://github.com/pygments/pygments/issues/1450">#1450</a>, reported by
 idnsunset)</p></li>
 <li><p>Bash: End a comment inside backticks at the closing backtick (<a class="reference external" href="https://github.com/pygments/pygments/issues/983">#983</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3518">#3518</a>)</p></li>
@@ -364,6 +382,8 @@ as a number and a name (<a class="reference external" href="https://github.com/p
 <li><p>ca65: Fix detection of ca65 assembly in <code class="docutils literal notranslate"><span class="pre">*.s</span></code> files; the analyser took a
 stray <code class="docutils literal notranslate"><span class="pre">self</span></code> argument and always scored 0 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3595">#3595</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3605">#3605</a>, reported by
 eseifert)</p></li>
+<li><p>COBOL: Lex a name that starts with digits, such as <code class="docutils literal notranslate"><span class="pre">800-CURRENT-DATE</span></code> or
+<code class="docutils literal notranslate"><span class="pre">88-Switch-Is-Good</span></code>, as one name, in fixed and free format (<a class="reference external" href="https://github.com/pygments/pygments/issues/1926">#1926</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3513">#3513</a>)</p></li>
 <li><p>Crystal, Terraform: Don’t duplicate the body of an unterminated heredoc;
 Terraform: Keep the whitespace between <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code> and the heredoc delimiter
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3316">#3316</a>)</p></li>
@@ -458,7 +478,11 @@ a tag name being read after whitespace or from a digit (<code class="docutils li
 <li><p>HTTP: Look up the lexer of the body by the content type regardless of its
 case, such as <code class="docutils literal notranslate"><span class="pre">Application/JSON</span></code>, as media types are case-insensitive
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3585">#3585</a>)</p></li>
+<li><p>HTTP: Lex a text that starts with headers, without a request or response
+line, as headers and a body (<a class="reference external" href="https://github.com/pygments/pygments/issues/938">#938</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3512">#3512</a>)</p></li>
 <li><p>IDL: Highlight comments that follow code (<a class="reference external" href="https://github.com/pygments/pygments/issues/1173">#1173</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3388">#3388</a>)</p></li>
+<li><p>INI: End a quoted value at the quote that started it, so that
+<code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">&quot;It's&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">'Say</span> <span class="pre">&quot;yes&quot;'</span></code> are one string (<a class="reference external" href="https://github.com/pygments/pygments/issues/3504">#3504</a>)</p></li>
 <li><p>J: Lex primitives that are an operator followed by <code class="docutils literal notranslate"><span class="pre">.</span></code> or <code class="docutils literal notranslate"><span class="pre">:</span></code>
 (<code class="docutils literal notranslate"><span class="pre">?.</span></code>, <code class="docutils literal notranslate"><span class="pre">+.</span></code>, <code class="docutils literal notranslate"><span class="pre">{:</span></code>, <code class="docutils literal notranslate"><span class="pre">{::</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;.:</span></code>) as one operator (<a class="reference external" href="https://github.com/pygments/pygments/issues/1149">#1149</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3412">#3412</a>)</p></li>
 <li><p>Java: Lex octal escapes such as <code class="docutils literal notranslate"><span class="pre">'\123'</span></code> in character literals, and
@@ -514,6 +538,8 @@ as <code class="docutils literal notranslate"><span class="pre">font:</span> <sp
 inside angle brackets that start with a number (<a class="reference external" href="https://github.com/pygments/pygments/issues/2285">#2285</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3635">#3635</a>)</p></li>
 <li><p>LLVM: Add the byte type <code class="docutils literal notranslate"><span class="pre">bN</span></code> and the <code class="docutils literal notranslate"><span class="pre">bitinsert</span></code>, <code class="docutils literal notranslate"><span class="pre">bitextract</span></code> and
 <code class="docutils literal notranslate"><span class="pre">ptrtoaddr</span></code> instructions (<a class="reference external" href="https://github.com/pygments/pygments/issues/3458">#3458</a>)</p></li>
+<li><p>Macaulay2: Update the functions, data types and other symbols to Macaulay2
+1.26.11 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3503">#3503</a>)</p></li>
 <li><p>Magik: Lex a <code class="docutils literal notranslate"><span class="pre">/</span></code> after an operand as a division and not as the start
 of a regex, and fix <code class="docutils literal notranslate"><span class="pre">/^&lt;&lt;</span></code> and upper-case <code class="docutils literal notranslate"><span class="pre">_RETURN</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3666">#3666</a>)</p></li>
 <li><p>Makefile: Highlight the GNU make <code class="docutils literal notranslate"><span class="pre">override</span></code> directive as a keyword
@@ -574,6 +600,10 @@ as permitted since Python 3.12 (<a class="reference external" href="https://gith
 as permitted since Python 3.12 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3271">#3271</a>)</p></li>
 <li><p>Python: Lex a replacement field as the width or the precision of a format
 field, as in <code class="docutils literal notranslate"><span class="pre">&quot;{:.{}f}&quot;</span></code>, as part of the format field (<a class="reference external" href="https://github.com/pygments/pygments/issues/1690">#1690</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3655">#3655</a>)</p></li>
+<li><p>Python: Highlight the built-in functions <code class="docutils literal notranslate"><span class="pre">anext</span></code>, <code class="docutils literal notranslate"><span class="pre">ascii</span></code>, <code class="docutils literal notranslate"><span class="pre">exec</span></code> and
+<code class="docutils literal notranslate"><span class="pre">help</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3407">#3407</a>)</p></li>
+<li><p>Python: Highlight the <code class="docutils literal notranslate"><span class="pre">??</span></code> None-coalescing operator of Python 3.16
+(PEP 824) as an operator word, like <code class="docutils literal notranslate"><span class="pre">and</span></code> and <code class="docutils literal notranslate"><span class="pre">or</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3505">#3505</a>)</p></li>
 <li><p>Python: Guess Python for a text that has a <code class="docutils literal notranslate"><span class="pre">def</span></code> line, also without an
 import or a shebang (<a class="reference external" href="https://github.com/pygments/pygments/issues/2855">#2855</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3485">#3485</a>)</p></li>
 <li><p>Python: Lex an imaginary number such as <code class="docutils literal notranslate"><span class="pre">1j</span></code>, <code class="docutils literal notranslate"><span class="pre">1.5J</span></code> or <code class="docutils literal notranslate"><span class="pre">1_000j</span></code> as
@@ -602,11 +632,19 @@ after a <code class="docutils literal notranslate"><span class="pre">\</span></c
 <li><p>Rexx: Lex a hex or binary string such as <code class="docutils literal notranslate"><span class="pre">'0A'x</span></code> or <code class="docutils literal notranslate"><span class="pre">'0110</span> <span class="pre">0001'b</span></code> as
 the string and its suffix, and not as a string and a name, and lex <code class="docutils literal notranslate"><span class="pre">;</span></code> as
 an operator and not as an error (<a class="reference external" href="https://github.com/pygments/pygments/issues/3434">#3434</a>)</p></li>
+<li><p>RPM Spec: Highlight <code class="docutils literal notranslate"><span class="pre">%autosetup</span></code>, <code class="docutils literal notranslate"><span class="pre">%autopatch</span></code> and <code class="docutils literal notranslate"><span class="pre">%patch</span></code> without a
+number, and highlight a macro such as <code class="docutils literal notranslate"><span class="pre">%doc</span></code> or <code class="docutils literal notranslate"><span class="pre">%dir</span></code> only as a whole
+word (<a class="reference external" href="https://github.com/pygments/pygments/issues/3498">#3498</a>)</p></li>
+<li><p>RPM Spec: Highlight the conditionals <code class="docutils literal notranslate"><span class="pre">%elif</span></code>, <code class="docutils literal notranslate"><span class="pre">%elifarch</span></code>, <code class="docutils literal notranslate"><span class="pre">%elifos</span></code>,
+<code class="docutils literal notranslate"><span class="pre">%ifos</span></code> and <code class="docutils literal notranslate"><span class="pre">%ifnos</span></code>, also in <code class="docutils literal notranslate"><span class="pre">%description</span></code> and <code class="docutils literal notranslate"><span class="pre">%changelog</span></code>, and
+only at the start of a line and as whole words (<a class="reference external" href="https://github.com/pygments/pygments/issues/3489">#3489</a>)</p></li>
 <li><p>Ruby: Lex floats such as <code class="docutils literal notranslate"><span class="pre">1.5</span></code> and <code class="docutils literal notranslate"><span class="pre">1e3</span></code> as one number and not as
 several, and rational and imaginary numbers such as <code class="docutils literal notranslate"><span class="pre">3r</span></code>, <code class="docutils literal notranslate"><span class="pre">2.5i</span></code> and
 <code class="docutils literal notranslate"><span class="pre">1.5ri</span></code>, and accept uppercase prefixes and <code class="docutils literal notranslate"><span class="pre">0o</span></code> and <code class="docutils literal notranslate"><span class="pre">0d</span></code></p></li>
 <li><p>Ruby: Do not lex <code class="docutils literal notranslate"><span class="pre">#{...}</span></code> in single-quoted strings as interpolation, and
 only <code class="docutils literal notranslate"><span class="pre">\\</span></code> and <code class="docutils literal notranslate"><span class="pre">\'</span></code> as escape sequences</p></li>
+<li><p>Ruby console: Recognize the prompts of RVM, which start with the version,
+such as <code class="docutils literal notranslate"><span class="pre">3.3.0</span> <span class="pre">:001</span> <span class="pre">&gt;</span></code>, and its continuation prompts (<a class="reference external" href="https://github.com/pygments/pygments/issues/448">#448</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3511">#3511</a>)</p></li>
 <li><p>Rust: Highlight C string literals (<code class="docutils literal notranslate"><span class="pre">c&quot;...&quot;</span></code>) and raw C strings
 (<code class="docutils literal notranslate"><span class="pre">cr#&quot;...&quot;#</span></code>) (<a class="reference external" href="https://github.com/pygments/pygments/issues/3447">#3447</a>)</p></li>
 <li><p>Rust: Recognize a character literal after <code class="docutils literal notranslate"><span class="pre">:</span></code> or <code class="docutils literal notranslate"><span class="pre">-&gt;</span></code>
