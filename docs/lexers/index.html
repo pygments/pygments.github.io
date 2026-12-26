@@ -12663,7 +12663,7 @@ compatibility between the two is not a target for this lexer.</p>
 <span class="gp">testdb=&gt;</span><span class="w"> </span><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">my_table</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="nv">:'content'</span><span class="p">);</span>
 
 <span class="gp">regression=#</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="p">(</span>
-<span class="gp">regression(#</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span>
+<span class="gp">regression(#</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
 <span class="go"> ?column? </span>
 <span class="go">----------</span>
 <span class="go">        1</span>
@@ -12681,7 +12681,7 @@ compatibility between the two is not a target for this lexer.</p>
 <span class="gr">             ^</span>
 
 <span class="gp">testdb=&gt;</span><span class="w"> </span><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">my_table</span><span class="w"> </span><span class="p">(</span>
-<span class="k">first</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span>
+<span class="k">first</span><span class="w"> </span><span class="nb">integer</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
 <span class="k">second</span><span class="w"> </span><span class="nb">text</span><span class="p">)</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="c1">-- end of command</span>
 <span class="go">CREATE TABLE</span>
 
@@ -12694,7 +12694,7 @@ compatibility between the two is not a target for this lexer.</p>
 <span class="go">(1 row)</span>
 
 <span class="go">-- One field output</span>
-<span class="gp">regression=#</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">schemaname</span><span class="w"> </span><span class="k">from</span><span class="w">  </span><span class="n">pg_tables</span><span class="w"> </span><span class="k">limit</span><span class="w"> </span><span class="mf">3</span><span class="p">;</span>
+<span class="gp">regression=#</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">schemaname</span><span class="w"> </span><span class="k">from</span><span class="w">  </span><span class="n">pg_tables</span><span class="w"> </span><span class="k">limit</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
 <span class="go"> schemaname </span>
 <span class="go">------------</span>
 <span class="go"> pg_catalog</span>
@@ -12703,9 +12703,9 @@ compatibility between the two is not a target for this lexer.</p>
 <span class="go">(3 rows)</span>
 
 <span class="go">-- TODO: prompt in multiline comments still not handled correctly</span>
-<span class="gp">test=&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="cm">/* multiline</span>
+<span class="gp">test=&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="cm">/* multiline</span>
 <span class="cm">test*&gt; and 2 /* and 3 */</span>
-<span class="cm">test*&gt; end comment */</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">;</span>
+<span class="cm">test*&gt; end comment */</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
 <span class="go"> ?column? | ?column? </span>
 <span class="go">----------+----------</span>
 <span class="go">        1 |        2</span>
@@ -12722,7 +12722,7 @@ compatibility between the two is not a target for this lexer.</p>
 <span class="gs">NOTICE:</span><span class="go">  CREATE TABLE will create implicit sequence "asdf_foo_seq" for serial column "asdf.foo"</span>
 <span class="gs">NOTICE:</span><span class="go">  CREATE TABLE / PRIMARY KEY will create implicit index "asdf_pkey" for table "asdf"</span>
 <span class="go">CREATE TABLE</span>
-<span class="gp">regression=#</span><span class="w"> </span><span class="k">insert</span><span class="w"> </span><span class="k">into</span><span class="w"> </span><span class="n">asdf</span><span class="w"> </span><span class="k">values</span><span class="w"> </span><span class="p">(</span><span class="mf">10</span><span class="p">)</span><span class="w"> </span><span class="k">returning</span><span class="w"> </span><span class="n">foo</span><span class="p">;</span>
+<span class="gp">regression=#</span><span class="w"> </span><span class="k">insert</span><span class="w"> </span><span class="k">into</span><span class="w"> </span><span class="n">asdf</span><span class="w"> </span><span class="k">values</span><span class="w"> </span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">returning</span><span class="w"> </span><span class="n">foo</span><span class="p">;</span>
 <span class="go"> foo </span>
 <span class="go">-----</span>
 <span class="go">  10</span>
@@ -12733,7 +12733,7 @@ compatibility between the two is not a target for this lexer.</p>
 <span class="go">ROLLBACK</span>
 
 <span class="gp">=&gt;</span><span class="w"> </span><span class="k">EXPLAIN</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">tenk1</span>
-<span class="gp">-&gt;</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">unique1</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">100</span><span class="p">;</span><span class="w">   </span><span class="c1">-- Don't take -&gt; in the plan as a prompt</span>
+<span class="gp">-&gt;</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">unique1</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span><span class="w">   </span><span class="c1">-- Don't take -&gt; in the plan as a prompt</span>
 
 <span class="go">                                  QUERY PLAN</span>
 <span class="go">------------------------------------------------------------------------------</span>
@@ -12744,7 +12744,7 @@ compatibility between the two is not a target for this lexer.</p>
 
 
 <span class="go">-- don't swallow the end of a malformed line</span>
-<span class="gp">test=&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span>
+<span class="gp">test=&gt;</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
 <span class="s1">'this line must be emitted'</span>
 </pre></div>
 </div>
