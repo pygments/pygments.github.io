@@ -283,6 +283,8 @@ quote in a style color cannot end the attribute (<a class="reference external" h
 <li><p>HTML: Hide the empty anchors of <code class="docutils literal notranslate"><span class="pre">lineanchors</span></code> from assistive technology
 with <code class="docutils literal notranslate"><span class="pre">aria-hidden</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2848">#2848</a>)</p></li>
 <li><p>RTF: Look up the style of each token type only once</p></li>
+<li><p>SVG: Write adjacent tokens with the same style as one <code class="docutils literal notranslate"><span class="pre">&lt;tspan&gt;</span></code>, for
+smaller output</p></li>
 <li><p>Terminal, Terminal256, IRC, Groff, Image: Give the same output when a
 formatter instance is used for another <code class="docutils literal notranslate"><span class="pre">format()</span></code> call, with the line
 numbers starting at 1 and without the text of the previous call
@@ -453,6 +455,8 @@ keywords (<a class="reference external" href="https://github.com/pygments/pygmen
 <li><p>Gherkin: Highlight the keywords <code class="docutils literal notranslate"><span class="pre">Rule</span></code>, <code class="docutils literal notranslate"><span class="pre">Example</span></code> and <code class="docutils literal notranslate"><span class="pre">Scenario</span>
 <span class="pre">Template</span></code> of Gherkin 6, and the scenarios and examples inside a rule
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/2477">#2477</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3382">#3382</a>)</p></li>
+<li><p>Gherkin: Lex a column name in the header of an <code class="docutils literal notranslate"><span class="pre">Examples</span></code> table as one
+variable, with the blanks around it as whitespace</p></li>
 <li><p>GLSL, HLSL: Recognize an exponent without a decimal point, such as
 <code class="docutils literal notranslate"><span class="pre">1e3</span></code>, and the suffixes of numbers, such as <code class="docutils literal notranslate"><span class="pre">10u</span></code>, <code class="docutils literal notranslate"><span class="pre">1.5f</span></code> and
 <code class="docutils literal notranslate"><span class="pre">2.0lf</span></code>, as part of the number; in HLSL, also numbers such as <code class="docutils literal notranslate"><span class="pre">.5</span></code>
