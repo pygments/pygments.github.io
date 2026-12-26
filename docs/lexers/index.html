@@ -8735,7 +8735,7 @@ implementation was also checked: <a class="reference external" href="https://git
 <dd class="field-even"><p>None</p>
 </dd>
 <dt class="field-odd">MIME types<span class="colon">:</span></dt>
-<dd class="field-odd"><p>multipart/mixed, multipart/related, multipart/alternative</p>
+<dd class="field-odd"><p>multipart/mixed, multipart/related, multipart/alternative, multipart/parallel, multipart/form-data, multipart/byteranges, multipart/signed, multipart/encrypted, multipart/report</p>
 </dd>
 </dl>
 </dd></dl>
@@ -8748,7 +8748,7 @@ will be treated as body.</p>
 <p>Additional options accepted:</p>
 <dl>
 <dt><cite>MIME-max-level</cite></dt><dd><p>Max recursion level for nested MIME structure. Any negative number
-would treated as unlimited. (default: -1)</p>
+would treated as unlimited. (default: 50)</p>
 </dd>
 <dt><cite>Content-Type</cite></dt><dd><p>Treat the data as a specific content type. Useful when header is
 missing, or this lexer would try to parse from header. (default:
