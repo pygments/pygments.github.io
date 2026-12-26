@@ -168,7 +168,6 @@
 <h2>Version 2.22.0<a class="headerlink" href="#version-2-22-0" title="Link to this heading">¶</a></h2>
 <p>(not released yet)</p>
 <ul>
-<li><p>Add the <code class="docutils literal notranslate"><span class="pre">emacs-dark</span></code> style (<a class="reference external" href="https://github.com/pygments/pygments/issues/2922">#2922</a>, by Štěpán Němec).</p></li>
 <li><p><strong>Potential breakage:</strong>
 HtmlFormatter, SvgFormatter: HTML-escape all string options that are put
 into the output (<code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">classprefix</span></code>, <code class="docutils literal notranslate"><span class="pre">prestyles</span></code>, <code class="docutils literal notranslate"><span class="pre">cssfile</span></code>,
@@ -216,6 +215,7 @@ of plain <cite>Name</cite> are welcome.</p>
 </li>
 <li><p>New/updated styles:</p>
 <ul class="simple">
+<li><p>Emacs dark (<a class="reference external" href="https://github.com/pygments/pygments/issues/2922">#2922</a>, by Štěpán Němec)</p></li>
 <li><p>Everforest dark and light (<a class="reference external" href="https://github.com/pygments/pygments/issues/2797">#2797</a>)</p></li>
 <li><p>No Clown Fiesta (<a class="reference external" href="https://github.com/pygments/pygments/issues/2948">#2948</a>)</p></li>
 <li><p>Srcery (<a class="reference external" href="https://github.com/pygments/pygments/issues/2761">#2761</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3670">#3670</a>)</p></li>
@@ -360,11 +360,6 @@ delimiter, and not at the first occurrence of the delimiter in its body;
 a here-document without delimiter goes to the end of text (<a class="reference external" href="https://github.com/pygments/pygments/issues/3591">#3591</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3606">#3606</a>)</p></li>
 <li><p>Bash Session: Recognize BusyBox path prompts (<code class="docutils literal notranslate"><span class="pre">/var/log</span> <span class="pre">#</span> <span class="pre">ls</span></code>) and
 prompts that follow a <code class="docutils literal notranslate"><span class="pre">[...]</span></code> prefix without a space (<a class="reference external" href="https://github.com/pygments/pygments/issues/3194">#3194</a>)</p></li>
-<li><p>Shell sessions: Keep the last line of a session that does not end with a
-newline, which was lost with <code class="docutils literal notranslate"><span class="pre">ensurenl=False</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3592">#3592</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3601">#3601</a>)</p></li>
-<li><p>Shell sessions: Recognize a virtualenv prefix, such as <code class="docutils literal notranslate"><span class="pre">(venv)</span></code>, only
-before a prompt, so that output that starts with parentheses, as in
-<code class="docutils literal notranslate"><span class="pre">(cached)</span> <span class="pre">result</span></code>, stays output (<a class="reference external" href="https://github.com/pygments/pygments/issues/3564">#3564</a>)</p></li>
 <li><p>Boa, HSAIL, Minecraft schema, Sieve, Slash, X++: Support block comments
 that span several lines</p></li>
 <li><p>C, C++: A comment in a function parameter list, such as <code class="docutils literal notranslate"><span class="pre">//</span> <span class="pre">)</span></code>, no longer
@@ -691,14 +686,14 @@ backslash, such as <code class="docutils literal notranslate"><span class="pre">
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/1855">#1855</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3721">#3721</a>)</p></li>
 <li><p>Python traceback: Recognize exception names with non-ASCII letters, such
 as <code class="docutils literal notranslate"><span class="pre">Échec</span></code>, in a line without a message (<a class="reference external" href="https://github.com/pygments/pygments/issues/3553">#3553</a>)</p></li>
-<li><p>RawTokenLexer: Reject token names that are not identifiers, since the
-formatters copy them unescaped into their output (HTML class attributes,
-the LaTeX <code class="docutils literal notranslate"><span class="pre">\PY{...}</span></code> argument) (<a class="reference external" href="https://github.com/pygments/pygments/issues/3590">#3590</a>)</p></li>
 <li><p>R: Recognize raw strings, such as <code class="docutils literal notranslate"><span class="pre">r&quot;(C:\new)&quot;</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3741">#3741</a>)</p></li>
 <li><p>R: Support the short function syntax <code class="docutils literal notranslate"><span class="pre">\(x)</span></code>, and hexadecimal floats such
 as <code class="docutils literal notranslate"><span class="pre">0x1.8p3</span></code> and <code class="docutils literal notranslate"><span class="pre">0x1p-3</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3776">#3776</a>)</p></li>
 <li><p>R: Recognize hexadecimal floats without a digit before the point, such as
 <code class="docutils literal notranslate"><span class="pre">0x.8p1</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3791">#3791</a>)</p></li>
+<li><p>RawTokenLexer: Reject token names that are not identifiers, since the
+formatters copy them unescaped into their output (HTML class attributes,
+the LaTeX <code class="docutils literal notranslate"><span class="pre">\PY{...}</span></code> argument) (<a class="reference external" href="https://github.com/pygments/pygments/issues/3590">#3590</a>)</p></li>
 <li><p>R console: Keep a prompt line without any code, such as a lone <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>, in
 its place before the output that follows it (<a class="reference external" href="https://github.com/pygments/pygments/issues/3460">#3460</a>)</p></li>
 <li><p>Registry: Lex a <code class="docutils literal notranslate"><span class="pre">hex:</span></code> or <code class="docutils literal notranslate"><span class="pre">hex(n):</span></code> value that continues on the next
@@ -742,6 +737,11 @@ a document, and not for any text that has a <code class="docutils literal notran
 and <code class="docutils literal notranslate"><span class="pre">#\λ</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3744">#3744</a>)</p></li>
 <li><p>SCSS: Lex a declaration such as <code class="docutils literal notranslate"><span class="pre">color:</span> <span class="pre">`#000000</span> <span class="pre">&lt;https://github.com/pygments/pygments/issues/000000&gt;`_</span></code> as a property and
 its value (<a class="reference external" href="https://github.com/pygments/pygments/issues/1028">#1028</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3671">#3671</a>)</p></li>
+<li><p>Shell sessions: Keep the last line of a session that does not end with a
+newline, which was lost with <code class="docutils literal notranslate"><span class="pre">ensurenl=False</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3592">#3592</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3601">#3601</a>)</p></li>
+<li><p>Shell sessions: Recognize a virtualenv prefix, such as <code class="docutils literal notranslate"><span class="pre">(venv)</span></code>, only
+before a prompt, so that output that starts with parentheses, as in
+<code class="docutils literal notranslate"><span class="pre">(cached)</span> <span class="pre">result</span></code>, stays output (<a class="reference external" href="https://github.com/pygments/pygments/issues/3564">#3564</a>)</p></li>
 <li><p>Shen: Fix input that ends inside a declaration, such as <code class="docutils literal notranslate"><span class="pre">(define</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3793">#3793</a>)</p></li>
 <li><p>SPARQL, Turtle, ShExC: End a triple-quoted string at its closing quotes,
 and not at the end of the text (<a class="reference external" href="https://github.com/pygments/pygments/issues/1108">#1108</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3481">#3481</a>)</p></li>
