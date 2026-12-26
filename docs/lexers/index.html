@@ -85,6 +85,7 @@
       <option value="#pygments.lexers.arturo.ArturoLexer">ArturoLexer</option>
       <option value="#lexer-for-various-ascii-armored-files">Lexer for various ASCII armored files</option>
       <option value="#pygments.lexers.asc.AscLexer">AscLexer</option>
+      <option value="#pygments.lexers.asciidoc.AsciiDocLexer">AsciiDocLexer</option>
       <option value="#lexers-for-assembly-languages">Lexers for assembly languages</option>
       <option value="#pygments.lexers.asm.CObjdumpLexer">CObjdumpLexer</option>
       <option value="#pygments.lexers.asm.Ca65Lexer">Ca65Lexer</option>
@@ -1503,6 +1504,39 @@ base64 data.</p>
 <blockquote>
 <div><div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.10.</span></p>
+</div>
+</div></blockquote>
+<dl class="field-list simple" id="module-pygments.lexers.asciidoc">
+<dt class="field-odd">copyright<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Copyright 2006-present by the Pygments team, see AUTHORS</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="py class">
+<dt class="sig sig-object py" id="pygments.lexers.asciidoc.AsciiDocLexer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygments.lexers.asciidoc.</span></span><span class="sig-name descname"><span class="pre">AsciiDocLexer</span></span><a class="headerlink" href="#pygments.lexers.asciidoc.AsciiDocLexer" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Short names<span class="colon">:</span></dt>
+<dd class="field-odd"><p>asciidoc, adoc</p>
+</dd>
+<dt class="field-even">Filenames<span class="colon">:</span></dt>
+<dd class="field-even"><p>*.adoc, *.asciidoc, *.asc, *.ad</p>
+</dd>
+<dt class="field-odd">MIME types<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Lexer for AsciiDoc documents.</p>
+<p>AsciiDoc is a lightweight markup language.  A document consists of a
+document header (title, author and revision information, attribute
+entries) followed by sections whose titles are marked with <code class="docutils literal notranslate"><span class="pre">=</span></code>
+characters.  The body mixes paragraphs with delimited blocks, lists,
+labelled list items, admonitions and inline formatting.</p>
+<blockquote>
+<div><div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
 </div>
 </div></blockquote>
 </section>
