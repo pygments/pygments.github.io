@@ -66,12 +66,16 @@
 <li><a class="reference internal" href="#pygments.lexers.get_all_lexers"><code class="docutils literal notranslate"><span class="pre">get_all_lexers()</span></code></a></li>
 <li><a class="reference internal" href="#pygments.lexers.find_lexer_class_by_name"><code class="docutils literal notranslate"><span class="pre">find_lexer_class_by_name()</span></code></a></li>
 <li><a class="reference internal" href="#pygments.lexers.find_lexer_class"><code class="docutils literal notranslate"><span class="pre">find_lexer_class()</span></code></a></li>
+<li><a class="reference internal" href="#pygments.lexers.find_lexer_class_for_filename"><code class="docutils literal notranslate"><span class="pre">find_lexer_class_for_filename()</span></code></a></li>
+<li><a class="reference internal" href="#choosing-a-lexer-by-filename">Choosing a lexer by filename</a><ul>
 <li><a class="reference internal" href="#pygments.formatters.get_formatter_by_name"><code class="docutils literal notranslate"><span class="pre">get_formatter_by_name()</span></code></a></li>
 <li><a class="reference internal" href="#pygments.formatters.get_formatter_for_filename"><code class="docutils literal notranslate"><span class="pre">get_formatter_for_filename()</span></code></a></li>
 <li><a class="reference internal" href="#pygments.formatters.load_formatter_from_file"><code class="docutils literal notranslate"><span class="pre">load_formatter_from_file()</span></code></a></li>
 <li><a class="reference internal" href="#pygments.styles.get_style_by_name"><code class="docutils literal notranslate"><span class="pre">get_style_by_name()</span></code></a></li>
 <li><a class="reference internal" href="#pygments.styles.get_all_styles"><code class="docutils literal notranslate"><span class="pre">get_all_styles()</span></code></a></li>
 <li><a class="reference internal" href="#pygments.styles.STYLE_MAP"><code class="docutils literal notranslate"><span class="pre">STYLE_MAP</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li><a class="reference internal" href="#lexers">Lexers</a><ul>
@@ -203,14 +207,15 @@ found.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="pygments.lexers.get_lexer_for_filename">
 <span class="sig-prename descclassname"><span class="pre">pygments.lexers.</span></span><span class="sig-name descname"><span class="pre">get_lexer_for_filename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_fn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">code</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygments.lexers.get_lexer_for_filename" title="Link to this definition">¶</a></dt>
-<dd><p>Get a lexer for a filename.</p>
-<p>Return a <cite>Lexer</cite> subclass instance that has a filename pattern
-matching <cite>fn</cite>. The lexer is given the <cite>options</cite> at its
-instantiation.</p>
-<p>Raise <a class="reference internal" href="#pygments.util.ClassNotFound" title="pygments.util.ClassNotFound"><code class="xref py py-exc docutils literal notranslate"><span class="pre">pygments.util.ClassNotFound</span></code></a> if no lexer for that filename
-is found.</p>
-<p>If multiple lexers match the filename pattern, use their <code class="docutils literal notranslate"><span class="pre">analyse_text()</span></code>
-methods to figure out which one is more appropriate.</p>
+<dd><p>Get a lexer instance for a filename.</p>
+<p>Return an instance of a lexer whose filename pattern matches <em>fn</em>. If
+multiple lexers match, nonempty <em>code</em> is used to compare their
+<code class="docutils literal notranslate"><span class="pre">analyse_text()</span></code> results; otherwise, lexer priority is used. Filename
+patterns without <code class="docutils literal notranslate"><span class="pre">*</span></code> receive a bonus, as described in
+<a class="reference internal" href="#pygments.lexers.find_lexer_class_for_filename" title="pygments.lexers.find_lexer_class_for_filename"><code class="xref py py-func docutils literal notranslate"><span class="pre">find_lexer_class_for_filename()</span></code></a>. Bytes passed as <em>code</em> are decoded
+before analysis. The lexer is instantiated with <em>options</em>.</p>
+<p>Raise <a class="reference internal" href="#pygments.util.ClassNotFound" title="pygments.util.ClassNotFound"><code class="xref py py-exc docutils literal notranslate"><span class="pre">pygments.util.ClassNotFound</span></code></a> if no lexer matches the
+filename.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -253,10 +258,15 @@ handle the content.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="pygments.lexers.guess_lexer_for_filename">
 <span class="sig-prename descclassname"><span class="pre">pygments.lexers.</span></span><span class="sig-name descname"><span class="pre">guess_lexer_for_filename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_fn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_text</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygments.lexers.guess_lexer_for_filename" title="Link to this definition">¶</a></dt>
-<dd><p>As <a class="reference internal" href="#pygments.lexers.guess_lexer" title="pygments.lexers.guess_lexer"><code class="xref py py-func docutils literal notranslate"><span class="pre">guess_lexer()</span></code></a>, but only lexers which have a pattern in <cite>filenames</cite>
-or <cite>alias_filenames</cite> that matches <cite>filename</cite> are taken into consideration.</p>
-<p><a class="reference internal" href="#pygments.util.ClassNotFound" title="pygments.util.ClassNotFound"><code class="xref py py-exc docutils literal notranslate"><span class="pre">pygments.util.ClassNotFound</span></code></a> is raised if no lexer thinks it can
-handle the content.</p>
+<dd><p>Guess a lexer instance from a filename and its text.</p>
+<p>Only lexers whose <code class="docutils literal notranslate"><span class="pre">filenames</span></code> or <code class="docutils literal notranslate"><span class="pre">alias_filenames</span></code> pattern matches
+<em>fn</em> are considered. If more than one lexer matches, their
+<code class="docutils literal notranslate"><span class="pre">analyse_text()</span></code> methods are used to choose one. If exactly one lexer
+matches, it is returned without analyzing the text. The chosen lexer is
+instantiated with <em>options</em>.</p>
+<p>Raise <a class="reference internal" href="#pygments.util.ClassNotFound" title="pygments.util.ClassNotFound"><code class="xref py py-exc docutils literal notranslate"><span class="pre">pygments.util.ClassNotFound</span></code></a> if no lexer matches the
+filename. Text analysis ranks matching lexers; it does not validate the
+text or require a positive analysis score.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -288,6 +298,48 @@ found.</p>
 the <em>name</em> argument.</p>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="pygments.lexers.find_lexer_class_for_filename">
+<span class="sig-prename descclassname"><span class="pre">pygments.lexers.</span></span><span class="sig-name descname"><span class="pre">find_lexer_class_for_filename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_fn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">code</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pygments.lexers.find_lexer_class_for_filename" title="Link to this definition">¶</a></dt>
+<dd><p>Find the lexer class that best matches a filename.</p>
+<p>If multiple lexers match the filename pattern, use <code class="docutils literal notranslate"><span class="pre">analyse_text()</span></code> to
+choose between them when <em>code</em> is nonempty. Otherwise, use lexer
+priority. In either case, filename patterns without <code class="docutils literal notranslate"><span class="pre">*</span></code> receive a
+bonus. Bytes passed as <em>code</em> are decoded before analysis.</p>
+<p>Return the lexer class without instantiating it, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if no lexer
+matches the filename.</p>
+</dd></dl>
+
+<section id="choosing-a-lexer-by-filename">
+<h3>Choosing a lexer by filename<a class="headerlink" href="#choosing-a-lexer-by-filename" title="Link to this heading">¶</a></h3>
+<p>Use <a class="reference internal" href="#pygments.lexers.find_lexer_class_for_filename" title="pygments.lexers.find_lexer_class_for_filename"><code class="xref py py-func docutils literal notranslate"><span class="pre">find_lexer_class_for_filename()</span></code></a> when you need the lexer class
+itself. It returns <code class="docutils literal notranslate"><span class="pre">None</span></code> when no lexer matches and accepts optional code
+to help choose between matching lexers. Use <a class="reference internal" href="#pygments.lexers.get_lexer_for_filename" title="pygments.lexers.get_lexer_for_filename"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_lexer_for_filename()</span></code></a>
+when you want an instance; its optional <code class="docutils literal notranslate"><span class="pre">code</span></code> argument serves the same
+purpose. Both functions match the lexer’s <code class="docutils literal notranslate"><span class="pre">filenames</span></code> patterns and rank
+matches using text analysis for nonempty code, or lexer priority otherwise.
+Filename patterns without <code class="docutils literal notranslate"><span class="pre">*</span></code> receive a bonus in either case.</p>
+<p>Use <a class="reference internal" href="#pygments.lexers.guess_lexer_for_filename" title="pygments.lexers.guess_lexer_for_filename"><code class="xref py py-func docutils literal notranslate"><span class="pre">guess_lexer_for_filename()</span></code></a> when you have the file contents and want
+Pygments to compare matching lexers’ <code class="docutils literal notranslate"><span class="pre">analyse_text()</span></code> results. It requires
+the text and considers both <code class="docutils literal notranslate"><span class="pre">filenames</span></code> and <code class="docutils literal notranslate"><span class="pre">alias_filenames</span></code> patterns.
+The analysis ranks matching lexers; it does not validate the text or require
+a positive score. All three functions accept paths as well as basenames.</p>
+<p>For example, these calls all select a lexer for <code class="docutils literal notranslate"><span class="pre">example.py</span></code>; the first
+returns its class and the other two return instances:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pygments.lexers</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<span class="gp">... </span>    <span class="n">find_lexer_class_for_filename</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">get_lexer_for_filename</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">guess_lexer_for_filename</span><span class="p">,</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lexer_class</span> <span class="o">=</span> <span class="n">find_lexer_class_for_filename</span><span class="p">(</span><span class="s2">"example.py"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lexer_class</span><span class="o">.</span><span class="vm">__name__</span>
+<span class="go">'PythonLexer'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">get_lexer_for_filename</span><span class="p">(</span><span class="s2">"example.py"</span><span class="p">))</span><span class="o">.</span><span class="vm">__name__</span>
+<span class="go">'PythonLexer'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">guess_lexer_for_filename</span><span class="p">(</span><span class="s2">"example.py"</span><span class="p">,</span> <span class="s2">"print('hello')"</span><span class="p">))</span><span class="o">.</span><span class="vm">__name__</span>
+<span class="go">'PythonLexer'</span>
+</pre></div>
+</div>
 <p id="module-pygments.formatters">Functions from <a class="reference internal" href="#module-pygments.formatters" title="pygments.formatters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pygments.formatters</span></code></a>:</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="pygments.formatters.get_formatter_by_name">
@@ -347,6 +399,7 @@ found.</p>
 This list is deprecated. Use <cite>pygments.styles.STYLES</cite> instead</p>
 </dd></dl>
 
+</section>
 </section>
 <section id="lexers">
 <span id="module-pygments.lexer"></span><h2>Lexers<a class="headerlink" href="#lexers" title="Link to this heading">¶</a></h2>
