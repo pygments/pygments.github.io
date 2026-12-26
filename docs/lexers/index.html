@@ -12691,8 +12691,8 @@ compatibility between the two is not a target for this lexer.</p>
 <span class="gp">piro(&gt;</span><span class="w"> </span><span class="s1">'</span>
 <span class="gp">piro'&gt;</span><span class="s1"> '</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s">$$</span>
 <span class="gp">piro$&gt;</span><span class="s"> $$</span><span class="p">)</span>
-<span class="gp">piro-&gt;</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="s s-Name">"</span>
-<span class="gp">piro"&gt;</span><span class="s s-Name"> foo"</span><span class="p">;</span>
+<span class="gp">piro-&gt;</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n n-Quoted">"</span>
+<span class="gp">piro"&gt;</span><span class="n n-Quoted"> foo"</span><span class="p">;</span>
 <span class="gs">ERROR:</span><span class="gr">  relation "</span>
 <span class="gr">foo" does not exist</span>
 <span class="gs">LINE 5:</span><span class="gr"> from "</span>
@@ -12704,7 +12704,7 @@ compatibility between the two is not a target for this lexer.</p>
 <span class="go">CREATE TABLE</span>
 
 <span class="go">-- Table output</span>
-<span class="gp">=#</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="s1">'0x10'</span><span class="o">::</span><span class="n">mpz</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s s-Name">"hex"</span><span class="p">,</span><span class="w"> </span><span class="s1">'10'</span><span class="o">::</span><span class="n">mpz</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s s-Name">"dec"</span><span class="p">,</span>
+<span class="gp">=#</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="s1">'0x10'</span><span class="o">::</span><span class="n">mpz</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n n-Quoted">"hex"</span><span class="p">,</span><span class="w"> </span><span class="s1">'10'</span><span class="o">::</span><span class="n">mpz</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n n-Quoted">"dec"</span><span class="p">,</span>
 <span class="gp">-#</span><span class="w">        </span><span class="s1">'010'</span><span class="o">::</span><span class="n">mpz</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">oct</span><span class="p">,</span><span class="w"> </span><span class="s1">'0b10'</span><span class="o">::</span><span class="n">mpz</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">bin</span><span class="p">;</span>
 <span class="go"> hex | dec | oct | bin</span>
 <span class="go">-----+-----+-----+-----</span>
