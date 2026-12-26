@@ -359,9 +359,11 @@ operators <code class="docutils literal notranslate"><span class="pre">!=</span>
 <li><p>Bash: Recognize <code class="docutils literal notranslate"><span class="pre">coproc</span></code> as a keyword (<a class="reference external" href="https://github.com/pygments/pygments/issues/3790">#3790</a>)</p></li>
 <li><p>Bash: Highlight the redirections and pipelines after the delimiter of a
 here-document, such as <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">&lt;&lt;EOF</span> <span class="pre">&gt;out.txt</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/326">#326</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3423">#3423</a>)</p></li>
-<li><p>Bash, Fish, Tcsh: End a here-document at the line that contains only the
-delimiter, and not at the first occurrence of the delimiter in its body;
-a here-document without delimiter goes to the end of text (<a class="reference external" href="https://github.com/pygments/pygments/issues/3591">#3591</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3606">#3606</a>)</p></li>
+<li><p>Bash, Fish, Pan, Perl, PHP, Tcsh: Make heredoc rules consistent, and a
+here-document at the line that contains only the delimiter, and not at
+the first occurrence of the delimiter in its body; use proper delimiter
+token, and a here-document without delimiter goes to the end of text
+(<a class="reference external" href="https://github.com/pygments/pygments/issues/3591">#3591</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3606">#3606</a>)</p></li>
 <li><p>Bash Session: Recognize BusyBox path prompts (<code class="docutils literal notranslate"><span class="pre">/var/log</span> <span class="pre">#</span> <span class="pre">ls</span></code>) and
 prompts that follow a <code class="docutils literal notranslate"><span class="pre">[...]</span></code> prefix without a space (<a class="reference external" href="https://github.com/pygments/pygments/issues/3194">#3194</a>)</p></li>
 <li><p>Boa, HSAIL, Minecraft schema, Sieve, Slash, X++: Support block comments
