@@ -103,8 +103,7 @@
             
   <section id="contributing-to-pygments">
 <h1>Contributing to Pygments<a class="headerlink" href="#contributing-to-pygments" title="Link to this heading">¶</a></h1>
-<p>Thanks for your interest in contributing! Please read the following
-guidelines.</p>
+<p>Thanks for your interest in contributing! Please read the following guidelines.</p>
 <section id="licensing">
 <h2>Licensing<a class="headerlink" href="#licensing" title="Link to this heading">¶</a></h2>
 <p>The code is distributed under the BSD 2-clause license. Contributors making pull
@@ -121,10 +120,12 @@ under that license.</p>
 <a class="reference internal" href="../filterdevelopment/"><span class="doc">a new filter</span></a>.
 If adding a lexer, please make sure you have
 read <a class="reference internal" href="../lexerdevelopment/#lexer-pitfalls"><span class="std std-ref">Common pitfalls and best practices</span></a>.</p></li>
-<li><p>Run the test suite with <code class="docutils literal notranslate"><span class="pre">tox</span></code>, and ensure it passes.</p></li>
-<li><p>Make sure to add a test for your new functionality, and where applicable,
-write documentation.</p></li>
 <li><p>Use the standard importing convention: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">pygments.token</span> <span class="pre">import</span> <span class="pre">Punctuation</span></code></p></li>
+<li><p>Make sure to add a test for your new functionality (preferably as a
+snippet or example file), and where applicable, write documentation.</p></li>
+<li><p>Run the automatic file regeneration, the test suite and additional
+checks with <code class="docutils literal notranslate"><span class="pre">tox</span> <span class="pre">-m</span> <span class="pre">all</span></code>, and ensure it passes.</p></li>
+<li><p>Do not open a GitHub issue and immediately a PR fixing the issue.</p></li>
 </ul>
 </section>
 <section id="goals-non-goals-of-pygments">
