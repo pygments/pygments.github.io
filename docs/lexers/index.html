@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Available lexers &#8212; Pygments</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=43682d59" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=ec656ee9" />
     <link rel="stylesheet" type="text/css" href="../../_static/pygments14.css?v=410ebd58" />
     <script src="../../_static/documentation_options.js?v=10c9a794"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -464,6 +464,8 @@
       <option value="#pygments.lexers.lisp.SchemeLexer">SchemeLexer</option>
       <option value="#pygments.lexers.lisp.ShenLexer">ShenLexer</option>
       <option value="#pygments.lexers.lisp.XtlangLexer">XtlangLexer</option>
+      <option value="#lexer-for-the-m4-macro-processor">Lexer for the M4 macro processor</option>
+      <option value="#pygments.lexers.m4.M4Lexer">M4Lexer</option>
       <option value="#lexer-for-macaulay2">Lexer for Macaulay2</option>
       <option value="#pygments.lexers.macaulay2.Macaulay2Lexer">Macaulay2Lexer</option>
       <option value="#lexer-for-magik-programming-language">Lexer for Magik programming language</option>
@@ -517,6 +519,7 @@
       <option value="#pygments.lexers.modeling.JagsLexer">JagsLexer</option>
       <option value="#pygments.lexers.modeling.ModelicaLexer">ModelicaLexer</option>
       <option value="#pygments.lexers.modeling.StanLexer">StanLexer</option>
+      <option value="#pygments.lexers.modeling.UmpleLexer">UmpleLexer</option>
       <option value="#multi-dialect-lexer-for-modula-2">Multi-Dialect Lexer for Modula-2</option>
       <option value="#pygments.lexers.modula2.Modula2Lexer">Modula2Lexer</option>
       <option value="#lexers-for-mojo-and-related-languages">Lexers for Mojo and related languages</option>
@@ -546,6 +549,8 @@
       <option value="#pygments.lexers.objective.ObjectiveCLexer">ObjectiveCLexer</option>
       <option value="#pygments.lexers.objective.ObjectiveCppLexer">ObjectiveCppLexer</option>
       <option value="#pygments.lexers.objective.SwiftLexer">SwiftLexer</option>
+      <option value="#lexer-for-the-object-constraint-language">Lexer for the Object Constraint Language</option>
+      <option value="#pygments.lexers.ocl.OCLLexer">OCLLexer</option>
       <option value="#lexers-for-the-ooc-language">Lexers for the Ooc language</option>
       <option value="#pygments.lexers.ooc.OocLexer">OocLexer</option>
       <option value="#lexer-for-the-openfga-configuration-dsl">Lexer for the OpenFGA configuration DSL</option>
@@ -8133,6 +8138,32 @@ taken from the Extempore Emacs mode
 </div>
 </div></blockquote>
 </section>
+<section id="lexer-for-the-m4-macro-processor">
+<span id="module-pygments.lexers.m4"></span><h2>Lexer for the M4 macro processor<a class="headerlink" href="#lexer-for-the-m4-macro-processor" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="pygments.lexers.m4.M4Lexer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygments.lexers.m4.</span></span><span class="sig-name descname"><span class="pre">M4Lexer</span></span><a class="headerlink" href="#pygments.lexers.m4.M4Lexer" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Short names<span class="colon">:</span></dt>
+<dd class="field-odd"><p>m4</p>
+</dd>
+<dt class="field-even">Filenames<span class="colon">:</span></dt>
+<dd class="field-even"><p>*.m4</p>
+</dd>
+<dt class="field-odd">MIME types<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>For the M4 macro processor.</p>
+<p>The lexer knows the default quotes and the default comment character.</p>
+<blockquote>
+<div><div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
+</div>
+</div></blockquote>
+</section>
 <section id="lexer-for-macaulay2">
 <span id="module-pygments.lexers.macaulay2"></span><h2>Lexer for Macaulay2<a class="headerlink" href="#lexer-for-macaulay2" title="Link to this heading">¶</a></h2>
 <dl class="py class">
@@ -9124,6 +9155,28 @@ User’s Guide and Reference Manual, v2.17.0</em>,
 <p><span class="versionmodified added">Added in version 1.6.</span></p>
 </div>
 </div></blockquote>
+<dl class="py class">
+<dt class="sig sig-object py" id="pygments.lexers.modeling.UmpleLexer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygments.lexers.modeling.</span></span><span class="sig-name descname"><span class="pre">UmpleLexer</span></span><a class="headerlink" href="#pygments.lexers.modeling.UmpleLexer" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Short names<span class="colon">:</span></dt>
+<dd class="field-odd"><p>umple</p>
+</dd>
+<dt class="field-even">Filenames<span class="colon">:</span></dt>
+<dd class="field-even"><p>*.ump, *.umpt</p>
+</dd>
+<dt class="field-odd">MIME types<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>For Umple source code.</p>
+<blockquote>
+<div><div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
+</div>
+</div></blockquote>
 </section>
 <section id="multi-dialect-lexer-for-modula-2">
 <span id="module-pygments.lexers.modula2"></span><h2>Multi-Dialect Lexer for Modula-2<a class="headerlink" href="#multi-dialect-lexer-for-modula-2" title="Link to this heading">¶</a></h2>
@@ -9614,6 +9667,31 @@ and therefore, no ADT identifiers are defined for any other dialects.</p>
 <blockquote>
 <div><div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.0.</span></p>
+</div>
+</div></blockquote>
+</section>
+<section id="lexer-for-the-object-constraint-language">
+<span id="module-pygments.lexers.ocl"></span><h2>Lexer for the Object Constraint Language<a class="headerlink" href="#lexer-for-the-object-constraint-language" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="pygments.lexers.ocl.OCLLexer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygments.lexers.ocl.</span></span><span class="sig-name descname"><span class="pre">OCLLexer</span></span><a class="headerlink" href="#pygments.lexers.ocl.OCLLexer" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Short names<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ocl</p>
+</dd>
+<dt class="field-even">Filenames<span class="colon">:</span></dt>
+<dd class="field-even"><p>*.ocl</p>
+</dd>
+<dt class="field-odd">MIME types<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>For the Object Constraint Language (OCL) of the OMG.</p>
+<blockquote>
+<div><div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
 </div>
 </div></blockquote>
 </section>
@@ -13420,7 +13498,7 @@ with the <cite>XmlLexer</cite>.</p>
 <dd class="field-odd"><p>css+ruby, css+erb</p>
 </dd>
 <dt class="field-even">Filenames<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
+<dd class="field-even"><p>*.css.erb</p>
 </dd>
 <dt class="field-odd">MIME types<span class="colon">:</span></dt>
 <dd class="field-odd"><p>text/css+ruby</p>
@@ -13771,7 +13849,7 @@ Everything else is left for a delegating lexer.</p>
 <dd class="field-odd"><p>javascript+ruby, js+ruby, javascript+erb, js+erb</p>
 </dd>
 <dt class="field-even">Filenames<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
+<dd class="field-even"><p>*.js.erb</p>
 </dd>
 <dt class="field-odd">MIME types<span class="colon">:</span></dt>
 <dd class="field-odd"><p>application/x-javascript+ruby, text/x-javascript+ruby, text/javascript+ruby</p>
@@ -14232,7 +14310,7 @@ with the <cite>XmlLexer</cite>.</p>
 <dd class="field-odd"><p>rhtml, html+erb, html+ruby</p>
 </dd>
 <dt class="field-even">Filenames<span class="colon">:</span></dt>
-<dd class="field-even"><p>*.rhtml</p>
+<dd class="field-even"><p>*.rhtml, *.html.erb</p>
 </dd>
 <dt class="field-odd">MIME types<span class="colon">:</span></dt>
 <dd class="field-odd"><p>text/html+ruby</p>
@@ -14456,7 +14534,7 @@ with the <cite>XmlLexer</cite>.</p>
 <dd class="field-odd"><p>xml+ruby, xml+erb</p>
 </dd>
 <dt class="field-even">Filenames<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
+<dd class="field-even"><p>*.xml.erb</p>
 </dd>
 <dt class="field-odd">MIME types<span class="colon">:</span></dt>
 <dd class="field-odd"><p>application/xml+ruby</p>

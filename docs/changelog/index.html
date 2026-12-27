@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Pygments changelog &#8212; Pygments</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=43682d59" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=ec656ee9" />
     <link rel="stylesheet" type="text/css" href="../../_static/pygments14.css?v=410ebd58" />
     <script src="../../_static/documentation_options.js?v=10c9a794"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -217,12 +217,15 @@ of plain <cite>Name</cite> are welcome.</p>
 <li><p>Flex scanner definitions (<a class="reference external" href="https://github.com/pygments/pygments/issues/3524">#3524</a>)</p></li>
 <li><p>Go module files (<a class="reference external" href="https://github.com/pygments/pygments/issues/2748">#2748</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3387">#3387</a>)</p></li>
 <li><p>HOCON (<a class="reference external" href="https://github.com/pygments/pygments/issues/3148">#3148</a>)</p></li>
+<li><p>M4 (<a class="reference external" href="https://github.com/pygments/pygments/issues/1451">#1451</a>)</p></li>
 <li><p>Magik (<a class="reference external" href="https://github.com/pygments/pygments/issues/2950">#2950</a>)</p></li>
 <li><p>MoonBit (<a class="reference external" href="https://github.com/pygments/pygments/issues/3684">#3684</a>)</p></li>
 <li><p>MUMPS (<a class="reference external" href="https://github.com/pygments/pygments/issues/2089">#2089</a>)</p></li>
+<li><p>OCL, the Object Constraint Language (<a class="reference external" href="https://github.com/pygments/pygments/issues/1613">#1613</a>)</p></li>
 <li><p>OpenFGA (<a class="reference external" href="https://github.com/pygments/pygments/issues/2989">#2989</a>)</p></li>
 <li><p>Redis (<a class="reference external" href="https://github.com/pygments/pygments/issues/1216">#1216</a>)</p></li>
 <li><p>Text with comments (<a class="reference external" href="https://github.com/pygments/pygments/issues/3113">#3113</a>)</p></li>
+<li><p>Umple (<a class="reference external" href="https://github.com/pygments/pygments/issues/1888">#1888</a>)</p></li>
 <li><p>Verse (<a class="reference external" href="https://github.com/pygments/pygments/issues/3422">#3422</a>)</p></li>
 </ul>
 </li>
@@ -295,6 +298,8 @@ given to <code class="docutils literal notranslate"><span class="pre">get_style_
 <li><p>HTML: Prepend the <code class="docutils literal notranslate"><span class="pre">classprefix</span></code> to the classes of the line numbers
 (<code class="docutils literal notranslate"><span class="pre">linenos</span></code>, <code class="docutils literal notranslate"><span class="pre">normal</span></code> and <code class="docutils literal notranslate"><span class="pre">special</span></code>) and of the highlighted lines
 (<code class="docutils literal notranslate"><span class="pre">hll</span></code>) (<a class="reference external" href="https://github.com/pygments/pygments/issues/2735">#2735</a>)</p></li>
+<li><p>HTML: Add a margin of 3 pixels after the line numbers of
+<code class="docutils literal notranslate"><span class="pre">linenos=inline</span></code>, to separate them from the code (<a class="reference external" href="https://github.com/pygments/pygments/issues/1774">#1774</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/1784">#1784</a>)</p></li>
 <li><p>HTML: Write <code class="docutils literal notranslate"><span class="pre">font-weight:</span> <span class="pre">normal</span></code> and <code class="docutils literal notranslate"><span class="pre">font-style:</span> <span class="pre">normal</span></code> for a token
 that a style gives <code class="docutils literal notranslate"><span class="pre">nobold</span></code> or <code class="docutils literal notranslate"><span class="pre">noitalic</span></code>, so that it is not bold or
 italic inside an element that is (<a class="reference external" href="https://github.com/pygments/pygments/issues/968">#968</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3507">#3507</a>)</p></li>
@@ -497,6 +502,9 @@ literals, such as <code class="docutils literal notranslate"><span class="pre">0
 strings with three quotes that have a quote inside, hexadecimal numbers,
 and floats such as <code class="docutils literal notranslate"><span class="pre">1.5</span></code> and <code class="docutils literal notranslate"><span class="pre">1e-3</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3774">#3774</a>)</p></li>
 <li><p>E-mail: Lex a word in the value of a header as one token</p></li>
+<li><p>ERB templates (RHTML, XML+Ruby, CSS+Ruby, JavaScript+Ruby): Recognize the
+file names <code class="docutils literal notranslate"><span class="pre">*.html.erb</span></code>, <code class="docutils literal notranslate"><span class="pre">*.xml.erb</span></code>, <code class="docutils literal notranslate"><span class="pre">*.css.erb</span></code> and <code class="docutils literal notranslate"><span class="pre">*.js.erb</span></code>
+(<a class="reference external" href="https://github.com/pygments/pygments/issues/1907">#1907</a>)</p></li>
 <li><p>Erlang: Lex sigils on strings (<code class="docutils literal notranslate"><span class="pre">~&quot;text&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">~b[text]</span></code>, <code class="docutils literal notranslate"><span class="pre">~S/text/</span></code>)
 and triple-quoted strings (<a class="reference external" href="https://github.com/pygments/pygments/issues/3722">#3722</a>)</p></li>
 <li><p>Erlang: Recognize quoted atoms with escaped quotes, such as <code class="docutils literal notranslate"><span class="pre">'don\'t'</span></code>,
@@ -512,6 +520,9 @@ operators (<a class="reference external" href="https://github.com/pygments/pygme
 <li><p>Fortran: Lex a backslash in a string as an ordinary character, as GNU
 Fortran does by default, and add the <code class="docutils literal notranslate"><span class="pre">backslash_escapes</span></code> option for code
 compiled with <code class="docutils literal notranslate"><span class="pre">-fbackslash</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/1508">#1508</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3370">#3370</a>)</p></li>
+<li><p>Fortran: Recognize the operators <code class="docutils literal notranslate"><span class="pre">.eq.</span></code> and <code class="docutils literal notranslate"><span class="pre">.and.</span></code>, the constants
+<code class="docutils literal notranslate"><span class="pre">.true.</span></code> and <code class="docutils literal notranslate"><span class="pre">.false.</span></code>, and <code class="docutils literal notranslate"><span class="pre">=&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code> and <code class="docutils literal notranslate"><span class="pre">/=</span></code> as one
+token each (<a class="reference external" href="https://github.com/pygments/pygments/issues/1576">#1576</a>)</p></li>
 <li><p>GAP session: Keep a prompt without code at the end of the text, and give
 the positions of the tokens in the whole text (<a class="reference external" href="https://github.com/pygments/pygments/issues/3807">#3807</a>)</p></li>
 <li><p>GAP: Recognize integers, floats such as <code class="docutils literal notranslate"><span class="pre">1.5</span></code>, <code class="docutils literal notranslate"><span class="pre">2e3</span></code> and <code class="docutils literal notranslate"><span class="pre">1_000.5</span></code>,
@@ -683,6 +694,8 @@ such as <code class="docutils literal notranslate"><span class="pre">16^^FF</spa
 or on more than one line, and nested comments (<a class="reference external" href="https://github.com/pygments/pygments/issues/3784">#3784</a>)</p></li>
 <li><p>MATLAB: Recognize an indented <code class="docutils literal notranslate"><span class="pre">function</span></code> or <code class="docutils literal notranslate"><span class="pre">properties</span></code> after a blank
 line, and lex <code class="docutils literal notranslate"><span class="pre">properties(obj)</span></code> as a call (<a class="reference external" href="https://github.com/pygments/pygments/issues/3656">#3656</a>)</p></li>
+<li><p>MATLAB: Recognize a name that is alone on its line as a name, and not as
+a command whose arguments are on the next line (<a class="reference external" href="https://github.com/pygments/pygments/issues/1706">#1706</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/1713">#1713</a>)</p></li>
 <li><p>MATLAB, Octave: Recognize hexadecimal and binary numbers such as <code class="docutils literal notranslate"><span class="pre">0xFF</span></code>
 and <code class="docutils literal notranslate"><span class="pre">0b101</span></code>, imaginary numbers such as <code class="docutils literal notranslate"><span class="pre">2i</span></code> and <code class="docutils literal notranslate"><span class="pre">1.5j</span></code>, and in
 Octave, double-quoted strings with an escaped quote (<a class="reference external" href="https://github.com/pygments/pygments/issues/3772">#3772</a>)</p></li>

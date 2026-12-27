@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Languages &#8212; Pygments</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=43682d59" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ec656ee9" />
     <link rel="stylesheet" type="text/css" href="../_static/pygments14.css?v=410ebd58" />
     <script src="../_static/documentation_options.js?v=10c9a794"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -689,7 +689,7 @@
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.CssPhpLexer" title="pygments.lexers.templates.CssPhpLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">CssPhpLexer</span></code></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ruby/erb">CSS+Ruby</a></p></td>
-<td><p>*.css</p></td>
+<td><p>*.css.erb, *.css</p></td>
 <td><p>css+ruby, css+erb</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.CssErbLexer" title="pygments.lexers.templates.CssErbLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">CssErbLexer</span></code></a></p></td>
 </tr>
@@ -1429,7 +1429,7 @@
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.JavascriptPhpLexer" title="pygments.lexers.templates.JavascriptPhpLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">JavascriptPhpLexer</span></code></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ruby/erb">JavaScript+Ruby</a></p></td>
-<td><p>*.js</p></td>
+<td><p>*.js.erb, *.js</p></td>
 <td><p>javascript+ruby, js+ruby, javascript+erb, js+erb</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.JavascriptErbLexer" title="pygments.lexers.templates.JavascriptErbLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">JavascriptErbLexer</span></code></a></p></td>
 </tr>
@@ -1663,320 +1663,330 @@
 <td><p>luau</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.scripting.LuauLexer" title="pygments.lexers.scripting.LuauLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">LuauLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://macaulay2.com/">Macaulay2</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.gnu.org/software/m4/">M4</a></p></td>
+<td><p>*.m4</p></td>
+<td><p>m4</p></td>
+<td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.m4.M4Lexer" title="pygments.lexers.m4.M4Lexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">M4Lexer</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://macaulay2.com/">Macaulay2</a></p></td>
 <td><p>*.m2</p></td>
 <td><p>macaulay2</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.macaulay2.Macaulay2Lexer" title="pygments.lexers.macaulay2.Macaulay2Lexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Macaulay2Lexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/Magik_(programming_language)">Magik</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/Magik_(programming_language)">Magik</a></p></td>
 <td><p>*.magik</p></td>
 <td><p>magik</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.magik.MagikLexer" title="pygments.lexers.magik.MagikLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MagikLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/Make_(software)">Makefile</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/Make_(software)">Makefile</a></p></td>
 <td><p>*.mak, *.mk, Makefile, makefile, Makefile.*, GNUmakefile</p></td>
 <td><p>make, makefile, mf, bsdmake</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.make.MakefileLexer" title="pygments.lexers.make.MakefileLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MakefileLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="http://www.makotemplates.org/">Mako</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="http://www.makotemplates.org/">Mako</a></p></td>
 <td><p>*.mako, *.mao</p></td>
 <td><p>mako</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.MakoLexer" title="pygments.lexers.templates.MakoLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MakoLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://www.maplesoft.com/products/Maple/">Maple</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://www.maplesoft.com/products/Maple/">Maple</a></p></td>
 <td><p>*.mpl, *.mi, *.mm</p></td>
 <td><p>maple</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.maple.MapleLexer" title="pygments.lexers.maple.MapleLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MapleLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://help.gooddata.com/doc/enterprise/en/dashboards-and-insights/maql-analytical-query-language">MAQL</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://help.gooddata.com/doc/enterprise/en/dashboards-and-insights/maql-analytical-query-language">MAQL</a></p></td>
 <td><p>*.maql</p></td>
 <td><p>maql</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.business.MaqlLexer" title="pygments.lexers.business.MaqlLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MaqlLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://daringfireball.net/projects/markdown/">Markdown</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://daringfireball.net/projects/markdown/">Markdown</a></p></td>
 <td><p>*.md, *.markdown</p></td>
 <td><p>markdown, md</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.markup.MarkdownLexer" title="pygments.lexers.markup.MarkdownLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MarkdownLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/atmajs/MaskJS">Mask</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/atmajs/MaskJS">Mask</a></p></td>
 <td><p>*.mask</p></td>
 <td><p>mask</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.javascript.MaskLexer" title="pygments.lexers.javascript.MaskLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MaskLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="http://www.masonhq.com/">Mason</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="http://www.masonhq.com/">Mason</a></p></td>
 <td><p>*.m, *.mhtml, *.mc, *.mi, autohandler, dhandler</p></td>
 <td><p>mason</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.MasonLexer" title="pygments.lexers.templates.MasonLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MasonLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.wolfram.com/language/">Mathematica</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.wolfram.com/language/">Mathematica</a></p></td>
 <td><p>*.nb, *.cdf, *.nbp, *.ma, *.wl, *.wls</p></td>
 <td><p>mathematica, mma, nb, wl, wolfram</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.algebra.MathematicaLexer" title="pygments.lexers.algebra.MathematicaLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MathematicaLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://www.mathworks.com/products/matlab.html">Matlab</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://www.mathworks.com/products/matlab.html">Matlab</a></p></td>
 <td><p>*.m</p></td>
 <td><p>matlab</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.matlab.MatlabLexer" title="pygments.lexers.matlab.MatlabLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatlabLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.mathworks.com/products/matlab.html">Matlab session</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.mathworks.com/products/matlab.html">Matlab session</a></p></td>
 <td><p>None</p></td>
 <td><p>matlabsession</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.matlab.MatlabSessionLexer" title="pygments.lexers.matlab.MatlabSessionLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatlabSessionLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="http://maxima.sourceforge.net">Maxima</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="http://maxima.sourceforge.net">Maxima</a></p></td>
 <td><p>*.mac, *.max</p></td>
 <td><p>maxima, macsyma</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.maxima.MaximaLexer" title="pygments.lexers.maxima.MaximaLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MaximaLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://minecraft.wiki/w/Commands">MCFunction</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://minecraft.wiki/w/Commands">MCFunction</a></p></td>
 <td><p>*.mcfunction</p></td>
 <td><p>mcfunction, mcf</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.minecraft.MCFunctionLexer" title="pygments.lexers.minecraft.MCFunctionLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MCFunctionLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/schemasreference/">MCSchema</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/schemasreference/">MCSchema</a></p></td>
 <td><p>*.mcschema</p></td>
 <td><p>mcschema</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.minecraft.MCSchemaLexer" title="pygments.lexers.minecraft.MCSchemaLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MCSchemaLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://mesonbuild.com/">Meson</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://mesonbuild.com/">Meson</a></p></td>
 <td><p>meson.build, meson.options, mesonoptions.txt</p></td>
 <td><p>meson, meson.build</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.meson.MesonLexer" title="pygments.lexers.meson.MesonLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MesonLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/MIME">MIME</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/MIME">MIME</a></p></td>
 <td><p>None</p></td>
 <td><p>mime</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.mime.MIMELexer" title="pygments.lexers.mime.MIMELexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MIMELexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="http://jfbillingsley.com/croc">MiniD</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="http://jfbillingsley.com/croc">MiniD</a></p></td>
 <td><p>None</p></td>
 <td><p>minid</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.d.MiniDLexer" title="pygments.lexers.d.MiniDLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MiniDLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://miniscript.org">MiniScript</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://miniscript.org">MiniScript</a></p></td>
 <td><p>*.ms</p></td>
 <td><p>miniscript, ms</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.scripting.MiniScriptLexer" title="pygments.lexers.scripting.MiniScriptLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MiniScriptLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://mips.com">MIPS</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://mips.com">MIPS</a></p></td>
 <td><p>*.mips, *.MIPS</p></td>
 <td><p>mips</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.mips.MIPSLexer" title="pygments.lexers.mips.MIPSLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MIPSLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="http://www.modelica.org/">Modelica</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="http://www.modelica.org/">Modelica</a></p></td>
 <td><p>*.mo</p></td>
 <td><p>modelica</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.modeling.ModelicaLexer" title="pygments.lexers.modeling.ModelicaLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModelicaLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="http://www.modula2.org/">Modula-2</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="http://www.modula2.org/">Modula-2</a></p></td>
 <td><p>*.def, *.mod</p></td>
 <td><p>modula2, m2</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.modula2.Modula2Lexer" title="pygments.lexers.modula2.Modula2Lexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Modula2Lexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://moinmo.in">MoinMoin/Trac Wiki markup</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://moinmo.in">MoinMoin/Trac Wiki markup</a></p></td>
 <td><p>None</p></td>
 <td><p>trac-wiki, moin</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.markup.MoinWikiLexer" title="pygments.lexers.markup.MoinWikiLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MoinWikiLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://docs.modular.com/mojo/">Mojo</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://docs.modular.com/mojo/">Mojo</a></p></td>
 <td><p>*.mojo, *.🔥</p></td>
 <td><p>mojo, 🔥</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.mojo.MojoLexer" title="pygments.lexers.mojo.MojoLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MojoLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://blitzresearch.itch.io/monkeyx">Monkey</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://blitzresearch.itch.io/monkeyx">Monkey</a></p></td>
 <td><p>*.monkey</p></td>
 <td><p>monkey</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.basic.MonkeyLexer" title="pygments.lexers.basic.MonkeyLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MonkeyLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://monte.readthedocs.io/">Monte</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://monte.readthedocs.io/">Monte</a></p></td>
 <td><p>*.mt</p></td>
 <td><p>monte</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.monte.MonteLexer" title="pygments.lexers.monte.MonteLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MonteLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="http://www.moo.mud.org/">MOOCode</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="http://www.moo.mud.org/">MOOCode</a></p></td>
 <td><p>*.moo</p></td>
 <td><p>moocode, moo</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.scripting.MOOCodeLexer" title="pygments.lexers.scripting.MOOCodeLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MOOCodeLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.moonbitlang.com/">MoonBit</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.moonbitlang.com/">MoonBit</a></p></td>
 <td><p>*.mbt</p></td>
 <td><p>moonbit, mbt</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.moonbit.MoonBitLexer" title="pygments.lexers.moonbit.MoonBitLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MoonBitLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="http://moonscript.org">MoonScript</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="http://moonscript.org">MoonScript</a></p></td>
 <td><p>*.moon</p></td>
 <td><p>moonscript, moon</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.scripting.MoonScriptLexer" title="pygments.lexers.scripting.MoonScriptLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MoonScriptLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.fico.com/fico-xpress-optimization/docs/latest/mosel/mosel_lang/dhtml/moselreflang.html">Mosel</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.fico.com/fico-xpress-optimization/docs/latest/mosel/mosel_lang/dhtml/moselreflang.html">Mosel</a></p></td>
 <td><p>*.mos</p></td>
 <td><p>mosel</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.mosel.MoselLexer" title="pygments.lexers.mosel.MoselLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MoselLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://firefox-source-docs.mozilla.org/build/buildsystem/preprocessor.html">mozhashpreproc</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://firefox-source-docs.mozilla.org/build/buildsystem/preprocessor.html">mozhashpreproc</a></p></td>
 <td><p>None</p></td>
 <td><p>mozhashpreproc</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.markup.MozPreprocHashLexer" title="pygments.lexers.markup.MozPreprocHashLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MozPreprocHashLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://firefox-source-docs.mozilla.org/build/buildsystem/preprocessor.html">mozpercentpreproc</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://firefox-source-docs.mozilla.org/build/buildsystem/preprocessor.html">mozpercentpreproc</a></p></td>
 <td><p>None</p></td>
 <td><p>mozpercentpreproc</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.markup.MozPreprocPercentLexer" title="pygments.lexers.markup.MozPreprocPercentLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MozPreprocPercentLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://isocpp.org/">MQL</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://isocpp.org/">MQL</a></p></td>
 <td><p>*.mq4, *.mq5, *.mqh</p></td>
 <td><p>mql, mq4, mq5, mql4, mql5</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.c_like.MqlLexer" title="pygments.lexers.c_like.MqlLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MqlLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="http://www.mcternan.me.uk/mscgen/">Mscgen</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="http://www.mcternan.me.uk/mscgen/">Mscgen</a></p></td>
 <td><p>*.msc</p></td>
 <td><p>mscgen, msc</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.dsls.MscgenLexer" title="pygments.lexers.dsls.MscgenLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MscgenLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/MS-DOS">MSDOS Session</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/MS-DOS">MSDOS Session</a></p></td>
 <td><p>None</p></td>
 <td><p>doscon</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.shell.MSDOSSessionLexer" title="pygments.lexers.shell.MSDOSSessionLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MSDOSSessionLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/MUMPS">MUMPS</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/MUMPS">MUMPS</a></p></td>
 <td><p>*.m, *.mumps, *.epc, *.int</p></td>
 <td><p>mumps</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.mumps.MumpsLexer" title="pygments.lexers.mumps.MumpsLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MumpsLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="http://www.mupad.com">MuPAD</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="http://www.mupad.com">MuPAD</a></p></td>
 <td><p>*.mu</p></td>
 <td><p>mupad</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.algebra.MuPADLexer" title="pygments.lexers.algebra.MuPADLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MuPADLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/MXML">MXML</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/MXML">MXML</a></p></td>
 <td><p>*.mxml</p></td>
 <td><p>mxml</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.actionscript.MxmlLexer" title="pygments.lexers.actionscript.MxmlLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MxmlLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="http://www.myghty.org/">Myghty</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="http://www.myghty.org/">Myghty</a></p></td>
 <td><p>*.myt, autodelegate</p></td>
 <td><p>myghty</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.MyghtyLexer" title="pygments.lexers.templates.MyghtyLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MyghtyLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.mysql.com">MySQL</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.mysql.com">MySQL</a></p></td>
 <td><p>None</p></td>
 <td><p>mysql</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.sql.MySqlLexer" title="pygments.lexers.sql.MySqlLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MySqlLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://nasm.us">NASM</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://nasm.us">NASM</a></p></td>
 <td><p>*.asm, *.ASM, *.nasm</p></td>
 <td><p>nasm</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.asm.NasmLexer" title="pygments.lexers.asm.NasmLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NasmLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.ncl.ucar.edu">NCL</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.ncl.ucar.edu">NCL</a></p></td>
 <td><p>*.ncl</p></td>
 <td><p>ncl</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.ncl.NCLLexer" title="pygments.lexers.ncl.NCLLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NCLLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="http://nemerle.org">Nemerle</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="http://nemerle.org">Nemerle</a></p></td>
 <td><p>*.n</p></td>
 <td><p>nemerle</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.dotnet.NemerleLexer" title="pygments.lexers.dotnet.NemerleLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NemerleLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/C_(programming_language)">nesC</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/C_(programming_language)">nesC</a></p></td>
 <td><p>*.nc</p></td>
 <td><p>nesc</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.c_like.NesCLexer" title="pygments.lexers.c_like.NesCLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NesCLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://nestedtext.org">NestedText</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://nestedtext.org">NestedText</a></p></td>
 <td><p>*.nt</p></td>
 <td><p>nestedtext, nt</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.configs.NestedTextLexer" title="pygments.lexers.configs.NestedTextLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NestedTextLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="http://www.newlisp.org/">NewLisp</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="http://www.newlisp.org/">NewLisp</a></p></td>
 <td><p>*.lsp, *.nl, *.kif</p></td>
 <td><p>newlisp</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.lisp.NewLispLexer" title="pygments.lexers.lisp.NewLispLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NewLispLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="http://newspeaklanguage.org/">Newspeak</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="http://newspeaklanguage.org/">Newspeak</a></p></td>
 <td><p>*.ns2</p></td>
 <td><p>newspeak</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.smalltalk.NewspeakLexer" title="pygments.lexers.smalltalk.NewspeakLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NewspeakLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="http://nginx.net/">Nginx configuration file</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="http://nginx.net/">Nginx configuration file</a></p></td>
 <td><p>nginx.conf</p></td>
 <td><p>nginx</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.configs.NginxConfLexer" title="pygments.lexers.configs.NginxConfLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NginxConfLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="http://nim-lang.org/">Nimrod</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="http://nim-lang.org/">Nimrod</a></p></td>
 <td><p>*.nim, *.nimrod</p></td>
 <td><p>nimrod, nim</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.nimrod.NimrodLexer" title="pygments.lexers.nimrod.NimrodLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NimrodLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="http://nitlanguage.org">Nit</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="http://nitlanguage.org">Nit</a></p></td>
 <td><p>*.nit</p></td>
 <td><p>nit</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.nit.NitLexer" title="pygments.lexers.nit.NitLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NitLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="http://nixos.org/nix/">Nix</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="http://nixos.org/nix/">Nix</a></p></td>
 <td><p>*.nix</p></td>
 <td><p>nixos, nix</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.nix.NixLexer" title="pygments.lexers.nix.NixLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NixLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://nodejs.org">Node.js REPL console session</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://nodejs.org">Node.js REPL console session</a></p></td>
 <td><p>None</p></td>
 <td><p>nodejsrepl</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.javascript.NodeConsoleLexer" title="pygments.lexers.javascript.NodeConsoleLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NodeConsoleLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://notmuchmail.org/">Notmuch</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://notmuchmail.org/">Notmuch</a></p></td>
 <td><p>None</p></td>
 <td><p>notmuch</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.textfmts.NotmuchLexer" title="pygments.lexers.textfmts.NotmuchLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NotmuchLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="http://nsis.sourceforge.net/">NSIS</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="http://nsis.sourceforge.net/">NSIS</a></p></td>
 <td><p>*.nsi, *.nsh</p></td>
 <td><p>nsis, nsi, nsh</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.installers.NSISLexer" title="pygments.lexers.installers.NSISLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NSISLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://numba.readthedocs.io/en/stable/developer/architecture.html#stage-2-generate-the-numba-ir">Numba_IR</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://numba.readthedocs.io/en/stable/developer/architecture.html#stage-2-generate-the-numba-ir">Numba_IR</a></p></td>
 <td><p>*.numbair</p></td>
 <td><p>numba_ir, numbair</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.numbair.NumbaIRLexer" title="pygments.lexers.numbair.NumbaIRLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NumbaIRLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://numpy.org/">NumPy</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://numpy.org/">NumPy</a></p></td>
 <td><p>None</p></td>
 <td><p>numpy</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.python.NumPyLexer" title="pygments.lexers.python.NumPyLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NumPyLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://nusmv.fbk.eu">NuSMV</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://nusmv.fbk.eu">NuSMV</a></p></td>
 <td><p>*.smv</p></td>
 <td><p>nusmv</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.smv.NuSMVLexer" title="pygments.lexers.smv.NuSMVLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NuSMVLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.gnu.org/software/binutils">objdump</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.gnu.org/software/binutils">objdump</a></p></td>
 <td><p>*.objdump</p></td>
 <td><p>objdump</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.asm.ObjdumpLexer" title="pygments.lexers.asm.ObjdumpLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ObjdumpLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://www.gnu.org/software/binutils">objdump-nasm</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://www.gnu.org/software/binutils">objdump-nasm</a></p></td>
 <td><p>*.objdump-intel</p></td>
 <td><p>objdump-nasm</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.asm.NasmObjdumpLexer" title="pygments.lexers.asm.NasmObjdumpLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NasmObjdumpLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html">Objective-C</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html">Objective-C</a></p></td>
 <td><p>*.m, *.h</p></td>
 <td><p>objective-c, objectivec, obj-c, objc</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.objective.ObjectiveCLexer" title="pygments.lexers.objective.ObjectiveCLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ObjectiveCLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://isocpp.org/">Objective-C++</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://isocpp.org/">Objective-C++</a></p></td>
 <td><p>*.mm, *.hh</p></td>
 <td><p>objective-c++, objectivec++, obj-c++, objc++</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.objective.ObjectiveCppLexer" title="pygments.lexers.objective.ObjectiveCppLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ObjectiveCppLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.cappuccino.dev/learn/objective-j.html">Objective-J</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.cappuccino.dev/learn/objective-j.html">Objective-J</a></p></td>
 <td><p>*.j</p></td>
 <td><p>objective-j, objectivej, obj-j, objj</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.javascript.ObjectiveJLexer" title="pygments.lexers.javascript.ObjectiveJLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ObjectiveJLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://ocaml.org/">OCaml</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://ocaml.org/">OCaml</a></p></td>
 <td><p>*.ml, *.mli, *.mll, *.mly</p></td>
 <td><p>ocaml</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.ml.OcamlLexer" title="pygments.lexers.ml.OcamlLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">OcamlLexer</span></code></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.omg.org/spec/OCL/2.4">OCL</a></p></td>
+<td><p>*.ocl</p></td>
+<td><p>ocl</p></td>
+<td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.ocl.OCLLexer" title="pygments.lexers.ocl.OCLLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">OCLLexer</span></code></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference external" href="https://www.gnu.org/software/octave/index">Octave</a></p></td>
 <td><p>*.m</p></td>
@@ -2384,7 +2394,7 @@
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.scripting.RexxLexer" title="pygments.lexers.scripting.RexxLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">RexxLexer</span></code></a></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference external" href="https://github.com/ruby/erb">RHTML</a></p></td>
-<td><p>*.rhtml, *.html, *.htm, *.xhtml</p></td>
+<td><p>*.rhtml, *.html.erb, *.html, *.htm, *.xhtml</p></td>
 <td><p>rhtml, html+erb, html+ruby</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.RhtmlLexer" title="pygments.lexers.templates.RhtmlLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">RhtmlLexer</span></code></a></p></td>
 </tr>
@@ -2888,292 +2898,297 @@
 <td><p>ul4</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.ul4.UL4Lexer" title="pygments.lexers.ul4.UL4Lexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">UL4Lexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.unicon.org">Unicon</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://cruise.umple.org/umple/">Umple</a></p></td>
+<td><p>*.ump, *.umpt</p></td>
+<td><p>umple</p></td>
+<td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.modeling.UmpleLexer" title="pygments.lexers.modeling.UmpleLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">UmpleLexer</span></code></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.unicon.org">Unicon</a></p></td>
 <td><p>*.icn</p></td>
 <td><p>unicon</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.unicon.UniconLexer" title="pygments.lexers.unicon.UniconLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">UniconLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/Configuration_file#Unix_and_Unix-like_operating_systems">Unix/Linux config files</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/Configuration_file#Unix_and_Unix-like_operating_systems">Unix/Linux config files</a></p></td>
 <td><p>None</p></td>
 <td><p>unixconfig, linuxconfig</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.configs.UnixConfigLexer" title="pygments.lexers.configs.UnixConfigLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnixConfigLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/urbiforge/urbi">UrbiScript</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/urbiforge/urbi">UrbiScript</a></p></td>
 <td><p>*.u</p></td>
 <td><p>urbiscript</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.urbi.UrbiscriptLexer" title="pygments.lexers.urbi.UrbiscriptLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">UrbiscriptLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/Percent-encoding">urlencoded</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/Percent-encoding">urlencoded</a></p></td>
 <td><p>None</p></td>
 <td><p>urlencoded</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.html.UrlEncodedLexer" title="pygments.lexers.html.UrlEncodedLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">UrlEncodedLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://graphics.pixar.com/usd/release/index.html">USD</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://graphics.pixar.com/usd/release/index.html">USD</a></p></td>
 <td><p>*.usd, *.usda</p></td>
 <td><p>usd, usda</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.usd.UsdLexer" title="pygments.lexers.usd.UsdLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">UsdLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://vala.dev">Vala</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://vala.dev">Vala</a></p></td>
 <td><p>*.vala, *.vapi</p></td>
 <td><p>vala, vapi</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.c_like.ValaLexer" title="pygments.lexers.c_like.ValaLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValaLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://docs.microsoft.com/en-us/dotnet/visual-basic/">VB.net</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://docs.microsoft.com/en-us/dotnet/visual-basic/">VB.net</a></p></td>
 <td><p>*.vb, *.bas</p></td>
 <td><p>vb.net, vbnet, lobas, oobas, sobas, visual-basic, visualbasic</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.dotnet.VbNetLexer" title="pygments.lexers.dotnet.VbNetLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">VbNetLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://learn.microsoft.com/en-us/previous-versions/t0aew7h6(v=vs.85)">VBScript</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://learn.microsoft.com/en-us/previous-versions/t0aew7h6(v=vs.85)">VBScript</a></p></td>
 <td><p>*.vbs, *.VBS</p></td>
 <td><p>vbscript</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.basic.VBScriptLexer" title="pygments.lexers.basic.VBScriptLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">VBScriptLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.varnish-software.com/developers/tutorials/varnish-configuration-language-vcl">VCL</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.varnish-software.com/developers/tutorials/varnish-configuration-language-vcl">VCL</a></p></td>
 <td><p>*.vcl</p></td>
 <td><p>vcl</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.varnish.VCLLexer" title="pygments.lexers.varnish.VCLLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">VCLLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://www.varnish-software.com/developers/tutorials/varnish-configuration-language-vcl">VCLSnippets</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://www.varnish-software.com/developers/tutorials/varnish-configuration-language-vcl">VCLSnippets</a></p></td>
 <td><p>None</p></td>
 <td><p>vclsnippets, vclsnippet</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.varnish.VCLSnippetLexer" title="pygments.lexers.varnish.VCLSnippetLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">VCLSnippetLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>VCTreeStatus</p></td>
+<tr class="row-even"><td><p>VCTreeStatus</p></td>
 <td><p>None</p></td>
 <td><p>vctreestatus</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.console.VCTreeStatusLexer" title="pygments.lexers.console.VCTreeStatusLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">VCTreeStatusLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://velocity.apache.org/">Velocity</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://velocity.apache.org/">Velocity</a></p></td>
 <td><p>*.vm, *.fhtml</p></td>
 <td><p>velocity</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.VelocityLexer" title="pygments.lexers.templates.VelocityLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">VelocityLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://verifpal.com">Verifpal</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://verifpal.com">Verifpal</a></p></td>
 <td><p>*.vp</p></td>
 <td><p>verifpal</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.verifpal.VerifpalLexer" title="pygments.lexers.verifpal.VerifpalLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">VerifpalLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/Verilog">verilog</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/Verilog">verilog</a></p></td>
 <td><p>*.v</p></td>
 <td><p>verilog, v</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.hdl.VerilogLexer" title="pygments.lexers.hdl.VerilogLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">VerilogLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://dev.epicgames.com/documentation/en-us/fortnite/verse-language-reference">Verse</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://dev.epicgames.com/documentation/en-us/fortnite/verse-language-reference">Verse</a></p></td>
 <td><p>*.verse</p></td>
 <td><p>verse</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.verse.VerseLexer" title="pygments.lexers.verse.VerseLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">VerseLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="http://www.thermoscientific.com/samplemanager">VGL</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="http://www.thermoscientific.com/samplemanager">VGL</a></p></td>
 <td><p>*.rpf</p></td>
 <td><p>vgl</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.dsls.VGLLexer" title="pygments.lexers.dsls.VGLLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">VGLLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/VHDL">vhdl</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://en.wikipedia.org/wiki/VHDL">vhdl</a></p></td>
 <td><p>*.vhdl, *.vhd</p></td>
 <td><p>vhdl</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.hdl.VhdlLexer" title="pygments.lexers.hdl.VhdlLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">VhdlLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://www.vim.org">VimL</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://www.vim.org">VimL</a></p></td>
 <td><p>*.vim, .vimrc, .exrc, .gvimrc, vimrc, exrc, gvimrc, vimrc, gvimrc</p></td>
 <td><p>vim, vimscript, viml</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.textedit.VimLexer" title="pygments.lexers.textedit.VimLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">VimLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.visual-prolog.com/">Visual Prolog</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.visual-prolog.com/">Visual Prolog</a></p></td>
 <td><p>*.pro, *.cl, *.i, *.pack, *.ph</p></td>
 <td><p>visualprolog</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.vip.VisualPrologLexer" title="pygments.lexers.vip.VisualPrologLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">VisualPrologLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://www.visual-prolog.com/">Visual Prolog Grammar</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://www.visual-prolog.com/">Visual Prolog Grammar</a></p></td>
 <td><p>*.vipgrm</p></td>
 <td><p>visualprologgrammar</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.vip.VisualPrologGrammarLexer" title="pygments.lexers.vip.VisualPrologGrammarLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">VisualPrologGrammarLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://vuejs.org/api/sfc-spec.html">Vue</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://vuejs.org/api/sfc-spec.html">Vue</a></p></td>
 <td><p>*.vue</p></td>
 <td><p>vue</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.html.VueLexer" title="pygments.lexers.html.VueLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">VueLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://vyper.readthedocs.io">Vyper</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://vyper.readthedocs.io">Vyper</a></p></td>
 <td><p>*.vy</p></td>
 <td><p>vyper</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.vyper.VyperLexer" title="pygments.lexers.vyper.VyperLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">VyperLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.gnu.org/software/wdiff/">WDiff</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.gnu.org/software/wdiff/">WDiff</a></p></td>
 <td><p>*.wdiff</p></td>
 <td><p>wdiff</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.diff.WDiffLexer" title="pygments.lexers.diff.WDiffLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">WDiffLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://www.w3.org/wiki/Web_IDL">Web IDL</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://www.w3.org/wiki/Web_IDL">Web IDL</a></p></td>
 <td><p>*.webidl</p></td>
 <td><p>webidl</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.webidl.WebIDLLexer" title="pygments.lexers.webidl.WebIDLLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">WebIDLLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://webassembly.org/">WebAssembly</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://webassembly.org/">WebAssembly</a></p></td>
 <td><p>*.wat, *.wast</p></td>
 <td><p>wast, wat</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.webassembly.WatLexer" title="pygments.lexers.webassembly.WatLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">WatLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://www.w3.org/TR/WGSL/">WebGPU Shading Language</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://www.w3.org/TR/WGSL/">WebGPU Shading Language</a></p></td>
 <td><p>*.wgsl</p></td>
 <td><p>wgsl</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.wgsl.WgslLexer" title="pygments.lexers.wgsl.WgslLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">WgslLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="http://whiley.org/">Whiley</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="http://whiley.org/">Whiley</a></p></td>
 <td><p>*.whiley</p></td>
 <td><p>whiley</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.whiley.WhileyLexer" title="pygments.lexers.whiley.WhileyLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">WhileyLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://www.mediawiki.org/wiki/Wikitext">Wikitext</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://www.mediawiki.org/wiki/Wikitext">Wikitext</a></p></td>
 <td><p>None</p></td>
 <td><p>wikitext, mediawiki</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.markup.WikitextLexer" title="pygments.lexers.markup.WikitextLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">WikitextLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://wowpedia.fandom.com/wiki/TOC_format">World of Warcraft TOC</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://wowpedia.fandom.com/wiki/TOC_format">World of Warcraft TOC</a></p></td>
 <td><p>*.toc</p></td>
 <td><p>wowtoc</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.wowtoc.WoWTocLexer" title="pygments.lexers.wowtoc.WoWTocLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">WoWTocLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://wren.io">Wren</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://wren.io">Wren</a></p></td>
 <td><p>*.wren</p></td>
 <td><p>wren</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.wren.WrenLexer" title="pygments.lexers.wren.WrenLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">WrenLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-language-reference">X++</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-language-reference">X++</a></p></td>
 <td><p>*.xpp</p></td>
 <td><p>xpp, x++</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.dotnet.XppLexer" title="pygments.lexers.dotnet.XppLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">XppLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="http://x10-lang.org/">X10</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="http://x10-lang.org/">X10</a></p></td>
 <td><p>*.x10</p></td>
 <td><p>x10, xten</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.x10.X10Lexer" title="pygments.lexers.x10.X10Lexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">X10Lexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.w3.org/XML">XML</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.w3.org/XML">XML</a></p></td>
 <td><p>*.xml, *.xsl, *.rss, *.xslt, *.xsd, *.wsdl, *.wsf, *.xbrl, *.pom, *.svg</p></td>
 <td><p>xml</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.html.XmlLexer" title="pygments.lexers.html.XmlLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">XmlLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="http://www.cheetahtemplate.org/">XML+Cheetah</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="http://www.cheetahtemplate.org/">XML+Cheetah</a></p></td>
 <td><p>None</p></td>
 <td><p>xml+cheetah, xml+spitfire</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.CheetahXmlLexer" title="pygments.lexers.templates.CheetahXmlLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">CheetahXmlLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.djangoproject.com/documentation/templates">XML+Django/Jinja</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.djangoproject.com/documentation/templates">XML+Django/Jinja</a></p></td>
 <td><p>*.xml.j2, *.xml.jinja2, *.xml</p></td>
 <td><p>xml+django, xml+jinja</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.XmlDjangoLexer" title="pygments.lexers.templates.XmlDjangoLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">XmlDjangoLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://gizmojo.org/templating">XML+Evoque</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://gizmojo.org/templating">XML+Evoque</a></p></td>
 <td><p>*.xml</p></td>
 <td><p>xml+evoque</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.EvoqueXmlLexer" title="pygments.lexers.templates.EvoqueXmlLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">EvoqueXmlLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.lassosoft.com">XML+Lasso</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.lassosoft.com">XML+Lasso</a></p></td>
 <td><p>*.xml, *.lasso, *.lasso[89], *.incl, *.inc, *.las</p></td>
 <td><p>xml+lasso</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.LassoXmlLexer" title="pygments.lexers.templates.LassoXmlLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">LassoXmlLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="http://www.makotemplates.org/">XML+Mako</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="http://www.makotemplates.org/">XML+Mako</a></p></td>
 <td><p>None</p></td>
 <td><p>xml+mako</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.MakoXmlLexer" title="pygments.lexers.templates.MakoXmlLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MakoXmlLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="http://www.myghty.org/">XML+Myghty</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="http://www.myghty.org/">XML+Myghty</a></p></td>
 <td><p>None</p></td>
 <td><p>xml+myghty</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.MyghtyXmlLexer" title="pygments.lexers.templates.MyghtyXmlLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MyghtyXmlLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://www.php.net">XML+PHP</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://www.php.net">XML+PHP</a></p></td>
 <td><p>*.xml, *.php, *.php[345]</p></td>
 <td><p>xml+php</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.XmlPhpLexer" title="pygments.lexers.templates.XmlPhpLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">XmlPhpLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ruby/erb">XML+Ruby</a></p></td>
-<td><p>*.xml</p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ruby/erb">XML+Ruby</a></p></td>
+<td><p>*.xml.erb, *.xml</p></td>
 <td><p>xml+ruby, xml+erb</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.XmlErbLexer" title="pygments.lexers.templates.XmlErbLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">XmlErbLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://www.smarty.net/">XML+Smarty</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://www.smarty.net/">XML+Smarty</a></p></td>
 <td><p>*.xml, *.tpl</p></td>
 <td><p>xml+smarty</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.XmlSmartyLexer" title="pygments.lexers.templates.XmlSmartyLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">XmlSmartyLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://python.livinglogic.de/UL4.html">XML+UL4</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://python.livinglogic.de/UL4.html">XML+UL4</a></p></td>
 <td><p>*.xmlul4</p></td>
 <td><p>xml+ul4</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.ul4.XMLUL4Lexer" title="pygments.lexers.ul4.XMLUL4Lexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">XMLUL4Lexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://velocity.apache.org/">XML+Velocity</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://velocity.apache.org/">XML+Velocity</a></p></td>
 <td><p>*.xml, *.vm</p></td>
 <td><p>xml+velocity</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.VelocityXmlLexer" title="pygments.lexers.templates.VelocityXmlLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">VelocityXmlLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.x.org/wiki/">Xorg</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.x.org/wiki/">Xorg</a></p></td>
 <td><p>xorg.conf</p></td>
 <td><p>xorg.conf</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.xorg.XorgLexer" title="pygments.lexers.xorg.XorgLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">XorgLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://www.w3.org/XML/Query/">XQuery</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://www.w3.org/XML/Query/">XQuery</a></p></td>
 <td><p>*.xqy, *.xquery, *.xq, *.xql, *.xqm</p></td>
 <td><p>xquery, xqy, xq, xql, xqm</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.webmisc.XQueryLexer" title="pygments.lexers.webmisc.XQueryLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">XQueryLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.w3.org/TR/xslt-30">XSLT</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.w3.org/TR/xslt-30">XSLT</a></p></td>
 <td><p>*.xsl, *.xslt, *.xpl</p></td>
 <td><p>xslt</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.html.XsltLexer" title="pygments.lexers.html.XsltLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">XsltLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://www.eclipse.org/xtend/">Xtend</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://www.eclipse.org/xtend/">Xtend</a></p></td>
 <td><p>*.xtend</p></td>
 <td><p>xtend</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.jvm.XtendLexer" title="pygments.lexers.jvm.XtendLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">XtendLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="http://extempore.moso.com.au">xtlang</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="http://extempore.moso.com.au">xtlang</a></p></td>
 <td><p>*.xtm</p></td>
 <td><p>extempore</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.lisp.XtlangLexer" title="pygments.lexers.lisp.XtlangLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">XtlangLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://firefox-source-docs.mozilla.org/build/buildsystem/preprocessor.html">XUL+mozpreproc</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://firefox-source-docs.mozilla.org/build/buildsystem/preprocessor.html">XUL+mozpreproc</a></p></td>
 <td><p>*.xul.in</p></td>
 <td><p>xul+mozpreproc</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.markup.MozPreprocXulLexer" title="pygments.lexers.markup.MozPreprocXulLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MozPreprocXulLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="http://yaml.org/">YAML</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="http://yaml.org/">YAML</a></p></td>
 <td><p>*.yaml, *.yml</p></td>
 <td><p>yaml, yml</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.data.YamlLexer" title="pygments.lexers.data.YamlLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">YamlLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://jinja.palletsprojects.com">YAML+Jinja</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://jinja.palletsprojects.com">YAML+Jinja</a></p></td>
 <td><p>*.sls, *.yaml.j2, *.yml.j2, *.yaml.jinja2, *.yml.jinja2</p></td>
 <td><p>yaml+jinja, salt, sls</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.templates.YamlJinjaLexer" title="pygments.lexers.templates.YamlJinjaLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">YamlJinjaLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://tools.ietf.org/html/rfc7950/">YANG</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://tools.ietf.org/html/rfc7950/">YANG</a></p></td>
 <td><p>*.yang</p></td>
 <td><p>yang</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.yang.YangLexer" title="pygments.lexers.yang.YangLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">YangLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://virustotal.github.io/yara/">YARA</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://virustotal.github.io/yara/">YARA</a></p></td>
 <td><p>*.yar</p></td>
 <td><p>yara, yar</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.yara.YaraLexer" title="pygments.lexers.yara.YaraLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">YaraLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.zeek.org/">Zeek</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://www.zeek.org/">Zeek</a></p></td>
 <td><p>*.zeek, *.bro</p></td>
 <td><p>zeek, bro</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.dsls.ZeekLexer" title="pygments.lexers.dsls.ZeekLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ZeekLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="http://zephir-lang.com/">Zephir</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="http://zephir-lang.com/">Zephir</a></p></td>
 <td><p>*.zep</p></td>
 <td><p>zephir</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.php.ZephirLexer" title="pygments.lexers.php.ZephirLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ZephirLexer</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="http://ziglang.org">Zig</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="http://ziglang.org">Zig</a></p></td>
 <td><p>*.zig</p></td>
 <td><p>zig</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.zig.ZigLexer" title="pygments.lexers.zig.ZigLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ZigLexer</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://datatracker.ietf.org/doc/html/rfc1035">Zone</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="https://datatracker.ietf.org/doc/html/rfc1035">Zone</a></p></td>
 <td><p>*.zone</p></td>
 <td><p>zone</p></td>
 <td><p><a class="reference internal" href="../docs/lexers/#pygments.lexers.dns.DnsZoneLexer" title="pygments.lexers.dns.DnsZoneLexer"><code class="xref py py-class docutils literal notranslate"><span class="pre">DnsZoneLexer</span></code></a></p></td>
