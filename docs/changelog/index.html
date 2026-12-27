@@ -511,6 +511,8 @@ variable, with the blanks around it as whitespace</p></li>
 description of a feature (<a class="reference external" href="https://github.com/pygments/pygments/issues/704">#704</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3367">#3367</a>)</p></li>
 <li><p>Gherkin: End a table whose rows have no blank before the closing <code class="docutils literal notranslate"><span class="pre">|</span></code>,
 such as <code class="docutils literal notranslate"><span class="pre">|a|b|</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/565">#565</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3371">#3371</a>)</p></li>
+<li><p>Gherkin: Highlight the steps after a scenario without steps and after the
+first scenario of a rule (<a class="reference external" href="https://github.com/pygments/pygments/issues/3826">#3826</a>)</p></li>
 <li><p>GLSL, HLSL: Recognize an exponent without a decimal point, such as
 <code class="docutils literal notranslate"><span class="pre">1e3</span></code>, and the suffixes of numbers, such as <code class="docutils literal notranslate"><span class="pre">10u</span></code>, <code class="docutils literal notranslate"><span class="pre">1.5f</span></code> and
 <code class="docutils literal notranslate"><span class="pre">2.0lf</span></code>, as part of the number; in HLSL, also numbers such as <code class="docutils literal notranslate"><span class="pre">.5</span></code>
@@ -565,6 +567,7 @@ multi-line list, as a string (<a class="reference external" href="https://github
 operator (<a class="reference external" href="https://github.com/pygments/pygments/issues/1149">#1149</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3412">#3412</a>)</p></li>
 <li><p>Java: Recognize floats with more than one digit before the exponent or
 the suffix, such as <code class="docutils literal notranslate"><span class="pre">12e3</span></code> and <code class="docutils literal notranslate"><span class="pre">1_000F</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3450">#3450</a>)</p></li>
+<li><p>Java: Recognize the <code class="docutils literal notranslate"><span class="pre">L</span></code> suffix of the literal <code class="docutils literal notranslate"><span class="pre">0L</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3829">#3829</a>)</p></li>
 <li><p>Java: Lex octal escapes such as <code class="docutils literal notranslate"><span class="pre">'\123'</span></code> in character literals, and
 Unicode escapes with more than one <code class="docutils literal notranslate"><span class="pre">u</span></code> (<code class="docutils literal notranslate"><span class="pre">'\uuuu0041'</span></code>) (<a class="reference external" href="https://github.com/pygments/pygments/issues/3713">#3713</a>)</p></li>
 <li><p>Java: Lex <code class="docutils literal notranslate"><span class="pre">module</span></code> as a name unless it starts an actual module
@@ -608,6 +611,8 @@ a backslash before a quote in a raw string as an escape</p></li>
 of a function, such as <code class="docutils literal notranslate"><span class="pre">fun</span> <span class="pre">&lt;T</span> <span class="pre">:</span> <span class="pre">Comparable&lt;T&gt;&gt;</span> <span class="pre">maximum()</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/1155">#1155</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3522">#3522</a>)</p></li>
 <li><p>Kotlin: Recognize <code class="docutils literal notranslate"><span class="pre">!!</span></code> and <code class="docutils literal notranslate"><span class="pre">in</span></code> in <code class="docutils literal notranslate"><span class="pre">a!!in</span> <span class="pre">b</span></code> as an operator and a
 keyword (<a class="reference external" href="https://github.com/pygments/pygments/issues/3808">#3808</a>)</p></li>
+<li><p>Kotlin: Recognize any character in a name in backticks, such as
+<code class="docutils literal notranslate"><span class="pre">4xx</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">retried</span></code> and <code class="docutils literal notranslate"><span class="pre">Builder$</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3822">#3822</a>)</p></li>
 <li><p>Kuin: Don’t accept a colon before the exponent of a float literal
 (<code class="docutils literal notranslate"><span class="pre">1.5:e+3</span></code>)</p></li>
 <li><p>Kusto: Lex <code class="docutils literal notranslate"><span class="pre">$left</span></code> and <code class="docutils literal notranslate"><span class="pre">$right</span></code>, <code class="docutils literal notranslate"><span class="pre">in~</span></code> and <code class="docutils literal notranslate"><span class="pre">!in~</span></code> and more string
@@ -739,6 +744,8 @@ of a line (<a class="reference external" href="https://github.com/pygments/pygme
 variables, such as <code class="docutils literal notranslate"><span class="pre">$using:name</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3572">#3572</a>)</p></li>
 <li><p>PowerShell: Highlight numbers, with type suffixes and multipliers, such as
 <code class="docutils literal notranslate"><span class="pre">1.5</span></code>, <code class="docutils literal notranslate"><span class="pre">0xFF</span></code>, <code class="docutils literal notranslate"><span class="pre">0b101</span></code>, <code class="docutils literal notranslate"><span class="pre">100l</span></code> and <code class="docutils literal notranslate"><span class="pre">10MB</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3760">#3760</a>)</p></li>
+<li><p>Procfile: Recognize comments, <code class="docutils literal notranslate"><span class="pre">${...}</span></code> and any character in a command,
+and digits, <code class="docutils literal notranslate"><span class="pre">_</span></code> and <code class="docutils literal notranslate"><span class="pre">-</span></code> in the name of a process (<a class="reference external" href="https://github.com/pygments/pygments/issues/3824">#3824</a>)</p></li>
 <li><p>Prolog: Lex the dot after an integer as the end of the clause and not as
 part of the number, and lex escaped quotes in quoted atoms, escapes in
 character codes such as <code class="docutils literal notranslate"><span class="pre">0'\n</span></code>, backquoted strings and digit groups;
@@ -826,6 +833,10 @@ such as <code class="docutils literal notranslate"><span class="pre">3.3.0</span
 <li><p>Rust: Recognize raw identifiers such as <code class="docutils literal notranslate"><span class="pre">r#type</span></code>, also as the name of a
 function, type or module (<a class="reference external" href="https://github.com/pygments/pygments/issues/3803">#3803</a>)</p></li>
 <li><p>Rust: Support non-ASCII identifiers, lifetimes and labels (<a class="reference external" href="https://github.com/pygments/pygments/issues/3278">#3278</a>)</p></li>
+<li><p>Rust: Recognize underscores in Unicode escapes, such as <code class="docutils literal notranslate"><span class="pre">'\u{1F_600}'</span></code>
+(<a class="reference external" href="https://github.com/pygments/pygments/issues/3827">#3827</a>)</p></li>
+<li><p>Rust: Recognize Unicode escapes in strings, characters and C strings, and
+not in byte strings and byte characters (<a class="reference external" href="https://github.com/pygments/pygments/issues/3827">#3827</a>)</p></li>
 <li><p>SAS: Highlight <code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">run</span></code>, <code class="docutils literal notranslate"><span class="pre">quit</span></code> and <code class="docutils literal notranslate"><span class="pre">proc</span></code> at the start of the
 text and right after a <code class="docutils literal notranslate"><span class="pre">;</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2680">#2680</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3439">#3439</a>)</p></li>
 <li><p>Sass: Lex a variable declaration whose name contains a hyphen, such as
@@ -901,6 +912,8 @@ names, and <code class="docutils literal notranslate"><span class="pre">-</span>
 <li><p>TOML: Keep up to two quotes before the closing delimiter of a multiline
 string inside the string, so that a following comment or key is no longer
 swallowed (<a class="reference external" href="https://github.com/pygments/pygments/issues/3633">#3633</a>)</p></li>
+<li><p>TOML: Lex the whitespace and the newlines after a line-ending backslash
+in a multiline string as whitespace (<a class="reference external" href="https://github.com/pygments/pygments/issues/3817">#3817</a>)</p></li>
 <li><p>T-SQL: Lex <code class="docutils literal notranslate"><span class="pre">LEFT</span></code> and <code class="docutils literal notranslate"><span class="pre">RIGHT</span></code> before <code class="docutils literal notranslate"><span class="pre">JOIN</span></code> or <code class="docutils literal notranslate"><span class="pre">OUTER</span> <span class="pre">JOIN</span></code>,
 possibly with a join hint such as <code class="docutils literal notranslate"><span class="pre">MERGE</span></code>, as keywords (<a class="reference external" href="https://github.com/pygments/pygments/issues/1540">#1540</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3444">#3444</a>)</p></li>
 <li><p>T-SQL: Support the <code class="docutils literal notranslate"><span class="pre">N</span></code> of a Unicode string such as <code class="docutils literal notranslate"><span class="pre">N'text'</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3403">#3403</a>)</p></li>
@@ -911,8 +924,14 @@ possibly with a join hint such as <code class="docutils literal notranslate"><sp
 <li><p>Typst: Lex chained inline code such as <code class="docutils literal notranslate"><span class="pre">#datetime.today().display(&quot;foo&quot;)</span></code>,
 end inline code at a <code class="docutils literal notranslate"><span class="pre">;</span></code>, and lex <code class="docutils literal notranslate"><span class="pre">==</span></code> and <code class="docutils literal notranslate"><span class="pre">=&gt;</span></code> as single operators
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/2874">#2874</a>)</p></li>
-<li><p>Uxntal: Support a named comment such as <code class="docutils literal notranslate"><span class="pre">(doc</span> <span class="pre">...</span> <span class="pre">)</span></code>, and any other
-comment that starts with a token that begins with <code class="docutils literal notranslate"><span class="pre">(</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2901">#2901</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3385">#3385</a>)</p></li>
+<li><p>Typst: Recognize escaped characters in markup, such as <code class="docutils literal notranslate"><span class="pre">\$</span></code> and
+<code class="docutils literal notranslate"><span class="pre">\u{1F600}</span></code>, and the division operator <code class="docutils literal notranslate"><span class="pre">/</span></code> in code (<a class="reference external" href="https://github.com/pygments/pygments/issues/3823">#3823</a>)</p></li>
+</ul>
+<dl class="simple">
+<dt><a href="#id397"><span class="problematic" id="id398">*</span></a>Uxntal: Support a named comment such as <code class="docutils literal notranslate"><span class="pre">(doc</span> <span class="pre">...</span> <span class="pre">)</span></code>, and any other</dt><dd><p>comment that starts with a token that begins with <code class="docutils literal notranslate"><span class="pre">(</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2901">#2901</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3385">#3385</a>)</p>
+</dd>
+</dl>
+<ul class="simple">
 <li><p>Vala: Recognize identifiers with an <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> prefix, such as <code class="docutils literal notranslate"><span class="pre">&#64;class</span></code>
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/2859">#2859</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/2862">#2862</a>)</p></li>
 <li><p>Vala: Recognize regular expression literals, such as <code class="docutils literal notranslate"><span class="pre">/^a&#64;b$/i</span></code>
@@ -936,13 +955,18 @@ conditional analysis, as a preprocessor comment (<a class="reference external" h
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3574">#3574</a>)</p></li>
 <li><p>VHDL: Recognize decimal literals with a fraction or an exponent and digit
 separators, such as <code class="docutils literal notranslate"><span class="pre">3.14159</span></code>, <code class="docutils literal notranslate"><span class="pre">1.0E-3</span></code> and <code class="docutils literal notranslate"><span class="pre">10_000e+3</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3533">#3533</a>)</p></li>
+<li><p>VHDL: Recognize based literals with a fraction or an exponent, such as
+<code class="docutils literal notranslate"><span class="pre">16#F.FF#E+2</span></code> and <code class="docutils literal notranslate"><span class="pre">2#1_0#E+3</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3828">#3828</a>)</p></li>
 <li><p>VimL: Add the aliases <code class="docutils literal notranslate"><span class="pre">vimscript</span></code> and <code class="docutils literal notranslate"><span class="pre">viml</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3193">#3193</a>)</p></li>
+<li><p>Vyper: Recognize the operators <code class="docutils literal notranslate"><span class="pre">^</span></code> and <code class="docutils literal notranslate"><span class="pre">~</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3821">#3821</a>)</p></li>
 <li><p>Wikitext: Lex the content of a <code class="docutils literal notranslate"><span class="pre">&lt;graph&gt;</span></code> tag as plain text, as for the
 other such tags (<a class="reference external" href="https://github.com/pygments/pygments/issues/3292">#3292</a>)</p></li>
 <li><p>X10: Highlight <code class="docutils literal notranslate"><span class="pre">void</span></code> as a type</p></li>
 <li><p>YAML: Highlight block plain scalars as strings (<a class="reference external" href="https://github.com/pygments/pygments/issues/2149">#2149</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3443">#3443</a>)</p></li>
 <li><p>YAML: Lex an anchor or alias name that contains punctuation, such as
 <code class="docutils literal notranslate"><span class="pre">&amp;foo.bar</span></code> or <code class="docutils literal notranslate"><span class="pre">*foo/bar</span></code>, as one name (<a class="reference external" href="https://github.com/pygments/pygments/issues/3465">#3465</a>)</p></li>
+<li><p>YAML: Recognize a key that has brackets, commas, quotes, <code class="docutils literal notranslate"><span class="pre">?</span></code> or <code class="docutils literal notranslate"><span class="pre">#</span></code>
+after its first character, such as <code class="docutils literal notranslate"><span class="pre">/pets/{petId}:</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3816">#3816</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3825">#3825</a>)</p></li>
 <li><p>YARA: Support escaped quotes in strings, such as <code class="docutils literal notranslate"><span class="pre">&quot;a</span> <span class="pre">\&quot;b\&quot;&quot;</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2877">#2877</a>)</p></li>
 </ul>
 </li>
