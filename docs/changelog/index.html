@@ -212,6 +212,7 @@ of plain <cite>Name</cite> are welcome.</p>
 <li><p>Asciidoc (<a class="reference external" href="https://github.com/pygments/pygments/issues/3421">#3421</a>)</p></li>
 <li><p>Bicep (<a class="reference external" href="https://github.com/pygments/pygments/issues/2884">#2884</a>)</p></li>
 <li><p>CSV (<a class="reference external" href="https://github.com/pygments/pygments/issues/1952">#1952</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3338">#3338</a>)</p></li>
+<li><p>D2, the diagram scripting language (<a class="reference external" href="https://github.com/pygments/pygments/issues/3580">#3580</a>)</p></li>
 <li><p>ES|QL, the Elasticsearch query language (<a class="reference external" href="https://github.com/pygments/pygments/issues/2876">#2876</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/2968">#2968</a>)</p></li>
 <li><p>FASTA (<a class="reference external" href="https://github.com/pygments/pygments/issues/3019">#3019</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3420">#3420</a>)</p></li>
 <li><p>Flex scanner definitions (<a class="reference external" href="https://github.com/pygments/pygments/issues/3524">#3524</a>)</p></li>
@@ -359,6 +360,10 @@ and <code class="docutils literal notranslate"><span class="pre">|\{x\}|</span><
 <li><p>Ada: Recognize the exponents of numbers, such as <code class="docutils literal notranslate"><span class="pre">1E6</span></code> and
 <code class="docutils literal notranslate"><span class="pre">2`#1010</span> <span class="pre">&lt;https://github.com/pygments/pygments/issues/1010&gt;`_#E3</span></code>, the characters <code class="docutils literal notranslate"><span class="pre">'a'</span></code> as character literals, and lex the
 ranges as in <code class="docutils literal notranslate"><span class="pre">1..10</span></code> as two integers (<a class="reference external" href="https://github.com/pygments/pygments/issues/3770">#3770</a>)</p></li>
+<li><p>Ada: Recognize Ada 2022 (<code class="docutils literal notranslate"><span class="pre">parallel</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>, <code class="docutils literal notranslate"><span class="pre">Big_Integer</span></code> and the other
+new types), the aliases <code class="docutils literal notranslate"><span class="pre">ada2012</span></code> and <code class="docutils literal notranslate"><span class="pre">ada2022</span></code>, the marks of aspects
+such as <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">Pre</span> <span class="pre">=&gt;</span> <span class="pre">X</span></code>, and the unit names of context clauses as
+namespaces (<a class="reference external" href="https://github.com/pygments/pygments/issues/3811">#3811</a>)</p></li>
 <li><p>AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
 WebAssembly, Zeek: Fix number literal lexing</p></li>
 <li><p>Angular2, Django/Jinja, Handlebars, Smarty, Twig: Lex complete numeric
@@ -393,6 +398,8 @@ token, and a here-document without delimiter goes to the end of text
 <li><p>Bash Session: Recognize BusyBox path prompts (<code class="docutils literal notranslate"><span class="pre">/var/log</span> <span class="pre">#</span> <span class="pre">ls</span></code>) and
 prompts that follow a <code class="docutils literal notranslate"><span class="pre">[...]</span></code> prefix without a space (<a class="reference external" href="https://github.com/pygments/pygments/issues/3194">#3194</a>)</p></li>
 <li><p>BibTeX: Add a <code class="docutils literal notranslate"><span class="pre">startinline</span></code> option for field-only snippets (<a class="reference external" href="https://github.com/pygments/pygments/issues/1805">#1805</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3530">#3530</a>)</p></li>
+<li><p>BitBake: Recognize a <code class="docutils literal notranslate"><span class="pre">$</span></code> in a string that does not start an expansion,
+and nested expansions such as <code class="docutils literal notranslate"><span class="pre">${A:${B}}</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3284">#3284</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3812">#3812</a>)</p></li>
 <li><p>Boa, HSAIL, Minecraft schema, Sieve, Slash, X++: Support block comments
 that span several lines</p></li>
 <li><p>C, C++: A comment in a function parameter list, such as <code class="docutils literal notranslate"><span class="pre">//</span> <span class="pre">)</span></code>, no longer
@@ -483,6 +490,8 @@ punctuation (<a class="reference external" href="https://github.com/pygments/pyg
 <code class="docutils literal notranslate"><span class="pre">export</span></code> directives (<a class="reference external" href="https://github.com/pygments/pygments/issues/3739">#3739</a>)</p></li>
 <li><p>Debian Sourcelist: Lex the URI after an options block such as
 <code class="docutils literal notranslate"><span class="pre">[trusted=yes]</span></code> like other URIs (<a class="reference external" href="https://github.com/pygments/pygments/issues/2695">#2695</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3431">#3431</a>)</p></li>
+<li><p>Debian Sources: Recognize comments, and the fields after a <code class="docutils literal notranslate"><span class="pre">Signed-By</span></code>
+with its value on the same line (<a class="reference external" href="https://github.com/pygments/pygments/issues/3842">#3842</a>)</p></li>
 <li><p>Delphi: Fix a <code class="docutils literal notranslate"><span class="pre">EndOfText</span></code> error when the text ends after the name of a
 function (<a class="reference external" href="https://github.com/pygments/pygments/issues/3794">#3794</a>)</p></li>
 <li><p>Delphi: Highlight compiler directives such as <code class="docutils literal notranslate"><span class="pre">{$IFDEF</span> <span class="pre">DEBUG}</span></code> and
@@ -578,6 +587,9 @@ only the first one (<a class="reference external" href="https://github.com/pygme
 <li><p>Haskell: Recognize character literals with longer escapes, such as
 <code class="docutils literal notranslate"><span class="pre">'\DEL'</span></code>, <code class="docutils literal notranslate"><span class="pre">'\^A'</span></code> and <code class="docutils literal notranslate"><span class="pre">'\x1F'</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3742">#3742</a>)</p></li>
 <li><p>Haskell: Support the <code class="docutils literal notranslate"><span class="pre">\^\</span></code> escape in strings (<a class="reference external" href="https://github.com/pygments/pygments/issues/3763">#3763</a>)</p></li>
+<li><p>Haskell: Recognize a variable that is alone in a text, or starts an
+arithmetic expression such as <code class="docutils literal notranslate"><span class="pre">n*2</span></code>, as a name and not as a function
+(<a class="reference external" href="https://github.com/pygments/pygments/issues/1164">#1164</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3818">#3818</a>)</p></li>
 <li><p>HLSL: Guess the lexer for a compute shader, which has a
 <code class="docutils literal notranslate"><span class="pre">[numthreads(...)]</span></code> entry point with system-value semantics (<a class="reference external" href="https://github.com/pygments/pygments/issues/2881">#2881</a>,
 <a class="reference external" href="https://github.com/pygments/pygments/issues/3532">#3532</a>)</p></li>
@@ -638,6 +650,9 @@ a lone <code class="docutils literal notranslate"><span class="pre">$</span></co
 a backslash before a quote in a raw string as an escape</p></li>
 <li><p>Kotlin: Highlight the names of named arguments as variables (<a class="reference external" href="https://github.com/pygments/pygments/issues/2833">#2833</a>,
 <a class="reference external" href="https://github.com/pygments/pygments/issues/3393">#3393</a>)</p></li>
+<li><p>Kotlin: Recognize nullable, qualified and function types and star
+projections in the type parameters of a function, such as
+<code class="docutils literal notranslate"><span class="pre">&lt;T</span> <span class="pre">:</span> <span class="pre">Closeable?&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;F</span> <span class="pre">:</span> <span class="pre">(Int)</span> <span class="pre">-&gt;</span> <span class="pre">Unit&gt;</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3845">#3845</a>)</p></li>
 <li><p>Kotlin: Support a character literal with a Unicode escape, such as
 <code class="docutils literal notranslate"><span class="pre">'\u0041'</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3452">#3452</a>)</p></li>
 <li><p>Kotlin: Support nested type arguments in the bounds of the type parameters
@@ -673,6 +688,9 @@ in Bird style as Haskell (<a class="reference external" href="https://github.com
 <li><p>Lua: Recognize a long string right after <code class="docutils literal notranslate"><span class="pre">(</span></code>, <code class="docutils literal notranslate"><span class="pre">{</span></code> or <code class="docutils literal notranslate"><span class="pre">,</span></code>, such as
 <code class="docutils literal notranslate"><span class="pre">f([[text]])</span></code>, and a comparison such as <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">&lt;</span> <span class="pre">0</span> <span class="pre">and</span> <span class="pre">b</span> <span class="pre">&gt;</span> <span class="pre">-10</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3830">#3830</a>,
 <a class="reference external" href="https://github.com/pygments/pygments/issues/3831">#3831</a>)</p></li>
+<li><p>Luau: Recognize long strings, escapes such as <code class="docutils literal notranslate"><span class="pre">\x41</span></code> and <code class="docutils literal notranslate"><span class="pre">\u{48}</span></code>, the
+length operator <code class="docutils literal notranslate"><span class="pre">#</span></code>, optional, pack and variadic types such as <code class="docutils literal notranslate"><span class="pre">T?</span></code>,
+<code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">function</span></code> and attributes such as <code class="docutils literal notranslate"><span class="pre">&#64;native</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3832">#3832</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3833">#3833</a>)</p></li>
 <li><p>Macaulay2: Update the functions, data types and other symbols to Macaulay2
 1.26.11 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3503">#3503</a>)</p></li>
 <li><p>Magik: Lex a <code class="docutils literal notranslate"><span class="pre">/</span></code> after an operand as a division and not as the start
@@ -951,6 +969,8 @@ level (<a class="reference external" href="https://github.com/pygments/pygments/
 <li><p>Terraform: Recognize bare words, such as <code class="docutils literal notranslate"><span class="pre">aws</span></code> in <code class="docutils literal notranslate"><span class="pre">provider</span> <span class="pre">=</span> <span class="pre">aws</span></code>, as
 names, and <code class="docutils literal notranslate"><span class="pre">-</span></code> as an operator (<a class="reference external" href="https://github.com/pygments/pygments/issues/3568">#3568</a>)</p></li>
 <li><p>Terraform: Recognize the <code class="docutils literal notranslate"><span class="pre">dynamic</span></code> and <code class="docutils literal notranslate"><span class="pre">check</span></code> blocks (<a class="reference external" href="https://github.com/pygments/pygments/issues/3331">#3331</a>)</p></li>
+<li><p>Terraform: Recognize the arithmetic, comparison and logical operators
+(<a class="reference external" href="https://github.com/pygments/pygments/issues/3810">#3810</a>)</p></li>
 <li><p>ThingsDB: Support ThingsDB 1.14.2: the constants <code class="docutils literal notranslate"><span class="pre">WPO</span></code>, <code class="docutils literal notranslate"><span class="pre">HID</span></code> and
 <code class="docutils literal notranslate"><span class="pre">IDX</span></code> and new functions such as <code class="docutils literal notranslate"><span class="pre">uuid()</span></code> and <code class="docutils literal notranslate"><span class="pre">render()</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3554">#3554</a>)</p></li>
 <li><p>TNT: Keep the rule of the last line of a text, such as <code class="docutils literal notranslate"><span class="pre">premise</span></code> in
