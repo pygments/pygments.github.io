@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Pygments changelog &#8212; Pygments</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=c95b3b57" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=43682d59" />
     <link rel="stylesheet" type="text/css" href="../../_static/pygments14.css?v=410ebd58" />
     <script src="../../_static/documentation_options.js?v=10c9a794"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -179,6 +179,15 @@ for example to use HTML in the <code class="docutils literal notranslate"><span 
 <a class="reference external" href="https://github.com/pygments/pygments/issues/3236">#3236</a>, reported by ksanjeev284, eGkritsis, kpatsakis, geostergiop, warsang,
 ZainabMehmut and WesR).</p>
 </li>
+<li><p><strong>CSS style change:</strong>
+With a <code class="docutils literal notranslate"><span class="pre">classprefix</span></code> set in the HtmlFormatter, the classes <code class="docutils literal notranslate"><span class="pre">linenos</span></code>,
+<code class="docutils literal notranslate"><span class="pre">normal</span></code> and <code class="docutils literal notranslate"><span class="pre">special</span></code> of line numbers and the class <code class="docutils literal notranslate"><span class="pre">hll</span></code> of
+highlighted lines now get the prefix too, and with a <code class="docutils literal notranslate"><span class="pre">cssclass</span></code> or an
+argument, <code class="docutils literal notranslate"><span class="pre">get_style_defs()</span></code> scopes the rules for <code class="docutils literal notranslate"><span class="pre">pre</span></code> and for the
+line numbers like all the others.</p>
+<p>A style sheet written by hand for these elements needs the prefix and the
+scope (<a class="reference external" href="https://github.com/pygments/pygments/issues/2735">#2735</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3820">#3820</a>).</p>
+</li>
 <li><p><strong>Significant optimization:</strong>
 Almost all lexers now lex significantly faster, up to 5 times.  At each
 position, they now try only the rules that can match the character there,
@@ -281,6 +290,11 @@ column in table layout, like the source column, so that HTML parsers do
 not collapse a leading blank line (<a class="reference external" href="https://github.com/pygments/pygments/issues/1168">#1168</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3719">#3719</a>)</p></li>
 <li><p>HTML: Fix emitting background color CSS with a <code class="docutils literal notranslate"><span class="pre">cssclass</span></code> option given
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/2735">#2735</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3480">#3480</a>)</p></li>
+<li><p>HTML: Scope the style of <code class="docutils literal notranslate"><span class="pre">pre</span></code> and of the line numbers to the selector
+given to <code class="docutils literal notranslate"><span class="pre">get_style_defs()</span></code>, or to the <code class="docutils literal notranslate"><span class="pre">cssclass</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2735">#2735</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3820">#3820</a>)</p></li>
+<li><p>HTML: Prepend the <code class="docutils literal notranslate"><span class="pre">classprefix</span></code> to the classes of the line numbers
+(<code class="docutils literal notranslate"><span class="pre">linenos</span></code>, <code class="docutils literal notranslate"><span class="pre">normal</span></code> and <code class="docutils literal notranslate"><span class="pre">special</span></code>) and of the highlighted lines
+(<code class="docutils literal notranslate"><span class="pre">hll</span></code>) (<a class="reference external" href="https://github.com/pygments/pygments/issues/2735">#2735</a>)</p></li>
 <li><p>HTML: Write <code class="docutils literal notranslate"><span class="pre">font-weight:</span> <span class="pre">normal</span></code> and <code class="docutils literal notranslate"><span class="pre">font-style:</span> <span class="pre">normal</span></code> for a token
 that a style gives <code class="docutils literal notranslate"><span class="pre">nobold</span></code> or <code class="docutils literal notranslate"><span class="pre">noitalic</span></code>, so that it is not bold or
 italic inside an element that is (<a class="reference external" href="https://github.com/pygments/pygments/issues/968">#968</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3507">#3507</a>)</p></li>
@@ -435,6 +449,7 @@ and allow <code class="docutils literal notranslate"><span class="pre">&lt;</spa
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3294">#3294</a>)</p></li>
 <li><p>CSS: Lex nested rules, and nested at-rules such as <code class="docutils literal notranslate"><span class="pre">&#64;media</span></code> inside a
 rule; the block of an at-rule can hold declarations as well (<a class="reference external" href="https://github.com/pygments/pygments/issues/3294">#3294</a>)</p></li>
+<li><p>CSS: Recognize nested at-rules that start in the first column (<a class="reference external" href="https://github.com/pygments/pygments/issues/3843">#3843</a>)</p></li>
 <li><p>CSS: Lex numbers and units in at-rule conditions such as
 <code class="docutils literal notranslate"><span class="pre">&#64;media</span> <span class="pre">(min-width:40rem)</span></code>, the declarations inside <code class="docutils literal notranslate"><span class="pre">&#64;font-face</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&#64;property</span></code> and similar at-rules, and the percentages in <code class="docutils literal notranslate"><span class="pre">&#64;keyframes</span></code></p></li>
@@ -620,6 +635,8 @@ of a function, such as <code class="docutils literal notranslate"><span class="p
 keyword (<a class="reference external" href="https://github.com/pygments/pygments/issues/3808">#3808</a>)</p></li>
 <li><p>Kotlin: Recognize any character in a name in backticks, such as
 <code class="docutils literal notranslate"><span class="pre">4xx</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">retried</span></code> and <code class="docutils literal notranslate"><span class="pre">Builder$</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3822">#3822</a>)</p></li>
+<li><p>Kotlin: Recognize class literals such as <code class="docutils literal notranslate"><span class="pre">Foo::class</span></code> and the supertype
+of a companion object, as in <code class="docutils literal notranslate"><span class="pre">companion</span> <span class="pre">object</span> <span class="pre">:</span> <span class="pre">Base</span> <span class="pre">{</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3834">#3834</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3835">#3835</a>)</p></li>
 <li><p>Kuin: Don’t accept a colon before the exponent of a float literal
 (<code class="docutils literal notranslate"><span class="pre">1.5:e+3</span></code>)</p></li>
 <li><p>Kusto: Lex <code class="docutils literal notranslate"><span class="pre">$left</span></code> and <code class="docutils literal notranslate"><span class="pre">$right</span></code>, <code class="docutils literal notranslate"><span class="pre">in~</span></code> and <code class="docutils literal notranslate"><span class="pre">!in~</span></code> and more string
@@ -642,6 +659,9 @@ inside angle brackets that start with a number (<a class="reference external" hr
 in Bird style as Haskell (<a class="reference external" href="https://github.com/pygments/pygments/issues/614">#614</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3528">#3528</a>)</p></li>
 <li><p>LLVM: Add the byte type <code class="docutils literal notranslate"><span class="pre">bN</span></code> and the <code class="docutils literal notranslate"><span class="pre">bitinsert</span></code>, <code class="docutils literal notranslate"><span class="pre">bitextract</span></code> and
 <code class="docutils literal notranslate"><span class="pre">ptrtoaddr</span></code> instructions (<a class="reference external" href="https://github.com/pygments/pygments/issues/3458">#3458</a>)</p></li>
+<li><p>Lua: Recognize a long string right after <code class="docutils literal notranslate"><span class="pre">(</span></code>, <code class="docutils literal notranslate"><span class="pre">{</span></code> or <code class="docutils literal notranslate"><span class="pre">,</span></code>, such as
+<code class="docutils literal notranslate"><span class="pre">f([[text]])</span></code>, and a comparison such as <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">&lt;</span> <span class="pre">0</span> <span class="pre">and</span> <span class="pre">b</span> <span class="pre">&gt;</span> <span class="pre">-10</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3830">#3830</a>,
+<a class="reference external" href="https://github.com/pygments/pygments/issues/3831">#3831</a>)</p></li>
 <li><p>Macaulay2: Update the functions, data types and other symbols to Macaulay2
 1.26.11 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3503">#3503</a>)</p></li>
 <li><p>Magik: Lex a <code class="docutils literal notranslate"><span class="pre">/</span></code> after an operand as a division and not as the start
@@ -903,6 +923,8 @@ nested comment (<a class="reference external" href="https://github.com/pygments/
 <code class="docutils literal notranslate"><span class="pre">\u{...}</span></code>, and lex the integers of the ranges <code class="docutils literal notranslate"><span class="pre">0...5</span></code> and <code class="docutils literal notranslate"><span class="pre">0..&lt;n</span></code> as
 integers (<a class="reference external" href="https://github.com/pygments/pygments/issues/3773">#3773</a>)</p></li>
 <li><p>SystemVerilog: Fix lexing of DPI imports such as <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">&quot;DPI-C&quot;</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2765">#2765</a>)</p></li>
+<li><p>SystemVerilog: Recognize time literals such as <code class="docutils literal notranslate"><span class="pre">1ns</span></code>, <code class="docutils literal notranslate"><span class="pre">2.5us</span></code> and
+<code class="docutils literal notranslate"><span class="pre">1fs</span></code> as one number (<a class="reference external" href="https://github.com/pygments/pygments/issues/3841">#3841</a>)</p></li>
 <li><p>TAP: Highlight nested subtests, which are indented by four spaces per
 level (<a class="reference external" href="https://github.com/pygments/pygments/issues/1085">#1085</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3492">#3492</a>)</p></li>
 <li><p>Tcl: Allow any character except <code class="docutils literal notranslate"><span class="pre">}</span></code> in <code class="docutils literal notranslate"><span class="pre">${name}</span></code> variables (<a class="reference external" href="https://github.com/pygments/pygments/issues/965">#965</a>,

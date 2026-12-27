@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Available formatters &#8212; Pygments</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=c95b3b57" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=43682d59" />
     <link rel="stylesheet" type="text/css" href="../../_static/pygments14.css?v=410ebd58" />
     <script src="../../_static/documentation_options.js?v=10c9a794"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -349,8 +349,13 @@ for larger pieces of code since it increases output size by quite a bit
 <dt><cite>classprefix</cite></dt><dd><p>Since the token types use relatively short class names, they may clash
 with some of your own class names. In this case you can use the
 <cite>classprefix</cite> option to give a string to prepend to all Pygments-generated
-CSS class names for token types.
+CSS class names for token types, for the line numbers (<code class="docutils literal notranslate"><span class="pre">linenos</span></code>,
+<code class="docutils literal notranslate"><span class="pre">normal</span></code> and <code class="docutils literal notranslate"><span class="pre">special</span></code>) and for the highlighted lines (<code class="docutils literal notranslate"><span class="pre">hll</span></code>).
 Note that this option also affects the output of <cite>get_style_defs()</cite>.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 2.22: </span>The classes of the line numbers and of the highlighted lines have
+the prefix.</p>
+</div>
 </dd>
 <dt><cite>cssclass</cite></dt><dd><p>CSS class for the wrapping <code class="docutils literal notranslate"><span class="pre">&lt;div&gt;</span></code> tag (default: <code class="docutils literal notranslate"><span class="pre">'highlight'</span></code>).
 If you set this option, the default selector for <cite>get_style_defs()</cite>
