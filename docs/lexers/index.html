@@ -589,8 +589,7 @@
       <option value="#pygments.lexers.pawn.SourcePawnLexer">SourcePawnLexer</option>
       <option value="#lexer-for-the-planning-domain-definition-language">Lexer for the Planning Domain Definition Language</option>
       <option value="#pygments.lexers.pddl.PddlLexer">PddlLexer</option>
-      <option value="#lexers-for-perl-raku-and-related-languages">Lexers for Perl, Raku and related languages</option>
-      <option value="#pygments.lexers.perl.Perl6Lexer">Perl6Lexer</option>
+      <option value="#lexers-for-perl-and-related-languages">Lexers for Perl and related languages</option>
       <option value="#pygments.lexers.perl.PerlLexer">PerlLexer</option>
       <option value="#lexers-for-phix">Lexers for Phix</option>
       <option value="#pygments.lexers.phix.PhixLexer">PhixLexer</option>
@@ -637,6 +636,8 @@
       <option value="#pygments.lexers.r.RConsoleLexer">RConsoleLexer</option>
       <option value="#pygments.lexers.r.RdLexer">RdLexer</option>
       <option value="#pygments.lexers.r.SLexer">SLexer</option>
+      <option value="#lexer-for-raku">Lexer for Raku</option>
+      <option value="#pygments.lexers.raku.RakuLexer">RakuLexer</option>
       <option value="#lexers-for-semantic-web-and-rdf-query-languages-and-markup">Lexers for semantic web and RDF query languages and markup</option>
       <option value="#pygments.lexers.rdf.ShExCLexer">ShExCLexer</option>
       <option value="#pygments.lexers.rdf.SparqlLexer">SparqlLexer</option>
@@ -10373,30 +10374,8 @@ Default is to consider all of them builtin.</p>
 </div>
 </div></blockquote>
 </section>
-<section id="lexers-for-perl-raku-and-related-languages">
-<span id="module-pygments.lexers.perl"></span><h2>Lexers for Perl, Raku and related languages<a class="headerlink" href="#lexers-for-perl-raku-and-related-languages" title="Link to this heading">¶</a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="pygments.lexers.perl.Perl6Lexer">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygments.lexers.perl.</span></span><span class="sig-name descname"><span class="pre">Perl6Lexer</span></span><a class="headerlink" href="#pygments.lexers.perl.Perl6Lexer" title="Link to this definition">¶</a></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Short names<span class="colon">:</span></dt>
-<dd class="field-odd"><p>perl6, pl6, raku</p>
-</dd>
-<dt class="field-even">Filenames<span class="colon">:</span></dt>
-<dd class="field-even"><p>*.pl, *.pm, *.nqp, *.p6, *.6pl, *.p6l, *.pl6, *.6pm, *.p6m, *.pm6, *.t, *.raku, *.rakumod, *.rakutest, *.rakudoc</p>
-</dd>
-<dt class="field-odd">MIME types<span class="colon">:</span></dt>
-<dd class="field-odd"><p>text/x-perl6, application/x-perl6</p>
-</dd>
-</dl>
-</dd></dl>
-
-<p>For Raku (a.k.a. Perl 6) source code.</p>
-<blockquote>
-<div><div class="versionadded">
-<p><span class="versionmodified added">Added in version 2.0.</span></p>
-</div>
-</div></blockquote>
+<section id="lexers-for-perl-and-related-languages">
+<span id="module-pygments.lexers.perl"></span><h2>Lexers for Perl and related languages<a class="headerlink" href="#lexers-for-perl-and-related-languages" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="pygments.lexers.perl.PerlLexer">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygments.lexers.perl.</span></span><span class="sig-name descname"><span class="pre">PerlLexer</span></span><a class="headerlink" href="#pygments.lexers.perl.PerlLexer" title="Link to this definition">¶</a></dt>
@@ -11208,6 +11187,31 @@ and <a class="reference external" href="http://developer.r-project.org/parseRd.p
 <blockquote>
 <div><div class="versionadded">
 <p><span class="versionmodified added">Added in version 0.10.</span></p>
+</div>
+</div></blockquote>
+</section>
+<section id="lexer-for-raku">
+<span id="module-pygments.lexers.raku"></span><h2>Lexer for Raku<a class="headerlink" href="#lexer-for-raku" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="pygments.lexers.raku.RakuLexer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygments.lexers.raku.</span></span><span class="sig-name descname"><span class="pre">RakuLexer</span></span><a class="headerlink" href="#pygments.lexers.raku.RakuLexer" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Short names<span class="colon">:</span></dt>
+<dd class="field-odd"><p>raku, perl6, pl6</p>
+</dd>
+<dt class="field-even">Filenames<span class="colon">:</span></dt>
+<dd class="field-even"><p>*.pl, *.pm, *.nqp, *.p6, *.6pl, *.p6l, *.pl6, *.6pm, *.p6m, *.pm6, *.t, *.raku, *.rakumod, *.rakutest, *.rakudoc</p>
+</dd>
+<dt class="field-odd">MIME types<span class="colon">:</span></dt>
+<dd class="field-odd"><p>text/x-raku, application/x-raku, text/x-perl6, application/x-perl6</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>For Raku source code.</p>
+<blockquote>
+<div><div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.0.</span></p>
 </div>
 </div></blockquote>
 </section>
@@ -12115,8 +12119,15 @@ language to bind different applications together.</p>
 
 <p>Lexer for Bash shell sessions, i.e. command lines, including a
 prompt, interspersed with output.</p>
-<blockquote>
-<div><div class="admonition-example admonition">
+<p>Additional options accepted:</p>
+<dl>
+<dt><cite>single_prompt</cite></dt><dd><p>Recognize only the first prompt of the text, so that a line of the
+output that looks like a prompt, such as <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">comment</span></code>, stays output.
+(default: <code class="docutils literal notranslate"><span class="pre">False</span></code>).</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
+</div>
+<div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">user@host:~/path$ </span>ls<span class="w"> </span>-a
 <span class="go">.  ..  a  b  c</span>
@@ -12147,7 +12158,8 @@ prompt, interspersed with output.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.1.</span></p>
 </div>
-</div></blockquote>
+</dd>
+</dl>
 <dl class="py class">
 <dt class="sig sig-object py" id="pygments.lexers.shell.BatchLexer">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygments.lexers.shell.</span></span><span class="sig-name descname"><span class="pre">BatchLexer</span></span><a class="headerlink" href="#pygments.lexers.shell.BatchLexer" title="Link to this definition">¶</a></dt>
@@ -12232,8 +12244,15 @@ prompt, interspersed with output.</p>
 
 <p>Lexer for MS DOS shell sessions, i.e. command lines, including a
 prompt, interspersed with output.</p>
-<blockquote>
-<div><div class="admonition-example admonition">
+<p>Additional options accepted:</p>
+<dl>
+<dt><cite>single_prompt</cite></dt><dd><p>Recognize only the first prompt of the text, so that a line of the
+output that looks like a prompt, such as <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">comment</span></code>, stays output.
+(default: <code class="docutils literal notranslate"><span class="pre">False</span></code>).</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
+</div>
+<div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <div class="highlight-doscon notranslate"><div class="highlight"><pre><span></span><span class="gp">[any]&gt;</span> <span class="k">dir</span>
 <span class="gp">&gt;</span> <span class="k">dir</span>
@@ -12244,7 +12263,8 @@ prompt, interspersed with output.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.1.</span></p>
 </div>
-</div></blockquote>
+</dd>
+</dl>
 <dl class="py class">
 <dt class="sig sig-object py" id="pygments.lexers.shell.PowerShellLexer">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygments.lexers.shell.</span></span><span class="sig-name descname"><span class="pre">PowerShellLexer</span></span><a class="headerlink" href="#pygments.lexers.shell.PowerShellLexer" title="Link to this definition">¶</a></dt>
@@ -12285,8 +12305,15 @@ prompt, interspersed with output.</p>
 
 <p>Lexer for PowerShell sessions, i.e. command lines, including a
 prompt, interspersed with output.</p>
-<blockquote>
-<div><div class="admonition-example admonition">
+<p>Additional options accepted:</p>
+<dl>
+<dt><cite>single_prompt</cite></dt><dd><p>Recognize only the first prompt of the text, so that a line of the
+output that looks like a prompt, such as <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">comment</span></code>, stays output.
+(default: <code class="docutils literal notranslate"><span class="pre">False</span></code>).</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
+</div>
+<div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <div class="highlight-pwsh-session notranslate"><div class="highlight"><pre><span></span><span class="gp">PS[any]&gt; </span><span class="nb">Get-ChildItem</span>
 <span class="gp">PS&gt; </span><span class="nb">Get-ChildItem</span>
@@ -12297,7 +12324,8 @@ prompt, interspersed with output.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.1.</span></p>
 </div>
-</div></blockquote>
+</dd>
+</dl>
 <dl class="py class">
 <dt class="sig sig-object py" id="pygments.lexers.shell.SlurmBashLexer">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygments.lexers.shell.</span></span><span class="sig-name descname"><span class="pre">SlurmBashLexer</span></span><a class="headerlink" href="#pygments.lexers.shell.SlurmBashLexer" title="Link to this definition">¶</a></dt>
@@ -12360,8 +12388,15 @@ prompt, interspersed with output.</p>
 
 <p>Lexer for Tcsh sessions, i.e. command lines, including a
 prompt, interspersed with output.</p>
-<blockquote>
-<div><div class="admonition-example admonition">
+<p>Additional options accepted:</p>
+<dl>
+<dt><cite>single_prompt</cite></dt><dd><p>Recognize only the first prompt of the text, so that a line of the
+output that looks like a prompt, such as <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">comment</span></code>, stays output.
+(default: <code class="docutils literal notranslate"><span class="pre">False</span></code>).</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
+</div>
+<div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <div class="highlight-tcshcon notranslate"><div class="highlight"><pre><span></span><span class="gp">(any)&gt;</span> ls -lh
 <span class="go">? ls -lh</span>
@@ -12371,7 +12406,8 @@ prompt, interspersed with output.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.1.</span></p>
 </div>
-</div></blockquote>
+</dd>
+</dl>
 </section>
 <section id="lexer-for-sieve-file-format">
 <span id="module-pygments.lexers.sieve"></span><h2>Lexer for Sieve file format<a class="headerlink" href="#lexer-for-sieve-file-format" title="Link to this heading">¶</a></h2>
