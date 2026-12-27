@@ -1222,6 +1222,9 @@ and USD: Fix misspelled token types, such as <code class="docutils literal notra
 <li><p>RegexLexer: Make the lazy processing of the token definitions thread-safe,
 so that using a lexer class from several threads can no longer produce
 wrong token tables (<a class="reference external" href="https://github.com/pygments/pygments/issues/3346">#3346</a>)</p></li>
+<li><p>RegexLexer: Support pickling lexers and using them in another process, as
+with <code class="docutils literal notranslate"><span class="pre">multiprocessing</span></code> and <code class="docutils literal notranslate"><span class="pre">spawn</span></code>, also the ones with token variants
+(C#, Fortran, Inform 6 template, Nemerle) (<a class="reference external" href="https://github.com/pygments/pygments/issues/2057">#2057</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3355">#3355</a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">guess_lexer()</span></code> and <code class="docutils literal notranslate"><span class="pre">pygmentize</span> <span class="pre">-C</span></code>: Accept <code class="docutils literal notranslate"><span class="pre">guess</span></code> and <code class="docutils literal notranslate"><span class="pre">chardet</span></code>
 as the input encoding of bytes, as the lexers do (<a class="reference external" href="https://github.com/pygments/pygments/issues/3575">#3575</a>)</p></li>
 <li><p>LaTeX formatter: Escape <code class="docutils literal notranslate"><span class="pre">Token.Escape</span></code> tokens unless the
