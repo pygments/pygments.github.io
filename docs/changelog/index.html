@@ -201,14 +201,17 @@ of plain <cite>Name</cite> are welcome.</p>
 <li><p>New lexers:</p>
 <ul class="simple">
 <li><p>Asciidoc (<a class="reference external" href="https://github.com/pygments/pygments/issues/3421">#3421</a>)</p></li>
+<li><p>Bicep (<a class="reference external" href="https://github.com/pygments/pygments/issues/2884">#2884</a>)</p></li>
 <li><p>CSV (<a class="reference external" href="https://github.com/pygments/pygments/issues/1952">#1952</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3338">#3338</a>)</p></li>
 <li><p>ES|QL, the Elasticsearch query language (<a class="reference external" href="https://github.com/pygments/pygments/issues/2876">#2876</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/2968">#2968</a>)</p></li>
 <li><p>FASTA (<a class="reference external" href="https://github.com/pygments/pygments/issues/3019">#3019</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3420">#3420</a>)</p></li>
 <li><p>Flex scanner definitions (<a class="reference external" href="https://github.com/pygments/pygments/issues/3524">#3524</a>)</p></li>
 <li><p>Go module files (<a class="reference external" href="https://github.com/pygments/pygments/issues/2748">#2748</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3387">#3387</a>)</p></li>
+<li><p>HOCON (<a class="reference external" href="https://github.com/pygments/pygments/issues/3148">#3148</a>)</p></li>
 <li><p>Magik (<a class="reference external" href="https://github.com/pygments/pygments/issues/2950">#2950</a>)</p></li>
 <li><p>MoonBit (<a class="reference external" href="https://github.com/pygments/pygments/issues/3684">#3684</a>)</p></li>
 <li><p>MUMPS (<a class="reference external" href="https://github.com/pygments/pygments/issues/2089">#2089</a>)</p></li>
+<li><p>OpenFGA (<a class="reference external" href="https://github.com/pygments/pygments/issues/2989">#2989</a>)</p></li>
 <li><p>Redis (<a class="reference external" href="https://github.com/pygments/pygments/issues/1216">#1216</a>)</p></li>
 <li><p>Text with comments (<a class="reference external" href="https://github.com/pygments/pygments/issues/3113">#3113</a>)</p></li>
 <li><p>Verse (<a class="reference external" href="https://github.com/pygments/pygments/issues/3422">#3422</a>)</p></li>
@@ -386,6 +389,8 @@ followed by blanks and a newline, as compilers do (<a class="reference external"
 as <code class="docutils literal notranslate"><span class="pre">0x1.p3</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3368">#3368</a>)</p></li>
 <li><p>C, C++: Lex the <code class="docutils literal notranslate"><span class="pre">-</span></code> before a number as an operator, so that <code class="docutils literal notranslate"><span class="pre">1-2</span></code> is
 three tokens, as <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">2</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2096">#2096</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3339">#3339</a>)</p></li>
+<li><p>C, C++: Recognize multi-character literals such as <code class="docutils literal notranslate"><span class="pre">'ABCD'</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3116">#3116</a>,
+<a class="reference external" href="https://github.com/pygments/pygments/issues/3123">#3123</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3297">#3297</a>)</p></li>
 <li><p>C++: Highlight the first method after an access specifier such as
 <code class="docutils literal notranslate"><span class="pre">public:</span></code> as a function; it was a plain name (<a class="reference external" href="https://github.com/pygments/pygments/issues/791">#791</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3632">#3632</a>)</p></li>
 <li><p>C++: Recognize the method after a constructor with a body, and the
@@ -696,6 +701,8 @@ and recognize numbers such as <code class="docutils literal notranslate"><span c
 <li><p>Org Mode: End a link at the first closing brackets, and not at those of a
 later link</p></li>
 <li><p>Org Mode: Recognize radio targets such as <code class="docutils literal notranslate"><span class="pre">&lt;&lt;&lt;target&gt;&gt;&gt;</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3808">#3808</a>)</p></li>
+<li><p>Org Mode: Recognize links without brackets, such as
+<code class="docutils literal notranslate"><span class="pre">https://example.org/a_b</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2898">#2898</a>)</p></li>
 <li><p>PDDL: Support the keywords of axioms (<code class="docutils literal notranslate"><span class="pre">:axiom</span></code>, <code class="docutils literal notranslate"><span class="pre">:vars</span></code>,
 <code class="docutils literal notranslate"><span class="pre">:context</span></code>, <code class="docutils literal notranslate"><span class="pre">:implies</span></code>) and of older versions of PDDL, such as
 <code class="docutils literal notranslate"><span class="pre">:action-expansions</span></code> and <code class="docutils literal notranslate"><span class="pre">:ucpop</span></code>, and the requirement
@@ -930,12 +937,8 @@ end inline code at a <code class="docutils literal notranslate"><span class="pre
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/2874">#2874</a>)</p></li>
 <li><p>Typst: Recognize escaped characters in markup, such as <code class="docutils literal notranslate"><span class="pre">\$</span></code> and
 <code class="docutils literal notranslate"><span class="pre">\u{1F600}</span></code>, and the division operator <code class="docutils literal notranslate"><span class="pre">/</span></code> in code (<a class="reference external" href="https://github.com/pygments/pygments/issues/3823">#3823</a>)</p></li>
-</ul>
-<dl class="simple">
-<dt><a href="#id399"><span class="problematic" id="id400">*</span></a>Uxntal: Support a named comment such as <code class="docutils literal notranslate"><span class="pre">(doc</span> <span class="pre">...</span> <span class="pre">)</span></code>, and any other</dt><dd><p>comment that starts with a token that begins with <code class="docutils literal notranslate"><span class="pre">(</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2901">#2901</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3385">#3385</a>)</p>
-</dd>
-</dl>
-<ul class="simple">
+<li><p>Uxntal: Support a named comment such as <code class="docutils literal notranslate"><span class="pre">(doc</span> <span class="pre">...</span> <span class="pre">)</span></code>, and any other
+comment that starts with a token that begins with <code class="docutils literal notranslate"><span class="pre">(</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2901">#2901</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3385">#3385</a>)</p></li>
 <li><p>Vala: Recognize identifiers with an <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> prefix, such as <code class="docutils literal notranslate"><span class="pre">&#64;class</span></code>
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/2859">#2859</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/2862">#2862</a>)</p></li>
 <li><p>Vala: Recognize regular expression literals, such as <code class="docutils literal notranslate"><span class="pre">/^a&#64;b$/i</span></code>
@@ -1648,8 +1651,7 @@ JSON formats (<a class="reference external" href="https://github.com/pygments/py
 with a dictionary of built-in styles.  The old <code class="docutils literal notranslate"><span class="pre">STYLE_MAP</span></code> variable,
 which uses a different format, is kept for backwards compatibility.</p></li>
 <li><p>On Windows, add a new installation extra (<code class="docutils literal notranslate"><span class="pre">windows-terminal</span></code>) which pulls in
-dependencies for colored console output. See <a class="reference internal" href="../cmdline/"><span class="doc">Command Line Interface</span></a> for more details.
-(<a class="reference external" href="https://github.com/pygments/pygments/issues/2505">#2505</a>)</p></li>
+dependencies for colored console output (<a class="reference external" href="https://github.com/pygments/pygments/issues/2505">#2505</a>)</p></li>
 <li><p>Support more file types in <code class="docutils literal notranslate"><span class="pre">autopygmentize</span></code> script (<a class="reference external" href="https://github.com/pygments/pygments/issues/2513">#2513</a>)</p></li>
 <li><p>Change color of numbers in <code class="docutils literal notranslate"><span class="pre">rrt</span></code> style (<a class="reference external" href="https://github.com/pygments/pygments/issues/2526">#2526</a>)</p></li>
 <li><p>Fix error when trying to look up plugin formatters by file extension

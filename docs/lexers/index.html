@@ -123,6 +123,8 @@
       <option value="#lexers-for-bibtex-bibliography-data-and-styles">Lexers for BibTeX bibliography data and styles</option>
       <option value="#pygments.lexers.bibtex.BSTLexer">BSTLexer</option>
       <option value="#pygments.lexers.bibtex.BibTeXLexer">BibTeXLexer</option>
+      <option value="#lexer-for-bicep-the-language-of-azure-resource-manager-templates">Lexer for Bicep, the language of Azure Resource Manager templates</option>
+      <option value="#pygments.lexers.bicep.BicepLexer">BicepLexer</option>
       <option value="#lexers-for-biological-sequence-files">Lexers for biological sequence files</option>
       <option value="#pygments.lexers.bio.FastaLexer">FastaLexer</option>
       <option value="#lexer-for-bitbake-recipes-classes-includes-and-configuration-files">Lexer for BitBake recipes, classes, includes and configuration files</option>
@@ -361,6 +363,8 @@
       <option value="#pygments.lexers.hdl.VhdlLexer">VhdlLexer</option>
       <option value="#lexers-for-hexadecimal-dumps">Lexers for hexadecimal dumps</option>
       <option value="#pygments.lexers.hexdump.HexdumpLexer">HexdumpLexer</option>
+      <option value="#lexer-for-the-hocon-configuration-format">Lexer for the HOCON configuration format</option>
+      <option value="#pygments.lexers.hocon.HoconLexer">HoconLexer</option>
       <option value="#lexers-for-html-xml-and-related-markup">Lexers for HTML, XML and related markup</option>
       <option value="#pygments.lexers.html.DtdLexer">DtdLexer</option>
       <option value="#pygments.lexers.html.HamlLexer">HamlLexer</option>
@@ -544,6 +548,8 @@
       <option value="#pygments.lexers.objective.SwiftLexer">SwiftLexer</option>
       <option value="#lexers-for-the-ooc-language">Lexers for the Ooc language</option>
       <option value="#pygments.lexers.ooc.OocLexer">OocLexer</option>
+      <option value="#lexer-for-the-openfga-configuration-dsl">Lexer for the OpenFGA configuration DSL</option>
+      <option value="#pygments.lexers.openfga.OpenFgaLexer">OpenFgaLexer</option>
       <option value="#lexers-for-the-openscad-languages">Lexers for the OpenSCAD languages</option>
       <option value="#pygments.lexers.openscad.OpenScadLexer">OpenScadLexer</option>
       <option value="#lexer-for-parasail">Lexer for ParaSail</option>
@@ -2187,6 +2193,31 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">False</
 </div>
 </dd>
 </dl>
+</section>
+<section id="lexer-for-bicep-the-language-of-azure-resource-manager-templates">
+<span id="module-pygments.lexers.bicep"></span><h2>Lexer for Bicep, the language of Azure Resource Manager templates<a class="headerlink" href="#lexer-for-bicep-the-language-of-azure-resource-manager-templates" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="pygments.lexers.bicep.BicepLexer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygments.lexers.bicep.</span></span><span class="sig-name descname"><span class="pre">BicepLexer</span></span><a class="headerlink" href="#pygments.lexers.bicep.BicepLexer" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Short names<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bicep, bicepparam</p>
+</dd>
+<dt class="field-even">Filenames<span class="colon">:</span></dt>
+<dd class="field-even"><p>*.bicep, *.bicepparam</p>
+</dd>
+<dt class="field-odd">MIME types<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Lexer for Bicep files (<code class="docutils literal notranslate"><span class="pre">.bicep</span></code>) and parameter files (<code class="docutils literal notranslate"><span class="pre">.bicepparam</span></code>).</p>
+<blockquote>
+<div><div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
+</div>
+</div></blockquote>
 </section>
 <section id="lexers-for-biological-sequence-files">
 <span id="module-pygments.lexers.bio"></span><h2>Lexers for biological sequence files<a class="headerlink" href="#lexers-for-biological-sequence-files" title="Link to this heading">¶</a></h2>
@@ -6291,6 +6322,38 @@ is a backslash or percent character, LaTeX is assumed, else Bird.</p>
 </li>
 </ul>
 </section>
+<section id="lexer-for-the-hocon-configuration-format">
+<span id="module-pygments.lexers.hocon"></span><h2>Lexer for the HOCON configuration format<a class="headerlink" href="#lexer-for-the-hocon-configuration-format" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="pygments.lexers.hocon.HoconLexer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygments.lexers.hocon.</span></span><span class="sig-name descname"><span class="pre">HoconLexer</span></span><a class="headerlink" href="#pygments.lexers.hocon.HoconLexer" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Short names<span class="colon">:</span></dt>
+<dd class="field-odd"><p>hocon</p>
+</dd>
+<dt class="field-even">Filenames<span class="colon">:</span></dt>
+<dd class="field-even"><p>*.hocon, application.conf, reference.conf</p>
+</dd>
+<dt class="field-odd">MIME types<span class="colon">:</span></dt>
+<dd class="field-odd"><p>application/hocon</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Lexer for the <a class="reference external" href="https://github.com/lightbend/config/blob/main/HOCON.md">HOCON</a>
+(Human-Optimized Config Object Notation) configuration format used by the
+Lightbend Config library and tools built on it (Akka/Pekko, Play, Lagom,
+Scala Steward, …).</p>
+<p>Whether an unquoted token is a key or a string value is positional in
+HOCON, so the lexer tracks a <code class="docutils literal notranslate"><span class="pre">value</span></code> state that begins after a
+key/value separator (<code class="docutils literal notranslate"><span class="pre">=</span></code>, <code class="docutils literal notranslate"><span class="pre">:</span></code>, <code class="docutils literal notranslate"><span class="pre">+=</span></code>) and ends at a newline or
+a structural delimiter.</p>
+<blockquote>
+<div><div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
+</div>
+</div></blockquote>
+</section>
 <section id="lexers-for-html-xml-and-related-markup">
 <span id="module-pygments.lexers.html"></span><h2>Lexers for HTML, XML and related markup<a class="headerlink" href="#lexers-for-html-xml-and-related-markup" title="Link to this heading">¶</a></h2>
 <dl class="py class">
@@ -9576,6 +9639,31 @@ and therefore, no ADT identifiers are defined for any other dialects.</p>
 <blockquote>
 <div><div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.2.</span></p>
+</div>
+</div></blockquote>
+</section>
+<section id="lexer-for-the-openfga-configuration-dsl">
+<span id="module-pygments.lexers.openfga"></span><h2>Lexer for the OpenFGA configuration DSL<a class="headerlink" href="#lexer-for-the-openfga-configuration-dsl" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="pygments.lexers.openfga.OpenFgaLexer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pygments.lexers.openfga.</span></span><span class="sig-name descname"><span class="pre">OpenFgaLexer</span></span><a class="headerlink" href="#pygments.lexers.openfga.OpenFgaLexer" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Short names<span class="colon">:</span></dt>
+<dd class="field-odd"><p>openfga, fga</p>
+</dd>
+<dt class="field-even">Filenames<span class="colon">:</span></dt>
+<dd class="field-even"><p>*.fga</p>
+</dd>
+<dt class="field-odd">MIME types<span class="colon">:</span></dt>
+<dd class="field-odd"><p>text/x-openfga</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>For OpenFGA configuration DSL files.</p>
+<blockquote>
+<div><div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.22.</span></p>
 </div>
 </div></blockquote>
 </section>
