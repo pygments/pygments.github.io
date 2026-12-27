@@ -411,6 +411,8 @@ inside a string argument, such as <code class="docutils literal notranslate"><sp
 <code class="docutils literal notranslate"><span class="pre">1e-3</span></code>, <code class="docutils literal notranslate"><span class="pre">2r1010</span></code>, <code class="docutils literal notranslate"><span class="pre">017</span></code> and <code class="docutils literal notranslate"><span class="pre">+5</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3758">#3758</a>)</p></li>
 <li><p>CMake: Do not end a quoted argument at an escaped quote, such as
 <code class="docutils literal notranslate"><span class="pre">&quot;say</span> <span class="pre">\&quot;hello\&quot;&quot;</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3437">#3437</a>)</p></li>
+<li><p>CMake: Recognize escape sequences in arguments without quotes, such as
+<code class="docutils literal notranslate"><span class="pre">-DNAME=\&quot;text\&quot;</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3813">#3813</a>)</p></li>
 <li><p>COBOL: Lex a name that starts with digits, such as <code class="docutils literal notranslate"><span class="pre">800-CURRENT-DATE</span></code> or
 <code class="docutils literal notranslate"><span class="pre">88-Switch-Is-Good</span></code>, as a name, in fixed and free format (<a class="reference external" href="https://github.com/pygments/pygments/issues/1926">#1926</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3513">#3513</a>)</p></li>
 <li><p>Common Lisp: Recognize the form after <code class="docutils literal notranslate"><span class="pre">#+nil</span></code> as a comment (<a class="reference external" href="https://github.com/pygments/pygments/issues/3808">#3808</a>)</p></li>
@@ -617,6 +619,8 @@ keyword (<a class="reference external" href="https://github.com/pygments/pygment
 (<code class="docutils literal notranslate"><span class="pre">1.5:e+3</span></code>)</p></li>
 <li><p>Kusto: Lex <code class="docutils literal notranslate"><span class="pre">$left</span></code> and <code class="docutils literal notranslate"><span class="pre">$right</span></code>, <code class="docutils literal notranslate"><span class="pre">in~</span></code> and <code class="docutils literal notranslate"><span class="pre">!in~</span></code> and more string
 and range operators, and fix the <code class="docutils literal notranslate"><span class="pre">*.csl</span></code> file name pattern (<a class="reference external" href="https://github.com/pygments/pygments/issues/3705">#3705</a>)</p></li>
+<li><p>LDIF: Recognize values with blanks at the end of the line, and empty
+values (<a class="reference external" href="https://github.com/pygments/pygments/issues/3813">#3813</a>)</p></li>
 <li><p>Less: Lex the values of variable definitions and the variable references
 in values; a hex color in a variable is no longer an ID selector</p></li>
 <li><p>Less: Lex the blocks of at-rules like <code class="docutils literal notranslate"><span class="pre">&#64;media</span></code>, and nested rules, mixin
@@ -928,7 +932,7 @@ end inline code at a <code class="docutils literal notranslate"><span class="pre
 <code class="docutils literal notranslate"><span class="pre">\u{1F600}</span></code>, and the division operator <code class="docutils literal notranslate"><span class="pre">/</span></code> in code (<a class="reference external" href="https://github.com/pygments/pygments/issues/3823">#3823</a>)</p></li>
 </ul>
 <dl class="simple">
-<dt><a href="#id397"><span class="problematic" id="id398">*</span></a>Uxntal: Support a named comment such as <code class="docutils literal notranslate"><span class="pre">(doc</span> <span class="pre">...</span> <span class="pre">)</span></code>, and any other</dt><dd><p>comment that starts with a token that begins with <code class="docutils literal notranslate"><span class="pre">(</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2901">#2901</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3385">#3385</a>)</p>
+<dt><a href="#id399"><span class="problematic" id="id400">*</span></a>Uxntal: Support a named comment such as <code class="docutils literal notranslate"><span class="pre">(doc</span> <span class="pre">...</span> <span class="pre">)</span></code>, and any other</dt><dd><p>comment that starts with a token that begins with <code class="docutils literal notranslate"><span class="pre">(</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2901">#2901</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3385">#3385</a>)</p>
 </dd>
 </dl>
 <ul class="simple">
@@ -1080,6 +1084,10 @@ embed them: Fix quadratic running time on many unclosed <code class="docutils li
 or <code class="docutils literal notranslate"><span class="pre">(*</span></code>; such a comment runs to the end of the text</p></li>
 <li><p>Haml, Scaml, Pug, Slim: Fix quadratic running time on many <code class="docutils literal notranslate"><span class="pre">#{</span></code> without
 a <code class="docutils literal notranslate"><span class="pre">}</span></code>; such an interpolation runs to the end of the line</p></li>
+<li><p>125 lexers, among them CSS, Django/Jinja, Groovy, JavaScript, Perl, Scala,
+TypeScript and VimL: Fix quadratic running time on many escaped quotes
+outside of a string, such as JSON in a line of a log file; in most of them
+a quote after a backslash does not start a string (<a class="reference external" href="https://github.com/pygments/pygments/issues/3813">#3813</a>)</p></li>
 <li><p>Boogie, Silver, YARA, Handlebars, Org Mode, Red, REBOL, tiddler, Wikitext:
 Fix quadratic running time on many unclosed <code class="docutils literal notranslate"><span class="pre">{</span></code>, <code class="docutils literal notranslate"><span class="pre">{{</span></code> or <code class="docutils literal notranslate"><span class="pre">{{{</span></code>, on a
 long word without <code class="docutils literal notranslate"><span class="pre">=</span></code> or <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>, and in Org Mode on many unclosed <code class="docutils literal notranslate"><span class="pre">=</span></code>,
