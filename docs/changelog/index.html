@@ -1212,6 +1212,10 @@ Language, Zeek: Fix quadratic running time on many repetitions of one
 character, such as <code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">_</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> or a capital letter (<a class="reference external" href="https://github.com/pygments/pygments/issues/3808">#3808</a>)</p></li>
 <li><p>Mako, Markdown, scdoc: Fix quadratic running time on many blank lines
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3808">#3808</a>)</p></li>
+<li><p>Cheetah, Evoque, Genshi, Mako: Fix quadratic running time on many <code class="docutils literal notranslate"><span class="pre">${</span></code>
+without a <code class="docutils literal notranslate"><span class="pre">}</span></code>; such an expression runs to the end of the line, in
+Cheetah, Evoque and Genshi markup to the end of the text (reported
+by stilwel)</p></li>
 </ul>
 </li>
 <li><p><strong>Other fixed bugs:</strong></p>
