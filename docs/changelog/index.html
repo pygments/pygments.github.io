@@ -367,6 +367,8 @@ adamchainz)</p></li>
 <ul class="simple">
 <li><p>ABAP: Fix lexing field symbols (<a class="reference external" href="https://github.com/pygments/pygments/issues/3587">#3587</a>)</p></li>
 <li><p>ABAP: Highlight the keywords <code class="docutils literal notranslate"><span class="pre">FINAL</span></code> and <code class="docutils literal notranslate"><span class="pre">NO-GAPS?</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2604">#2604</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3389">#3389</a>)</p></li>
+<li><p>ABAP: Highlight <code class="docutils literal notranslate"><span class="pre">USER-COMMAND</span></code> and the function code that follows it
+(<a class="reference external" href="https://github.com/pygments/pygments/issues/2604">#2604</a>)</p></li>
 <li><p>ABAP: Recognize escaped delimiters in string templates, such as <code class="docutils literal notranslate"><span class="pre">|A\|B|</span></code>
 and <code class="docutils literal notranslate"><span class="pre">|\{x\}|</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3546">#3546</a>)</p></li>
 <li><p>Ada: Recognize the exponents of numbers, such as <code class="docutils literal notranslate"><span class="pre">1E6</span></code>, the characters
@@ -439,6 +441,8 @@ as <code class="docutils literal notranslate"><span class="pre">0x1.p3</span></c
 three tokens, as <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">2</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2096">#2096</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3339">#3339</a>)</p></li>
 <li><p>C, C++: Recognize multi-character literals such as <code class="docutils literal notranslate"><span class="pre">'ABCD'</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3116">#3116</a>,
 <a class="reference external" href="https://github.com/pygments/pygments/issues/3123">#3123</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3297">#3297</a>)</p></li>
+<li><p>C, C++: Recognize a variable that is initialized with a number in
+parentheses, such as <code class="docutils literal notranslate"><span class="pre">long</span> <span class="pre">x(42);</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/2035">#2035</a>)</p></li>
 <li><p>C++: Highlight the first method after an access specifier such as
 <code class="docutils literal notranslate"><span class="pre">public:</span></code> as a function; it was a plain name (<a class="reference external" href="https://github.com/pygments/pygments/issues/791">#791</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3632">#3632</a>)</p></li>
 <li><p>C++: Recognize the method after a constructor with a body, and the
@@ -637,10 +641,14 @@ line, as headers and a body (<a class="reference external" href="https://github.
 <li><p>HTTP: Recognize the pseudo-header names of HTTP/2, such as <code class="docutils literal notranslate"><span class="pre">:authority</span></code>
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/1523">#1523</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3351">#3351</a>)</p></li>
 <li><p>IDL: Highlight comments that follow code (<a class="reference external" href="https://github.com/pygments/pygments/issues/1173">#1173</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3388">#3388</a>)</p></li>
+<li><p>IDL: Guess the lexer for a <code class="docutils literal notranslate"><span class="pre">*.pro</span></code> file with a <code class="docutils literal notranslate"><span class="pre">pro</span></code> or <code class="docutils literal notranslate"><span class="pre">function</span></code>
+header or <code class="docutils literal notranslate"><span class="pre">compile_opt</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/1100">#1100</a>)</p></li>
 <li><p>INI: End a quoted value at the quote that started it, so that
 <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">&quot;It's&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">'Say</span> <span class="pre">&quot;yes&quot;'</span></code> are one string (<a class="reference external" href="https://github.com/pygments/pygments/issues/3504">#3504</a>)</p></li>
 <li><p>INI: Lex a quoted string on a line of its own, such as an item of a
 multi-line list, as a string (<a class="reference external" href="https://github.com/pygments/pygments/issues/2844">#2844</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3579">#3579</a>)</p></li>
+<li><p>INI: Take the key of an entry up to its first delimiter, also when the
+value is quoted</p></li>
 <li><p>J: Lex primitives that are an operator followed by <code class="docutils literal notranslate"><span class="pre">.</span></code> or <code class="docutils literal notranslate"><span class="pre">:</span></code> as one
 operator (<a class="reference external" href="https://github.com/pygments/pygments/issues/1149">#1149</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3412">#3412</a>)</p></li>
 <li><p>Java: Recognize floats with more than one digit before the exponent or
@@ -723,6 +731,7 @@ in Bird style as Haskell (<a class="reference external" href="https://github.com
 <li><p>Lua: Recognize a long string right after <code class="docutils literal notranslate"><span class="pre">(</span></code>, <code class="docutils literal notranslate"><span class="pre">{</span></code> or <code class="docutils literal notranslate"><span class="pre">,</span></code>, such as
 <code class="docutils literal notranslate"><span class="pre">f([[text]])</span></code>, and a comparison such as <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">&lt;</span> <span class="pre">0</span> <span class="pre">and</span> <span class="pre">b</span> <span class="pre">&gt;</span> <span class="pre">-10</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3830">#3830</a>,
 <a class="reference external" href="https://github.com/pygments/pygments/issues/3831">#3831</a>)</p></li>
+<li><p>Lua, MoonScript: Recognize a shebang line when guessing the lexer (<a class="reference external" href="https://github.com/pygments/pygments/issues/1897">#1897</a>)</p></li>
 <li><p>Luau: Recognize long strings, escapes such as <code class="docutils literal notranslate"><span class="pre">\x41</span></code> and <code class="docutils literal notranslate"><span class="pre">\u{48}</span></code>, the
 length operator <code class="docutils literal notranslate"><span class="pre">#</span></code>, optional, pack and variadic types such as <code class="docutils literal notranslate"><span class="pre">T?</span></code>,
 <code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">function</span></code> and attributes such as <code class="docutils literal notranslate"><span class="pre">&#64;native</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3832">#3832</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3833">#3833</a>)</p></li>
@@ -1061,6 +1070,9 @@ expressions in them as code (<a class="reference external" href="https://github.
 <li><p>VB.NET: Recognize floats with an exponent or the suffix <code class="docutils literal notranslate"><span class="pre">F</span></code>, <code class="docutils literal notranslate"><span class="pre">R</span></code> or
 <code class="docutils literal notranslate"><span class="pre">D</span></code>, such as <code class="docutils literal notranslate"><span class="pre">1.5E3</span></code>, <code class="docutils literal notranslate"><span class="pre">1E5</span></code> and <code class="docutils literal notranslate"><span class="pre">2D</span></code>, numbers such as <code class="docutils literal notranslate"><span class="pre">.5</span></code>, and
 date literals such as <code class="docutils literal notranslate"><span class="pre">#1/2/2020</span> <span class="pre">10:30:00</span> <span class="pre">AM#</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3771">#3771</a>)</p></li>
+<li><p>VB.NET: Add the alias <code class="docutils literal notranslate"><span class="pre">vba</span></code> for Visual Basic for Applications (<a class="reference external" href="https://github.com/pygments/pygments/issues/2657">#2657</a>)</p></li>
+<li><p>VB.NET: Recognize <code class="docutils literal notranslate"><span class="pre">Exit</span> <span class="pre">Sub</span></code>, <code class="docutils literal notranslate"><span class="pre">Exit</span> <span class="pre">Function</span></code> and an anonymous
+<code class="docutils literal notranslate"><span class="pre">Function(x)</span> <span class="pre">...</span></code> without a function name</p></li>
 <li><p>Verilog: Recognize sized and based numbers such as <code class="docutils literal notranslate"><span class="pre">8'shFF</span></code> and
 <code class="docutils literal notranslate"><span class="pre">4'b10xz</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3738">#3738</a>)</p></li>
 <li><p>VHDL: Add the VHDL-2019 keywords <code class="docutils literal notranslate"><span class="pre">view</span></code> and <code class="docutils literal notranslate"><span class="pre">private</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3104">#3104</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3235">#3235</a>)</p></li>
