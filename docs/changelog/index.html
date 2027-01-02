@@ -400,6 +400,8 @@ and not at one of a resource expression <code class="docutils literal notranslat
 <li><p>Bash: Support the arithmetic command <code class="docutils literal notranslate"><span class="pre">((</span> <span class="pre">...</span> <span class="pre">))</span></code>, also in
 <code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">((;;))</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/1068">#1068</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3733">#3733</a>)</p></li>
 <li><p>Bash: Recognize <code class="docutils literal notranslate"><span class="pre">coproc</span></code> as a keyword (<a class="reference external" href="https://github.com/pygments/pygments/issues/3790">#3790</a>)</p></li>
+<li><p>Bash: Recognize decimal numbers such as <code class="docutils literal notranslate"><span class="pre">1.5</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/1094">#1094</a>)</p></li>
+<li><p>Bash: Recognize the file name <code class="docutils literal notranslate"><span class="pre">bash.bashrc</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/804">#804</a>)</p></li>
 <li><p>Bash: Highlight the redirections and pipelines after the delimiter of a
 here-document, such as <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">&lt;&lt;EOF</span> <span class="pre">&gt;out.txt</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/326">#326</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3423">#3423</a>)</p></li>
 <li><p>Bash, Fish, Pan, Perl, PHP, Tcsh: Make heredoc rules consistent, and a
@@ -461,6 +463,8 @@ inside a string argument, such as <code class="docutils literal notranslate"><sp
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/1993">#1993</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3375">#3375</a>)</p></li>
 <li><p>C#: Recognize the <code class="docutils literal notranslate"><span class="pre">required</span></code> modifier of a member, such as
 <code class="docutils literal notranslate"><span class="pre">public</span> <span class="pre">required</span> <span class="pre">string</span> <span class="pre">Name</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3804">#3804</a>)</p></li>
+<li><p>C#: Recognize an index initializer such as <code class="docutils literal notranslate"><span class="pre">[&quot;key&quot;]</span> <span class="pre">=</span> <span class="pre">value</span></code> at the start
+of a line (<a class="reference external" href="https://github.com/pygments/pygments/issues/845">#845</a>)</p></li>
 <li><p>Clojure: Recognize all number literals, such as <code class="docutils literal notranslate"><span class="pre">0x1F</span></code>, <code class="docutils literal notranslate"><span class="pre">42N</span></code>, <code class="docutils literal notranslate"><span class="pre">1.5M</span></code>,
 <code class="docutils literal notranslate"><span class="pre">1e-3</span></code>, <code class="docutils literal notranslate"><span class="pre">2r1010</span></code>, <code class="docutils literal notranslate"><span class="pre">017</span></code> and <code class="docutils literal notranslate"><span class="pre">+5</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3758">#3758</a>)</p></li>
 <li><p>CMake: Do not end a quoted argument at an escaped quote, such as
@@ -979,6 +983,7 @@ and not at the end of the text (<a class="reference external" href="https://gith
 <li><p>SPARQL: Recognize the property path operators <code class="docutils literal notranslate"><span class="pre">?</span></code> and <code class="docutils literal notranslate"><span class="pre">|</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/1903">#1903</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3340">#3340</a>)</p></li>
 <li><p>SQL: Recognize the MIME type <code class="docutils literal notranslate"><span class="pre">application/sql</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3603">#3603</a>)</p></li>
 <li><p>SQL: Recognize floats such as <code class="docutils literal notranslate"><span class="pre">1.5</span></code>, <code class="docutils literal notranslate"><span class="pre">.5</span></code> and <code class="docutils literal notranslate"><span class="pre">1e-3</span></code> (<a class="reference external" href="https://github.com/pygments/pygments/issues/3775">#3775</a>)</p></li>
+<li><p>SQL: Recognize curly braces as punctuation (<a class="reference external" href="https://github.com/pygments/pygments/issues/1818">#1818</a>)</p></li>
 <li><p>SQLite console: Yield the offsets of the tokens of a command from the
 start of the text (<a class="reference external" href="https://github.com/pygments/pygments/issues/3649">#3649</a>)</p></li>
 <li><p>Stan: Highlight the names of user-defined functions, and lex a number
@@ -1254,6 +1259,8 @@ definitions with <code class="docutils literal notranslate"><span class="pre">-S
 <li><p>pygmentize: Report an invalid option of a filter, as in
 <code class="docutils literal notranslate"><span class="pre">-F</span> <span class="pre">keywordcase:case=bad</span></code>, as an error with the message of the filter
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3576">#3576</a>)</p></li>
+<li><p>pygmentize: Print no message at exit when the output pipe is closed, for
+example by quitting a pager (<a class="reference external" href="https://github.com/pygments/pygments/issues/1420">#1420</a>)</p></li>
 <li><p>RTF formatter: Fix a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> for token types that the style does not
 know, such as <code class="docutils literal notranslate"><span class="pre">Token.Pitch</span></code> in the LilyPond lexer (<a class="reference external" href="https://github.com/pygments/pygments/issues/3662">#3662</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3663">#3663</a>)</p></li>
 <li><p>RTF formatter: Close the highlighted last line of a text without a final

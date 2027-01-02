@@ -54,6 +54,7 @@
     <ul>
 <li><a class="reference internal" href="#">Write your own style</a><ul>
 <li><a class="reference internal" href="#style-rules">Style Rules</a></li>
+<li><a class="reference internal" href="#style-attributes">Style attributes</a></li>
 </ul>
 </li>
 </ul>
@@ -183,6 +184,35 @@ since the style definition string is split at whitespace.
 Also, using named colors is not allowed since the supported color names
 vary for different formatters.</p>
 <p>Furthermore, not all lexers might support every style.</p>
+</section>
+<section id="style-attributes">
+<h2>Style attributes<a class="headerlink" href="#style-attributes" title="Link to this heading">¶</a></h2>
+<p>Besides <code class="docutils literal notranslate"><span class="pre">styles</span></code>, a style class can set these attributes (colors are
+given as <code class="docutils literal notranslate"><span class="pre">#rrggbb</span></code> strings); formatters that support them, such as the HTML
+formatter, use them for the parts of the output that are not tokens:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">background_color</span></code></dt><dd><p>overall background color</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">highlight_color</span></code></dt><dd><p>background color of highlighted lines (<code class="docutils literal notranslate"><span class="pre">hl_lines</span></code>)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">line_number_color</span></code></dt><dd><p>font color of line numbers</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">line_number_background_color</span></code></dt><dd><p>background color of line numbers</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">line_number_special_color</span></code></dt><dd><p>font color of the “special” line numbers (see the <code class="docutils literal notranslate"><span class="pre">linenospecial</span></code>
+option of the HTML formatter)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">line_number_special_background_color</span></code></dt><dd><p>background color of the “special” line numbers</p>
+</dd>
+</dl>
+<p>For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">YourStyle</span><span class="p">(</span><span class="n">Style</span><span class="p">):</span>
+    <span class="n">background_color</span> <span class="o">=</span> <span class="s1">'#202020'</span>
+    <span class="n">line_number_color</span> <span class="o">=</span> <span class="s1">'#aaaaaa'</span>
+    <span class="n">line_number_background_color</span> <span class="o">=</span> <span class="s1">'transparent'</span>
+    <span class="n">styles</span> <span class="o">=</span> <span class="p">{</span><span class="o">...</span><span class="p">}</span>
+</pre></div>
+</div>
 </section>
 </section>
 
