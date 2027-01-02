@@ -177,6 +177,19 @@ so you can’t use the highlighting together with that tag.
 Text in a [code] tag usually is shown with a monospace font (which this
 formatter can do with the <code class="docutils literal notranslate"><span class="pre">monofont</span></code> option) and no spaces (which you
 need for indentation) are removed.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The text of the source code is written as it is, and square brackets
+are <strong>not escaped</strong>: BBCode has no standard way to do that, and every
+board has its own rules.  Source code that contains BBCode, such as
+<code class="docutils literal notranslate"><span class="pre">[/code]</span></code> or <code class="docutils literal notranslate"><span class="pre">[url=...]</span></code>, can end a <code class="docutils literal notranslate"><span class="pre">[code]</span></code> block or add tags to
+the post, and <code class="docutils literal notranslate"><span class="pre">a[i]</span></code> can be read as a tag.  If the code is not
+trusted, sanitize the output for the board it is posted to.  A
+<a class="reference internal" href="../filterdevelopment/"><span class="doc">filter</span></a> that is added to the lexer with
+<code class="docutils literal notranslate"><span class="pre">add_filter()</span></code> can change the text of the tokens before the
+formatter adds its tags; it has to deal with every <code class="docutils literal notranslate"><span class="pre">[</span></code>, as a tag
+such as <code class="docutils literal notranslate"><span class="pre">[/code]</span></code> can be split into several tokens.</p>
+</div>
 <p>Additional options accepted:</p>
 <dl class="simple">
 <dt><cite>style</cite></dt><dd><p>The style to use, can be a string or a Style subclass (default:

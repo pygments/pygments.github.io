@@ -284,6 +284,8 @@ such as <code class="docutils literal notranslate"><span class="pre">transparent
 color name or a three-digit color in a border, the background, the
 highlight or the line numbers. The color is ignored, or in the case of the
 ANSI name converted to its RGB value (<a class="reference external" href="https://github.com/pygments/pygments/issues/3639">#3639</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3640">#3640</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3646">#3646</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3665">#3665</a>)</p></li>
+<li><p>BBCode: Document that the text is not escaped (reported by stilwel and
+winterbearid)</p></li>
 <li><p>LaTeX: With <code class="docutils literal notranslate"><span class="pre">texcomments</span></code>, escape LaTeX special characters in
 preprocessor directives, file names and shebang lines (<a class="reference external" href="https://github.com/pygments/pygments/issues/1209">#1209</a>, <a class="reference external" href="https://github.com/pygments/pygments/issues/3731">#3731</a>)</p></li>
 <li><p>LaTeX: Use the monospaced font, <code class="docutils literal notranslate"><span class="pre">\texttt</span></code>, for the <code class="docutils literal notranslate"><span class="pre">mono</span></code> style
@@ -547,6 +549,8 @@ the generators <code class="docutils literal notranslate"><span class="pre">&amp
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3699">#3699</a>)</p></li>
 <li><p>F#: Recognize Unicode escapes in character literals, such as <code class="docutils literal notranslate"><span class="pre">'\u0041'</span></code>
 (<a class="reference external" href="https://github.com/pygments/pygments/issues/3745">#3745</a>)</p></li>
+<li><p>Factor: Recognize a slot specification with nested braces, or with a
+closing brace without a space before it, such as <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">x</span> <span class="pre">{</span> <span class="pre">1</span> <span class="pre">2</span> <span class="pre">}</span> <span class="pre">}</span></code></p></li>
 <li><p>Fish: Recognize the braces of a brace expansion, such as <code class="docutils literal notranslate"><span class="pre">{a,b}</span></code>, as
 operators (<a class="reference external" href="https://github.com/pygments/pygments/issues/3798">#3798</a>)</p></li>
 <li><p>Fortran: Lex a backslash in a string as an ordinary character, as GNU
@@ -1216,6 +1220,12 @@ character, such as <code class="docutils literal notranslate"><span class="pre">
 without a <code class="docutils literal notranslate"><span class="pre">}</span></code>; such an expression runs to the end of the line, in
 Cheetah, Evoque and Genshi markup to the end of the text (reported
 by stilwel)</p></li>
+<li><p>ANTLR: Fix cubic running time on a token declaration without <code class="docutils literal notranslate"><span class="pre">;</span></code> that
+is followed by many spaces (reported by AgamSandhu-cysec)</p></li>
+<li><p>Factor: Fix cubic running time on a slot specification without <code class="docutils literal notranslate"><span class="pre">}</span></code> that
+is followed by many spaces, and quadratic running time on many of them;
+such a slot specification runs to the end of the text (reported by
+AgamSandhu-cysec)</p></li>
 </ul>
 </li>
 <li><p><strong>Other fixed bugs:</strong></p>
